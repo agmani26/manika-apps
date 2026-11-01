@@ -26,13 +26,13 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   :root{
     --cream:#F8F6FF;
     --paper:#FFFFFF;
-    --plum:#3A4F8F;
-    --plum-2:#435B9E;
-    --ink:#22294A;
-    --rose:#E0605C;
-    --rose-dark:#C94A47;
+    --plum:#2F3F7A;
+    --plum-2:#2F3F7A;
+    --ink:#2F3F7A;
+    --rose:#3A4F9E;
+    --rose-dark:#2F3F7A;
     --gold:#C9A227;
-    --muted:#5F6685;
+    --muted:#5A6797;
     --line:rgba(34,41,74,0.12);
   }
   *{box-sizing:border-box;}
@@ -48,18 +48,18 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   a:focus-visible, button:focus-visible, summary:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:4px;}
 
   /* ---------- BADGE ---------- */
-  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(224,96,92,0.1);border:1px solid rgba(224,96,92,0.35);color:var(--rose-dark);font-family:Arial,Helvetica,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.05em;padding:8px 16px;border-radius:100px;margin-bottom:24px;}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(58,79,158,0.1);border:1px solid rgba(58,79,158,0.35);color:var(--rose-dark);font-family:Arial,Helvetica,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.05em;padding:8px 16px;border-radius:100px;margin-bottom:24px;}
   .badge-dot{width:6px;height:6px;border-radius:50%;background:var(--rose);flex-shrink:0;}
-  .badge.on-dark{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#FFD5C8;}
+  .badge.on-dark{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#FFFFFF;}
   .badge.on-dark .badge-dot{background:var(--gold);}
 
   .workshop-title-bar{background:var(--plum);padding:26px 20px 24px;text-align:center;border-bottom:4px solid var(--rose);box-shadow:0 10px 28px -12px rgba(0,0,0,0.45);}
-  .workshop-title-bar .wt-live{font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#E8C766;margin-bottom:8px;}
+  .workshop-title-bar .wt-live{font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#FFFFFF;margin-bottom:8px;}
   .workshop-title-bar h2.wt-h{font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:clamp(30px,6.6vw,52px);line-height:1.12;letter-spacing:-0.01em;color:#fff;max-width:900px;margin:0 auto;}
-  .workshop-title-bar h2.wt-h em{font-style:normal;color:#E8C766;}
+  .workshop-title-bar h2.wt-h em{font-style:normal;color:#FFFFFF;}
   .workshop-title-bar .wt-for{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:clamp(16px,3.4vw,22px);color:#FFFFFF;margin-top:10px;}
   .workshop-title-bar .wt-when{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:16px;background:rgba(255,255,255,0.1);border:1px solid rgba(232,199,102,0.5);border-radius:999px;padding:9px 20px;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:clamp(14px,3.6vw,18px);color:#fff;}
-  .workshop-title-bar .wt-when i{font-style:normal;color:#E8C766;}
+  .workshop-title-bar .wt-when i{font-style:normal;color:#FFFFFF;}
   .workshop-title-bar p.wt-sub{font-family:Arial,Helvetica,sans-serif;font-weight:500;font-size:14px;line-height:1.55;color:rgba(255,255,255,0.78);margin:14px auto 0;max-width:600px;}
 
   /* ---------- ATTENTION BANNER ---------- */
@@ -79,7 +79,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   .hero-right{position:relative;}
   .hero-photo-wrap{position:relative;max-width:380px;margin:0 auto;}
   .hero-photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 12%;border-radius:20px;box-shadow:0 20px 50px -18px rgba(34,41,74,0.4);display:block;}
-  .hero-enroll-badge{position:absolute;top:16px;right:-10px;background:var(--rose);color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.03em;padding:8px 15px;border-radius:100px;box-shadow:0 8px 20px -8px rgba(224,96,92,0.6);}
+  .hero-enroll-badge{position:absolute;top:16px;right:-10px;background:var(--rose);color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.03em;padding:8px 15px;border-radius:100px;box-shadow:0 8px 20px -8px rgba(58,79,158,0.6);}
   .hero-quote-card{position:absolute;bottom:-22px;left:20px;right:20px;background:var(--paper);border-radius:14px;padding:16px 18px;box-shadow:0 14px 30px -14px rgba(34,41,74,0.35);}
   .hero-quote-card p{font-family:Arial,Helvetica,sans-serif;font-style:italic;font-size:14px;line-height:1.5;color:var(--ink);}
   .hero-quote-card span{display:block;margin-top:6px;font-size:11.5px;color:var(--muted);}
@@ -99,7 +99,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   .discover-item::before{content:"✓";position:absolute;left:0;top:19px;color:var(--rose);font-weight:700;}
 
   /* ---------- CURRICULUM (SECRETS) ---------- */
-  .curriculum-badge{display:inline-block;background:rgba(224,96,92,0.1);border:1px solid rgba(224,96,92,0.3);color:var(--rose-dark);font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;padding:7px 16px;border-radius:100px;}
+  .curriculum-badge{display:inline-block;background:rgba(58,79,158,0.1);border:1px solid rgba(58,79,158,0.3);color:var(--rose-dark);font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;padding:7px 16px;border-radius:100px;}
   .curriculum-grid{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left;}
   .secret-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 24px 28px;}
   .secret-pill{display:inline-block;background:var(--rose);color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.06em;padding:7px 16px;border-radius:100px;margin-bottom:16px;}
@@ -123,7 +123,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   .stuck-pills{display:flex;flex-direction:column;gap:9px;}
   .stuck-pill{font-size:12.5px;font-weight:600;color:#fff;padding:9px 14px;border-radius:9px;background:var(--muted);}
   .stuck-card.goal .stuck-pill{background:var(--rose);}
-  .cta{display:inline-flex;align-items:center;gap:9px;background:var(--rose);color:#FFFFFF;font-weight:700;font-size:16px;padding:17px 30px;border-radius:9px;border:none;cursor:pointer;box-shadow:0 14px 30px -10px rgba(224,96,92,0.4);transition:transform .18s ease, box-shadow .18s ease, background .18s ease;}
+  .cta{display:inline-flex;align-items:center;gap:9px;background:var(--rose);color:#FFFFFF;font-weight:700;font-size:16px;padding:17px 30px;border-radius:9px;border:none;cursor:pointer;box-shadow:0 14px 30px -10px rgba(58,79,158,0.4);transition:transform .18s ease, box-shadow .18s ease, background .18s ease;}
   .cta:hover{background:var(--rose-dark);transform:translateY(-2px);}
   .cta-wrap{margin-top:30px;}
   .cta-note{display:block;margin-top:14px;font-size:12.5px;color:var(--muted);}
@@ -157,14 +157,14 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   .belief-grid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;}
   .belief-col{padding:28px 26px;border-radius:16px;}
   .belief-col.old{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);}
-  .belief-col.new{background:rgba(224,96,92,0.14);border:1px solid rgba(224,96,92,0.3);}
+  .belief-col.new{background:rgba(58,79,158,0.14);border:1px solid rgba(58,79,158,0.3);}
   .belief-label-row{display:flex;align-items:center;gap:9px;margin-bottom:16px;}
   .belief-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
   .belief-col.old .belief-icon{background:rgba(255,255,255,0.12);color:#9FA6C2;}
   .belief-col.new .belief-icon{background:var(--rose);color:#fff;}
   .belief-label{font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;}
   .belief-col.old .belief-label{color:#9FA6C2;}
-  .belief-col.new .belief-label{color:#FFB1AE;}
+  .belief-col.new .belief-label{color:#C9D3F5;}
   .belief-col p{font-size:14.5px;line-height:1.65;color:#EDEFFA;margin-bottom:12px;}
   .belief-col p:last-child{margin-bottom:0;}
   .belief-col.old p.quote{font-family:Arial,Helvetica,sans-serif;font-style:italic;font-size:19px;color:#F1F3FB;}
@@ -276,8 +276,8 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   .video-play-btn::after{content:"";border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent #FFFFFF;margin-left:3px;}
   .video-caption{padding:14px 16px 18px;}
   .video-name{font-family:Arial,Helvetica,sans-serif;font-weight:600;font-size:15px;color:var(--ink);}
-  .video-badge{margin-top:8px;display:inline-block;background:rgba(224,96,92,0.12);color:var(--rose-dark);font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.04em;padding:4px 11px;border-radius:100px;}
-  .testi-note{margin-top:18px;font-size:12.5px;color:var(--muted);background:rgba(224,96,92,0.08);border:1px solid rgba(224,96,92,0.28);padding:12px 16px;border-radius:10px;text-align:left;}
+  .video-badge{margin-top:8px;display:inline-block;background:rgba(58,79,158,0.12);color:var(--rose-dark);font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:700;letter-spacing:0.04em;padding:4px 11px;border-radius:100px;}
+  .testi-note{margin-top:18px;font-size:12.5px;color:var(--muted);background:rgba(58,79,158,0.08);border:1px solid rgba(58,79,158,0.28);padding:12px 16px;border-radius:10px;text-align:left;}
 
   /* ---------- FAQ ---------- */
   .faq-item{border-bottom:1px solid var(--line);text-align:left;}
@@ -323,21 +323,21 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}.cta{transition:none;}}
 
   /* ===== BONUSES ===== */
-  .bonus-sec{background:linear-gradient(180deg,#2F4180 0%,#3A4F8F 100%);padding:64px 0;color:#fff;}
-  .bonus-sec .eyebrow{color:#E8C766;}
+  .bonus-sec{background:linear-gradient(180deg,#26346A 0%,#2F3F7A 100%);padding:64px 0;color:#fff;}
+  .bonus-sec .eyebrow{color:#FFFFFF;}
   .bonus-sec h2{color:#fff;text-align:center;margin-top:10px;font-size:clamp(26px,4.4vw,38px);line-height:1.2;}
   .bonus-sec .bonus-sub{text-align:center;color:rgba(255,255,255,0.75);max-width:560px;margin:12px auto 36px;font-size:16px;line-height:1.55;}
   .bonus-card{max-width:880px;margin:0 auto 22px;background:rgba(255,255,255,0.05);border:1px solid rgba(232,199,102,0.45);border-radius:18px;padding:26px;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;}
   .bonus-card img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 18px 40px -16px rgba(0,0,0,0.6);}
-  .bonus-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#2B2118;background:#E8C766;border-radius:999px;padding:5px 12px;}
-  .bonus-card h3{font-size:clamp(22px,3.6vw,28px);color:#E8C766;margin:12px 0 6px;line-height:1.2;}
+  .bonus-tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#2B2118;background:#FFFFFF;border-radius:999px;padding:5px 12px;}
+  .bonus-card h3{font-size:clamp(22px,3.6vw,28px);color:#FFFFFF;margin:12px 0 6px;line-height:1.2;}
   .bonus-worth{font-weight:700;font-size:15px;color:#fff;margin-bottom:10px;}
   .bonus-worth s{opacity:0.65;font-weight:500;}
   .bonus-card p.bonus-desc{color:rgba(255,255,255,0.8);font-size:15.5px;line-height:1.55;margin-bottom:14px;}
   .bonus-list{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;}
   .bonus-list li{font-size:14.5px;line-height:1.4;color:rgba(255,255,255,0.88);padding-left:22px;position:relative;}
-  .bonus-list li:before{content:"✓";position:absolute;left:0;color:#E8C766;font-weight:700;}
-  .bonus-free{font-weight:700;color:#E8C766;font-size:15px;}
+  .bonus-list li:before{content:"✓";position:absolute;left:0;color:#FFFFFF;font-weight:700;}
+  .bonus-free{font-weight:700;color:#FFFFFF;font-size:15px;}
   .bonus-card.bonus-community{grid-template-columns:1fr;text-align:center;}
   @media(max-width:680px){
     .bonus-sec{padding:48px 0;}
@@ -348,17 +348,17 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   }
 
   /* ===== TOP (simplified) ===== */
-  .attn-bar{background:#435B9E;color:#fff;text-align:center;padding:22px 16px 20px;box-shadow:0 10px 28px -12px rgba(0,0,0,0.45);position:relative;z-index:2;}
+  .attn-bar{background:#2F3F7A;color:#fff;text-align:center;padding:22px 16px 20px;box-shadow:0 10px 28px -12px rgba(0,0,0,0.45);position:relative;z-index:2;}
   .attn-title{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:clamp(20px,5.2vw,36px);line-height:1.2;max-width:1100px;margin:0 auto;}
   .attn-when{margin-top:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;font-size:clamp(15px,3.8vw,20px);font-weight:500;color:#F1F3FB;}
   .attn-sep{opacity:0.7;}
   .top{background:#F8F6FF;padding:38px 0 56px;text-align:center;}
   .top-wrap{max-width:1040px;background:#F8F6FF;border:1px solid #E7E3F3;border-radius:6px;box-shadow:0 18px 50px -24px rgba(34,41,74,0.3);padding:36px 28px 40px;}
   .top-h1,.top-h2{font-family:Arial,Helvetica,sans-serif;}
-  .top-h1{font-style:italic;font-weight:700;font-size:clamp(19px,3.4vw,26px);line-height:1.5;color:#435B9E;}
-  .top-h2{font-weight:700;font-size:clamp(17px,3.6vw,27px);line-height:1.6;color:#435B9E;}
+  .top-h1{font-style:italic;font-weight:700;font-size:clamp(19px,3.4vw,26px);line-height:1.5;color:#2F3F7A;}
+  .top-h2{font-weight:700;font-size:clamp(17px,3.6vw,27px);line-height:1.6;color:#2F3F7A;}
   .top-h2 .u{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;}
-  .top-trust{font-weight:700;font-size:clamp(13px,3.3vw,16px);color:#DD5C5C;}
+  .top-trust{font-weight:700;font-size:clamp(13px,3.3vw,16px);color:#3A4F9E;}
   .top-media{max-width:100%;}
   .top-media .hero-photo{aspect-ratio:16/10;object-position:center 18%;}
   .d-only{display:none;}
@@ -385,7 +385,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   .vt-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px -14px rgba(34,41,74,0.3);}
   .vt-thumb{aspect-ratio:16/9;}
   .vt-body{padding:18px 20px 22px;}
-  .vt-tag{display:inline-block;background:rgba(224,96,92,0.12);color:var(--rose-dark);font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;padding:4px 11px;border-radius:100px;}
+  .vt-tag{display:inline-block;background:rgba(58,79,158,0.12);color:var(--rose-dark);font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;padding:4px 11px;border-radius:100px;}
   .vt-body h3{margin-top:12px;font-size:19px;line-height:1.3;color:var(--plum);}
   .vt-body p{margin-top:8px;font-size:14.5px;line-height:1.6;color:var(--muted);}
   @media(max-width:760px){.vt-grid{grid-template-columns:1fr;}}
@@ -512,6 +512,157 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   .ba-h2{font-size:clamp(30px,5vw,46px);font-weight:800;}
   .ba-h2 em{font-style:normal;color:var(--rose);}
   @media(min-width:900px){.sec .ba-h2{white-space:nowrap;margin-left:-120px;margin-right:-120px;}}
+
+  /* one blue theme: blue buttons on light, white button on dark blue */
+  .cta{background:#3A4F9E;color:#fff;box-shadow:0 14px 30px -10px rgba(47,63,122,0.45);}
+  .cta:hover{background:#2F3F7A;}
+  .final-cta .cta{background:#fff;color:#2F3F7A;box-shadow:0 14px 30px -10px rgba(0,0,0,0.4);}
+  .final-cta .cta:hover{background:#EEF0FB;}
+  .eyebrow,.reframe-hero .eyebrow,.fit-section .eyebrow,.bonus-sec .eyebrow{color:#3A4F9E;}
+  .urgency-line,.fit-urgency{color:#5A6797;}
+
+  .cut{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75;font-weight:600;margin:0 2px;}
+  .cta-first{display:block;margin-top:12px;font-size:15px;font-weight:800;color:#3A4F9E;letter-spacing:.02em;}
+  .final-cta .cta-first{color:#fff;}
+
+  /* highlight colours: red for emphasis, bright blue underline, gold on dark */
+  .red{color:#D8353A !important;}
+  .u.red{text-decoration-color:#D8353A;}
+  .method-highlight.bright{color:#2E6BEA;text-decoration-color:#2E6BEA;}
+  .gold{color:#FFD166;}
+  .ba-h2 em{color:#D8353A;}
+  .top-trust{color:#D8353A;}
+  .cta-first{color:#D8353A;}
+  .final-cta .cta-first{color:#FFD166;}
+  .bonus-freeword{color:#1E8E4E;}
+  .cut{color:#D8353A;opacity:1;}
+
+  .cta .cut{color:#FFD166;opacity:1;}
+  .final-cta .cta .cut{color:#D8353A;}
+
+  /* ===== credibility ===== */
+  .stats{background:#2F3F7A;color:#fff;padding:30px 16px;}
+  .stats-grid{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;text-align:center;}
+  .stat b{display:block;font-size:clamp(28px,4.4vw,44px);line-height:1.1;font-weight:800;color:#FFD166;}
+  .stat span{display:block;margin-top:8px;font-size:15px;line-height:1.4;color:#E6E9F7;}
+  @media(max-width:760px){.stats-grid{grid-template-columns:1fr 1fr;gap:22px 14px;}.stat span{font-size:13.5px;}}
+  .meet{background:#fff;}
+  .meet-sub{margin-top:6px;font-size:19px;font-weight:700;color:#3A4F9E;}
+  .meet .coach-flex{margin-top:36px;grid-template-columns:0.7fr 1.3fr;gap:40px;align-items:start;}
+  .cred-big{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+  .cred-big li{position:relative;padding:14px 16px 14px 54px;background:#F4F6FE;border:1px solid rgba(47,63,122,0.14);border-radius:12px;font-size:19px;line-height:1.4;color:#2F3F7A;}
+  .cred-big li::before{content:"\2713";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#3A4F9E;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;}
+  .cred-big b{font-weight:800;}
+  .cred-small{margin-top:16px;font-size:15.5px;line-height:1.65;color:#5A6797;}
+  .meet .coach-bio{margin-top:22px;padding-top:20px;border-top:1px solid rgba(47,63,122,0.14);}
+  .meet .coach-bio p{font-size:17px;line-height:1.7;color:#2F3F7A;}
+  @media(max-width:760px){.meet .coach-flex{grid-template-columns:1fr;}.meet .coach-photo-lg{max-width:260px;margin:0 auto;aspect-ratio:4/5;}.cred-big li{font-size:17.5px;}}
+  .proof{background:#EEF0FB;}
+  .proof-grid{margin-top:34px;column-count:3;column-gap:16px;}
+  .proof-grid figure{margin:0 0 16px;break-inside:avoid;background:#fff;border:1px solid rgba(47,63,122,0.12);border-radius:12px;overflow:hidden;box-shadow:0 8px 22px -14px rgba(34,41,74,0.35);}
+  .proof-grid img{width:100%;height:auto;display:block;}
+  .proof-grid figcaption{padding:10px 14px 13px;font-size:14.5px;line-height:1.45;font-weight:600;color:#2F3F7A;}
+  @media(max-width:900px){.proof-grid{column-count:2;}}
+  @media(max-width:520px){.proof-grid{column-gap:10px;}.proof-grid figcaption{font-size:13px;padding:8px 10px 10px;}}
+  .symptom-card{padding:16px 16px 22px;}
+  .symptom-card h3{font-size:19px;padding:0 6px;}
+  .symptom-card p{padding:0 6px;}
+
+  .stat b{white-space:nowrap;font-size:clamp(26px,3.8vw,42px);}
+  .stat span{font-size:14.5px;}
+  .cred-big{gap:9px;}
+  .cred-big li{padding:10px 14px 10px 46px;font-size:16.5px;line-height:1.4;}
+  .cred-big li::before{left:12px;width:24px;height:24px;font-size:13px;}
+  .meet .coach-photo-lg{aspect-ratio:3/4;object-position:center top;}
+  .meet .coach-flex{grid-template-columns:0.8fr 1.2fr;}
+  @media(max-width:760px){.cred-big li{font-size:15.5px;}.meet .coach-photo-lg{max-width:300px;}}
+
+  .story{margin:44px auto 0;max-width:900px;background:#F4F6FE;border:1px solid rgba(47,63,122,0.14);border-left:6px solid #3A4F9E;border-radius:14px;padding:34px 38px 36px;}
+  .story-kicker{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3A4F9E;}
+  .story-h{margin-top:10px;font-size:clamp(24px,3.6vw,34px);line-height:1.3;font-weight:800;color:#2F3F7A;}
+  .story-body{margin-top:18px;}
+  .story-body p{margin:0 0 16px;font-size:19px;line-height:1.75;color:#2F3F7A;}
+  .story-body b{font-weight:800;}
+  .story-end{margin:22px 0 0 !important;padding-top:18px;border-top:1px solid rgba(47,63,122,0.18);font-weight:800;font-size:20px !important;color:#D8353A !important;}
+  @media(max-width:760px){.story{padding:24px 20px 26px;}.story-body p{font-size:17px;}.story-end{font-size:18px !important;}}
+
+  .meet .coach-photo-lg{aspect-ratio:4/5;object-fit:cover;object-position:47% 50%;}
+
+  .sch-head{margin-top:60px;margin-bottom:0;}
+  .sch-title{margin-top:12px;font-size:clamp(26px,4vw,38px);line-height:1.2;font-weight:800;color:#2F3F7A;}
+  .sch-grid{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .sch-grid figure{margin:0;background:#fff;border:1px solid rgba(47,63,122,0.12);border-radius:12px;overflow:hidden;box-shadow:0 8px 22px -14px rgba(34,41,74,0.35);display:flex;flex-direction:column;}
+  .sch-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+  .sch-grid figcaption{padding:11px 14px 14px;font-size:14.5px;line-height:1.45;font-weight:600;color:#2F3F7A;flex:1;}
+  .sch-grid .sch-wide{grid-column:1/-1;max-width:680px;width:100%;margin:0 auto;}
+  .sch-grid .sch-wide img{aspect-ratio:2/1;}
+  .proof .cta-wrap{margin-top:40px;}
+  @media(max-width:900px){.sch-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.sch-grid{gap:10px;}.sch-grid figcaption{font-size:12.5px;padding:8px 10px 10px;}}
+
+  @media(min-width:900px){.sec .sch-title{white-space:nowrap;margin-left:-120px;margin-right:-120px;}}
+
+  .pg{margin-top:34px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;}
+  .pg figure{margin:0;flex:0 0 calc((100% - 32px)/3);border-radius:12px;overflow:hidden;border:1px solid rgba(47,63,122,0.12);box-shadow:0 8px 22px -14px rgba(34,41,74,0.35);background:#fff;}
+  .pg img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;}
+  @media(max-width:900px){.pg figure{flex:0 0 calc((100% - 16px)/2);}}
+  @media(max-width:520px){.pg{gap:10px;}.pg figure{flex:0 0 calc((100% - 10px)/2);}}
+
+  .final-cta .fin-h{font-size:clamp(21px,3.5vw,38px);line-height:1.3;max-width:960px;margin:14px auto 0;}
+  .final-cta .lede{max-width:640px;}
+  @media(max-width:520px){.final-cta .fin-h br{display:none;}.final-cta .badge{font-size:11px;padding:7px 12px;}}
+  /* mobile safety */
+  img{max-width:100%;}
+  @media(max-width:760px){
+    body{font-size:16px;}
+    .attn-title{font-size:clamp(17px,5vw,24px);}
+    .top-wrap{padding:22px 14px 28px;}
+    .top-h1{font-size:clamp(18px,5.2vw,24px);}
+    .top-h2{font-size:clamp(16px,4.6vw,21px);}
+    .top-benefit-h{font-size:clamp(20px,5.6vw,26px);}
+    .cta{font-size:16px;padding:16px 18px;width:100%;max-width:420px;justify-content:center;text-align:center;}
+    .sec{padding:48px 0;}
+    .sec h2,.ba-h2{font-size:clamp(24px,6.6vw,30px) !important;}
+    .lede{font-size:16.5px;}
+    .reframe-hero,.fit-section{padding:48px 0;}
+    .reframe-hero h2{font-size:clamp(24px,6.6vw,30px);}
+    .final-cta{padding:56px 0 52px;}
+    .final-cta h2{font-size:clamp(21px,5.8vw,27px);}
+    .stat b{font-size:clamp(22px,6.4vw,30px);}
+    .faq-item summary{font-size:17px;}
+    footer{padding:26px 16px;}
+    .bonus-num span{font-size:16px;padding:9px 22px;}
+    .sec .sch-title,.sec .ba-h2{white-space:normal !important;margin-left:0 !important;margin-right:0 !important;}
+  }
+
+  .pr-wrap{margin-top:34px;display:flex;flex-direction:column;gap:12px;}
+  .pr{display:flex;gap:12px;align-items:stretch;}
+  .pr figure{margin:0;flex:1 1 0;min-width:0;border-radius:12px;overflow:hidden;border:1px solid rgba(47,63,122,0.12);box-shadow:0 8px 22px -14px rgba(34,41,74,0.35);background:#fff;}
+  .pr img{width:100%;height:100%;display:block;object-fit:cover;}
+  .pr-one{justify-content:center;}
+  .pr-one figure{flex:0 1 640px;}
+  .pr-one img{height:auto;}
+  @media(max-width:700px){
+    .pr{flex-wrap:wrap;gap:10px;}
+    .pr-wrap{gap:10px;}
+    .pr figure{flex:1 1 100% !important;}
+    .pr figure.pt{flex:1 1 calc(50% - 5px) !important;}
+    .pr figure.sq{flex:1 1 100% !important;}
+    .pr img{height:auto;}
+  }
+
+  .pr{align-items:center;}
+  .pr img{height:auto !important;object-fit:contain;}
+  .pr-one figure{flex:0 1 520px;}
+
+  .pr-one figure{flex:0 0 520px !important;max-width:100%;}
+
+  .vt-grid-2{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;margin-top:24px;}
+  .vt-portrait video{width:100%;aspect-ratio:9/16;display:block;background:#000;object-fit:cover;}
+  @media(max-width:760px){.vt-grid-2{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto;}}
+
+  .vt-grid-3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:760px){.vt-grid-3{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto;}}
 </style>
 </head>
 <body>
@@ -523,17 +674,16 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
 </div>
 <section class="top">
   <div class="wrap top-wrap">
-    <p class="top-trust">Live Workshop For Parents | Discover The F.O.C.U.S. Method&trade; To Fix Focus &amp; Memory.</p>
-    <h1 class="top-h1">Improve Focus. Start Seeing The Results.</h1>
-    <h2 class="top-h2">Turn Your Child's &quot;Distraction&quot; Into Sharp Focus &amp; Strong Memory</h2>
-    <h2 class="top-h2">In Just <span class="u">2 Hours</span> Using The F.O.C.U.S. Method&trade;</h2>
+    <p class="top-trust">Discover The F.O.C.U.S. Method&trade; To Fix Your Child's Focus &amp; Memory.</p>
+    <h1 class="top-h2">Turn Your Child's <span class="red">&quot;Distraction&quot;</span> Into Sharp Focus &amp; Strong Memory</h1>
+    <h2 class="top-h2">In Just <span class="u red">2 Hours</span> Using The F.O.C.U.S. Method&trade;</h2>
 
     <!-- VIDEO SLOT: swap this figure for the video embed once recorded -->
     <figure class="top-media top-media-small">
       <img class="hero-photo" src="img/hero-1.webp" width="640" height="853" decoding="async" alt="Manika Goel">
     </figure>
 
-    <h3 class="top-benefit-h">Don't Just Push Harder. Fix How Your Child Learns.</h3>
+    <h3 class="top-benefit-h">Don't Just <span class="red">Push Harder.</span> Fix How Your Child Learns.</h3>
     <ul class="top-benefits">
       <li><b>Find the real cause:</b> why &ldquo;just focus&rdquo; never works, and what does instead.</li>
       <li><b>Train focus &amp; memory together:</b> so what is studied actually stays.</li>
@@ -541,8 +691,9 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
     </ul>
 
     <div class="cta-wrap" style="text-align:center;margin-top:28px;">
-      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta cta-big">JOIN THE WORKSHOP FOR &#8377;99 &rarr;</a>
-      <span class="cta-note">Only &#8377;99 &middot; Limited seats &middot; Bonuses worth &#8377;8,999 for those who attend live</span>
+      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta cta-big">JOIN NOW &mdash; <s class="cut">&#8377;1,999</s> &#8377;99 &rarr;</a>
+      <span class="cta-first">Only for the first 50 people</span>
+      <span class="cta-note">Bonuses worth &#8377;8,999 for those who attend live</span>
       <span class="cta-note" style="margin-top:6px;">&#128274; Your details are safe with us. We never spam.</span>
     </div>
     <p class="guided-by" style="text-align:center;">Guided live by <b>Manika Goel</b> &middot; Mind Performance Coach &amp; Counselling Psychologist</p>
@@ -550,11 +701,93 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
 </section>
 
 
+<!-- ================= TRUST STRIP ================= -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat"><b>9+</b><span>Years of experience</span></div>
+    <div class="stat"><b>10,000+</b><span>Students &amp; parents coached</span></div>
+    <div class="stat"><b>WMC 2023</b><span>Regional President, World Memory Championship Committee</span></div>
+    <div class="stat"><b>MSFI</b><span>Executive Member, Memory Sports Federation of India</span></div>
+  </div>
+</section>
+
+<!-- ================= MEET MANIKA ================= -->
+<section class="sec sec-light meet">
+  <div class="wrap">
+    <div class="sec-narrow" style="margin-bottom:0;">
+      <span class="eyebrow">Your host</span>
+      <h2>Meet Manika Goel</h2>
+      <p class="meet-sub">Mind Performance Coach &amp; Counselling Psychologist</p>
+    </div>
+    <div class="coach-flex">
+      <img class="coach-photo-lg" src="img/coach-3.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Manika Goel with her awards">
+      <div class="coach-right">
+        <ul class="cred-big">
+          <li><b>9+ years</b> of helping children and parents</li>
+          <li><b>Certified NLP Practitioner</b>, NFNLP (U.S.A)</li>
+          <li><b>10,000+</b> students and parents coached</li>
+          <li><b>Regional President</b>, World Memory Championship Committee 2023</li>
+          <li><b>Executive Member</b>, Memory Sports Federation of India (MSFI)</li>
+          <li><b>Counselling Psychologist</b>, Symbiosis Institute, Pune</li>
+          <li><b>Certified DMIT Counsellor</b></li>
+          <li><b>Certified Mindfulness Coach</b> for Tweens &amp; Teens</li>
+          <li><b>Author</b>, book in the making</li>
+        </ul>
+        </div>
+    </div>
+    <div class="story">
+      <p class="story-kicker">Why I do this</p>
+      <h3 class="story-h">&ldquo;Twenty times. And it still wouldn&rsquo;t stay.&rdquo;</h3>
+      <div class="story-body">
+        <p>My own son would read his lesson again and again. Sometimes <b>twenty times</b>. And still, it wouldn&rsquo;t stay with him.</p>
+        <p>But he wasn&rsquo;t confused. He could answer my questions. He could explain the concept back to me. So where was the gap?</p>
+        <p>That&rsquo;s when it hit me. <b>This was never about his intelligence.</b> Nobody, including me, had ever taught him how to actually remember what he studied.</p>
+        <p>Since then, I have sat across from parent after parent saying the same thing: <i>&ldquo;I know my child is capable. So why don&rsquo;t the marks show it?&rdquo;</i> Almost every time, the missing piece wasn&rsquo;t willpower or discipline. It was <b>focus, memory, and how the brain learns</b>.</p>
+        <p class="story-end">That is exactly what we will work on in this workshop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF GALLERY ================= -->
+<section class="sec proof">
+  <div class="wrap">
+    <div class="sec-narrow" style="margin-bottom:0;">
+      <span class="eyebrow">Real children. Real stages.</span>
+      <h2>Seen On Stage. <span class="red">Trusted By Parents.</span></h2>
+    </div>
+    <div class="pr-wrap">
+      <div class="pr">
+        <figure class="pt" style="flex-grow:0.75"><img src="img/coach-2.webp" loading="lazy" decoding="async" alt="With a student at the World Memory Championship 2025"></figure>
+        <figure class="pt" style="flex-grow:0.75"><img src="img/proof-1.webp" loading="lazy" decoding="async" alt="Student with trophy and certificate"></figure>
+        <figure class="sq" style="flex-grow:1"><img src="img/sch-6.webp" loading="lazy" decoding="async" alt="Parent workshop"></figure>
+      </div>
+      <div class="pr">
+        <figure class="ls" style="flex-grow:1.5"><img src="img/sch-1.webp" loading="lazy" decoding="async" alt="Addressing students at a school"></figure>
+        <figure class="ls" style="flex-grow:1.5"><img src="img/sch-4.webp" loading="lazy" decoding="async" alt="On stage at a school literary fest"></figure>
+        <figure class="ls" style="flex-grow:1.47"><img src="img/sch-5.webp" loading="lazy" decoding="async" alt="Workshop for parents and educators"></figure>
+      </div>
+      <div class="pr">
+        <figure class="ls" style="flex-grow:1.62"><img src="img/sch-2.webp" loading="lazy" decoding="async" alt="Goal-setting session with school students"></figure>
+        <figure class="ls" style="flex-grow:1.78"><img src="img/sch-3.webp" loading="lazy" decoding="async" alt="Being honoured at a school literary carnival"></figure>
+        <figure class="ls" style="flex-grow:1.33"><img src="img/proof-8.webp" loading="lazy" decoding="async" alt="With students after their event"></figure>
+      </div>
+      <div class="pr pr-one">
+        <figure class="ls" style="flex-grow:2"><img src="img/sch-7.webp" loading="lazy" decoding="async" alt="Live online session with children"></figure>
+      </div>
+    </div>
+    <div class="cta-wrap" style="text-align:center;">
+      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; <s class="cut">&#8377;1,999</s> &#8377;99 &rarr;</a>
+      <span class="cta-first">Only for the first 50 people</span>
+    </div>
+  </div>
+</section>
+
 <!-- ================= WORKSHOP CURRICULUM ================= -->
 <section class="sec sec-light" style="padding-top:56px;">
   <div class="wrap sec-narrow" style="margin-bottom:0;">
     <span class="curriculum-badge">Workshop Curriculum</span>
-    <h2 style="margin-top:18px;">What You'll Learn In <span class="method-highlight">2 Hours</span></h2>
+    <h2 style="margin-top:18px;">What You'll Learn In <span class="method-highlight bright">2 Hours</span></h2>
     <p class="lede" style="margin:14px auto 0;">From distracted to focused, and from focused to remembering what they study.</p>
   </div>
   <div class="wrap">
@@ -586,7 +819,8 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
     </div>
   </div>
   <div class="cta-wrap" style="text-align:center;">
-    <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; &#8377;99 &rarr;</a>
+    <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; <s class="cut">&#8377;1,999</s> &#8377;99 &rarr;</a>
+      <span class="cta-first">Only for the first 50 people</span>
   </div>
 </section>
 
@@ -594,7 +828,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
 <section class="reframe-hero">
   <div class="wrap">
     <span class="eyebrow">The truth most parents miss</span>
-    <h2>The Truth Most Parents Miss About Why Their Child Is Struggling</h2>
+    <h2>The Truth Most Parents Miss About Why Their Child Is <span class="red">Struggling</span></h2>
     <div class="belief-grid">
       <div class="belief-col old">
         <div class="belief-label-row"><span class="belief-icon">✕</span><span class="belief-label">Most parents think</span></div>
@@ -617,7 +851,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
 <section class="sec sec-light">
   <div class="wrap sec-narrow" style="margin-bottom:0;">
     <span class="eyebrow">You're not alone</span>
-    <h2>The real challenges so many parents are facing right now.</h2>
+    <h2>The <span class="red">real challenges</span> so many parents are facing right now.</h2>
     <p class="lede" style="margin:16px auto 0;">Sound familiar? These are the everyday signs of a focus and memory gap. More tuition doesn't close it.</p>
   </div>
   <div class="wrap">
@@ -653,7 +887,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
         </ul>
       </div>
       <div class="fit-col no">
-        <h3>This is NOT for you if:</h3>
+        <h3>This is <span class="red">NOT</span> for you if:</h3>
         <ul class="fit-list no">
           <li><span class="fit-icon">✕</span>Your child is younger than 8 or older than 18</li>
           <li><span class="fit-icon">✕</span>You're looking for a quick trick, not a real shift</li>
@@ -666,39 +900,8 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
       </div>
     </div>
     <div class="fit-cta-wrap">
-      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; &#8377;99 &rarr;</a>
-      <p class="fit-urgency">● Limited seats — enrollment closes soon</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= MEET MANIKA ================= -->
-<section class="sec sec-light">
-  <div class="wrap sec-narrow" style="margin-bottom:0;">
-    <span class="eyebrow">Creator &amp; coach</span>
-  </div>
-  <div class="wrap" style="margin-top:30px;">
-    <div class="coach-flex">
-      <img class="coach-photo-lg" src="img/coach-1.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Manika Goel">
-      <div class="coach-right">
-        <div class="coach-name-big">Meet Manika Goel</div>
-        <div class="coach-subtitle">Mind Performance Coach &amp; Counselling Psychologist</div>
-        <div class="coach-bio">
-          <p>With my own son, I'd make him reread his lessons again and again — sometimes twenty times over — and it still wouldn't stay with him. But he wasn't confused. He could answer my questions and explain the concept back to me easily. That's when it hit me: this was never about his intelligence. Nobody — including me — had ever taught him how to actually remember what he studied.</p>
-          <p>Since then, as a Mind Performance Coach and Counselling Psychologist, I've sat across from parent after parent saying some version of the same thing: "I know my child is capable — so why don't the marks show it?" Almost every time, the missing piece wasn't willpower or discipline. It was focus, memory, and how the brain actually learns — the exact things mind training builds, and marks alone can never measure.</p>
-        </div>
-        <span class="credentials-label">Credentials</span>
-        <ul class="trust-list">
-          <li>Counselling Psychologist — Symbiosis Institute, Pune</li>
-          <li>Regional President — World Memory Championship Committee 2023</li>
-          <li>Executive Member — Memory Sports Federation of India</li>
-          <li>International Memory Coach</li>
-          <li>Peak Mind Performance Coach</li>
-          <li>Certified NLP Practitioner, NFNLP – U.S.A</li>
-          <li>Certified Mindfulness Coach for Tweens &amp; Teens</li>
-          <li>Author, Think Beyond Marks</li>
-        </ul>
-      </div>
+      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; <s class="cut">&#8377;1,999</s> &#8377;99 &rarr;</a>
+      <span class="cta-first">Only for the first 50 people</span>
     </div>
   </div>
 </section>
@@ -728,7 +931,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
 <section class="bonus-sec">
   <div class="wrap" style="max-width:920px;">
     <div style="text-align:center;"><span class="eyebrow">Included with your &#8377;99 seat</span></div>
-    <h2>Attend live and take home bonuses worth &#8377;8,999 &mdash; free</h2>
+    <h2>Attend live and take home bonuses worth <span class="red">&#8377;8,999</span> &mdash; <span class="red">free</span></h2>
 
     <div class="bonus-num"><span>BONUS #1</span></div>
     <div class="bonus-card">
@@ -759,7 +962,8 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
     </div>
 
     <div class="cta-wrap" style="text-align:center;margin-top:30px;">
-      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; &#8377;99 &rarr;</a>
+      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; <s class="cut">&#8377;1,999</s> &#8377;99 &rarr;</a>
+      <span class="cta-first">Only for the first 50 people</span>
     </div>
   </div>
 </section>
@@ -769,45 +973,33 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   <div class="wrap">
     <div class="sec-narrow" style="margin-bottom:0;">
       <span class="eyebrow">Real parents. Real words.</span>
-      <h2>What Parents Say After Working With Manika</h2>
+      <h2>What Parents Say After Working With <span class="red">Manika</span></h2>
       <p class="trustpilot-line"><span class="trustpilot-stars">★★★★★</span> <b>4.8 out of 5</b> on Trustpilot</p>
     </div>
-    <div class="vt-grid">
-      <div class="vt-card">
-        <div class="video-thumb vt-thumb" onclick="playFFDVideo(this,'urGSpyQutoc')">
-          <img loading="lazy" decoding="async" width="1280" height="720" src="https://i.ytimg.com/vi/urGSpyQutoc/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/urGSpyQutoc/sddefault.jpg';" alt="Parent feedback on Personal Mind Mastery Coaching">
-          <div class="video-play-btn"></div>
-        </div>
-        <div class="vt-body">
-          <span class="vt-tag">Personal Mind Mastery Coaching</span>
-          <h3>A parent shares her honest feedback</h3>
-          <p>Hear it straight from a parent who went through Manika's 1:1 coaching. Press play, it takes about a minute.</p>
-        </div>
+    <div class="vt-grid vt-grid-3">
+      <div class="vt-card vt-portrait">
+        <video controls preload="none" playsinline poster="img/vposter-3.webp" src="video/parent-3.mp4"></video>
+        <div class="vt-body"><span class="vt-tag">Personal Coaching</span><h3>Confidence at a Model UN event</h3><p>A mother shares how her daughter carried herself with confidence, and where it came from.</p></div>
       </div>
-      <div class="vt-card">
-        <div class="video-thumb vt-thumb" onclick="playFFDVideo(this,'4O_u5GnCn1U')">
-          <img loading="lazy" decoding="async" width="1280" height="720" src="https://i.ytimg.com/vi/4O_u5GnCn1U/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/4O_u5GnCn1U/sddefault.jpg';" alt="Parent feedback on the Memory Training Program">
-          <div class="video-play-btn"></div>
-        </div>
-        <div class="vt-body">
-          <span class="vt-tag">Memory Training Program</span>
-          <h3>A heartfelt thank-you from a parent</h3>
-          <p>A parent talks about what the Memory Training Program meant for their child. Under a minute.</p>
-        </div>
+      <div class="vt-card vt-portrait">
+        <video controls preload="none" playsinline poster="img/vposter-4.webp" src="video/parent-4.mp4"></video>
+        <div class="vt-body"><span class="vt-tag">Memory Training Program</span><h3>From a big lesson to small, easy steps</h3><p>A parent describes the change in how her daughter studies after the program.</p></div>
       </div>
-      <div class="vt-card">
-        <div class="video-thumb vt-thumb" onclick="playFFDVideo(this,'lK6vK5Jmo3s')">
-          <img loading="lazy" decoding="async" width="1280" height="720" src="https://i.ytimg.com/vi/lK6vK5Jmo3s/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/lK6vK5Jmo3s/sddefault.jpg';" alt="Parent story: from daily struggles to small wins">
-          <div class="video-play-btn"></div>
-        </div>
-        <div class="vt-body">
-          <span class="vt-tag">Parent Story</span>
-          <h3>From daily struggles to small wins</h3>
-          <p>A parent's journey, told in her own words. About a minute and a half.</p>
-        </div>
+      <div class="vt-card vt-portrait">
+        <video controls preload="none" playsinline poster="img/vposter-5.webp" src="video/parent-5.mp4"></video>
+        <div class="vt-body"><span class="vt-tag">Habit-Building Session</span><h3>Useful for every parent today</h3><p>A parent shares what she took away from the weekend session on building good habits.</p></div>
       </div>
     </div>
-
+    <div class="vt-grid vt-grid-2">
+      <div class="vt-card vt-portrait">
+        <video controls preload="none" playsinline poster="img/vposter-2.webp" src="video/parent-2.mp4"></video>
+        <div class="vt-body"><span class="vt-tag">Parent Feedback</span><h3>Screen time &amp; time management, after 4 months</h3><p>A parent shares what changed at home after four months in the program.</p></div>
+      </div>
+      <div class="vt-card vt-portrait">
+        <video controls preload="none" playsinline poster="img/vposter-1.webp" src="video/parent-1.mp4"></video>
+        <div class="vt-body"><span class="vt-tag">Parent Feedback</span><h3>A confident, independent 8-year-old</h3><p>A mother talks about the changes she saw in her daughter after two and a half months.</p></div>
+      </div>
+    </div>
     <div class="testi-slider">
       <button type="button" class="testi-nav testi-nav-prev" aria-label="Previous testimonial" onclick="testiMove(-1)">‹</button>
       <div class="testi-viewport">
@@ -827,7 +1019,8 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
     <div class="testi-dots" id="testiDots"></div>
 
     <div class="cta-wrap" style="text-align:center;">
-      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; &#8377;99 &rarr;</a>
+      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; <s class="cut">&#8377;1,999</s> &#8377;99 &rarr;</a>
+      <span class="cta-first">Only for the first 50 people</span>
     </div>
   </div>
 </section>
@@ -875,18 +1068,19 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
 <!-- ================= CLOSING TAGLINE ================= -->
 <section class="sec sec-light" style="padding:20px 0 0;text-align:center;">
   <div class="wrap">
-    <h2 style="font-family:Arial,Helvetica,sans-serif;font-weight:800;font-style:italic;font-size:clamp(24px,3.2vw,34px);">Fix how your child learns — not just what they study.</h2>
+    <h2 style="font-family:Arial,Helvetica,sans-serif;font-weight:800;font-style:italic;font-size:clamp(24px,3.2vw,34px);">Fix how your child learns — <span class="red">not just what they study.</span></h2>
   </div>
 </section>
 
 <!-- ================= FINAL CTA ================= -->
 <section class="final-cta" id="reserve">
-  <div class="wrap" style="max-width:600px;">
+  <div class="wrap" style="max-width:1000px;">
     <span class="badge on-dark"><span class="badge-dot"></span>Live Workshop For Parents — Only ₹99 — Limited Seats</span>
-    <h2>Your Child's Focus And Memory Won't Improve Someday. It Starts With Tonight's Decision.</h2>
+    <h2 class="fin-h">Your Child's Focus And Memory Won't Improve Someday.<br><span class="gold">It Starts With Tonight's Decision.</span></h2>
     <p class="lede">Bring 2 hours, and leave with the real reason, the reframe, and one thing to try — tonight.</p>
     <div class="cta-wrap" style="text-align:center;">
-      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; &#8377;99 &rarr;</a>
+      <a href="https://rzp.io/l/M08MtkYq8b" onclick="if(window.fbq){fbq('track','InitiateCheckout');}" class="cta">Reserve My Seat &mdash; <s class="cut">&#8377;1,999</s> &#8377;99 &rarr;</a>
+      <span class="cta-first">Only for the first 50 people</span>
     </div>
 
     <div class="final-meta-row">
@@ -921,7 +1115,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
 
 <style>
   .reg-modal-overlay{position:fixed;inset:0;background:rgba(20,28,60,0.6);backdrop-filter:blur(2px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;}
-  .reg-modal{position:relative;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,#3A4F8F,#2F4180);border-radius:18px;padding:36px 32px 32px;box-shadow:0 30px 70px -20px rgba(0,0,0,0.5);}
+  .reg-modal{position:relative;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,#2F3F7A,#26346A);border-radius:18px;padding:36px 32px 32px;box-shadow:0 30px 70px -20px rgba(0,0,0,0.5);}
   .reg-modal h3{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:24px;color:#FFFFFF;margin:0;text-align:center;}
   .reg-modal-sub{margin-top:8px;font-size:13.5px;color:#D5DAEE;text-align:center;}
   .reg-modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:26px;line-height:1;color:#D5DAEE;cursor:pointer;padding:4px 8px;}
@@ -933,7 +1127,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
   .register-form .cta-wrap{margin-top:6px;}
   .register-form .cta{width:100%;justify-content:center;}
   .register-form .cta:disabled{opacity:0.6;cursor:not-allowed;}
-  .reg-error{color:#FFD3D1;font-size:13px;margin-top:10px;}
+  .reg-error{color:#C9D3F5;font-size:13px;margin-top:10px;}
   .reg-thankyou{max-width:420px;margin:26px auto 0;text-align:center;}
   .reg-thankyou h3{font-family:Arial,Helvetica,sans-serif;color:#FFFFFF;font-size:24px;margin-bottom:10px;}
   .reg-thankyou p{color:#D5DAEE;font-size:14.5px;line-height:1.6;margin-bottom:20px;}
@@ -999,7 +1193,7 @@ document.addEventListener('keydown', function(e){
 <footer>
   <div class="foot-links"><a href="privacy-policy.html">Privacy Policy</a><span>|</span><a href="terms-and-conditions.html">Terms &amp; Conditions</a><span>|</span><a href="privacy-policy.html#disclaimer">Disclaimer</a></div>
   <p class="foot-disc">This site is not part of the Facebook or Instagram websites or of Meta Platforms, Inc., and is not endorsed by Meta in any way. Results vary from child to child and are not guaranteed.</p>
-  <p>Being Performer &middot; Manika Goel &middot; The F.O.C.U.S. Method&trade; &copy; 2026. All rights reserved.</p>
+  <p>Being Performer &middot; Manika Goel&nbsp;&middot; &copy; 2026. All rights reserved.</p>
 </footer>
 
 <script>
@@ -1009,6 +1203,8 @@ function playFFDVideo(el, id){
   iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1';
   iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
   iframe.allowFullscreen = true;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  iframe.title = 'Parent testimonial video';
   iframe.style.width = '100%';
   iframe.style.aspectRatio = '9/16';
   iframe.style.display = 'block';
