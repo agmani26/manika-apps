@@ -10,17 +10,26 @@
  * ---------------------------------------------------------------------------
  */
 
-// Anyone with one of these can open the paid pages. Add one per batch if you
-// like — removing a code locks out everyone who was using it, nobody else.
-const ACCESS_CODES = [
-  "FOCUS2026",
-];
-
-// The pages that need a code. Everything else on the site stays open.
-const GATED_PATHS = [
-  "/focus-challenge-hub/",
-  "/focus-challenge-hub-selfstart/",
-  "/focus-challenge-hub-selfstart-b/",
+// Each gate = a set of pages + the codes that open ONLY those pages.
+// A code listed under one gate does NOT open the other gates. Removing a code
+// locks out everyone who was using it, nobody else.
+const GATES = [
+  {
+    // Paid Focus Challenge hubs
+    paths: [
+      "/focus-challenge-hub/",
+      "/focus-challenge-hub-selfstart/",
+      "/focus-challenge-hub-selfstart-b/",
+    ],
+    codes: ["FOCUS2026"],
+  },
+  // OFF ON PURPOSE (2026-10-27): L1 students already use /know-your-brain-hub/
+  // with the plain link and have not been given a code. Switch this on ONLY
+  // after sending them a code (KNOWBRAIN or FOCUS2026).
+  // {
+  //   paths: ["/know-your-brain-hub/"],
+  //   codes: ["KNOWBRAIN", "FOCUS2026"],
+  // },
 ];
 
 // How long someone stays signed in after entering a code — 180 days.
@@ -28,11 +37,16 @@ const REMEMBER_FOR = 60 * 60 * 24 * 180;
 
 const COOKIE_NAME = "mg_access";
 
-const isValid = (code) =>
-  ACCESS_CODES.some((c) => c.toUpperCase() === String(code || "").trim().toUpperCase());
+const isValid = (code, codes) =>
+  !!codes && codes.some((c) => c.toUpperCase() === String(code || "").trim().toUpperCase());
 
-const isGated = (pathname) =>
-  GATED_PATHS.some((p) => pathname === p || pathname === p.slice(0, -1) || pathname.startsWith(p));
+// Returns the list of codes for this page, or null if the page is open to all.
+const codesFor = (pathname) => {
+  const gate = GATES.find((g) =>
+    g.paths.some((p) => pathname === p || pathname === p.slice(0, -1) || pathname.startsWith(p))
+  );
+  return gate ? gate.codes : null;
+};
 
 function codeFromCookie(request) {
   const header = request.headers.get("Cookie") || "";
@@ -59,13 +73,14 @@ export default {
       return handleVisionBoardAdmin(url, env);
     }
 
-    if (!isGated(url.pathname)) {
+    const codes = codesFor(url.pathname);
+    if (!codes) {
       return env.ASSETS.fetch(request);
     }
 
     // A code was just submitted — remember it and send them to the clean URL.
     const submitted = url.searchParams.get("code");
-    if (submitted !== null && isValid(submitted)) {
+    if (submitted !== null && isValid(submitted, codes)) {
       url.searchParams.delete("code");
       return new Response(null, {
         status: 302,
@@ -80,7 +95,7 @@ export default {
     }
 
     // Already let in before.
-    if (isValid(codeFromCookie(request))) {
+    if (isValid(codeFromCookie(request), codes)) {
       return env.ASSETS.fetch(request);
     }
 

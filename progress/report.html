@@ -54,6 +54,11 @@
       <button class="alt" id="csv">Download CSV</button>
       <button class="alt" id="reload">Refresh</button>
     </div>
+    <div class="card">
+      <h2>Week the parents' link opens on</h2>
+      <p class="muted">One link for every week. Change this each week and the form opens on that week.</p>
+      <div class="bar"><select id="curwk"></select><button id="saveWk">Save</button><span class="muted" id="wmsg"></span></div>
+    </div>
     <div class="stats" id="stats"></div>
 
     <div class="card">
@@ -185,6 +190,8 @@
         for (var i=1;i<=6;i++){ var o = document.createElement('option'); o.value = i; o.textContent = 'Week '+i; $('wk').appendChild(o); }
         var maxW = DATA.submissions.reduce(function(m,s){ return Math.max(m,s.week); }, 1); $('wk').value = maxW;
       } else $('wk').value = cur;
+      if (!$('curwk').options.length){ for (var j=1;j<=6;j++){ var oo = document.createElement('option'); oo.value = j; oo.textContent = 'Week '+j; $('curwk').appendChild(oo); } }
+      $('curwk').value = DATA.currentWeek || 1;
       $('roster').value = (DATA.roster||[]).map(function(r){ return [r.parentName, r.phone10, r.child].join(', '); }).join('\n');
       render();
     });
@@ -192,6 +199,11 @@
   $('go').onclick = function(){ KEY = $('key').value.trim(); $('lerr').textContent = ''; if (KEY) load(); };
   $('key').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('go').click(); });
   $('wk').onchange = render; $('reload').onclick = load; $('csv').onclick = csv;
+  $('saveWk').onclick = function(){
+    fetch('/api/week', {method:'POST', headers:{'Content-Type':'application/json','X-Report-Key':KEY}, body:JSON.stringify({week:Number($('curwk').value)})}).then(function(r){ return r.json(); }).then(function(j){
+      $('wmsg').textContent = j.ok ? 'Saved. The link now opens on Week '+j.week+'.' : 'Could not save.';
+    });
+  };
   $('saveRoster').onclick = function(){
     var roster = $('roster').value.split(/\n/).map(function(l){ var p = l.split(','); return {parentName:(p[0]||'').trim(), phone10:(p[1]||'').replace(/\D/g,'').slice(-10), child:(p[2]||'').trim()}; }).filter(function(r){ return r.parentName || r.phone10; });
     fetch('/api/roster', {method:'POST', headers:{'Content-Type':'application/json','X-Report-Key':KEY}, body:JSON.stringify({roster:roster})}).then(function(r){ return r.json(); }).then(function(j){

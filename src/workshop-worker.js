@@ -36,6 +36,66 @@ export default {
       return json({ ok: true });
     }
 
+    // ---- Razorpay popup checkout: create an order (amount is fixed on the server) ----
+    if (url.pathname === "/api/create-order" && request.method === "POST") {
+      if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) return json({ error: "Payments not configured" }, 503);
+      let data;
+      try { data = await request.json(); } catch { return json({ error: "Invalid request" }, 400); }
+      const name = (data.name || "").toString().trim().slice(0, 100);
+      const phone = (data.phone || "").toString().trim().slice(0, 20);
+      const email = (data.email || "").toString().trim().slice(0, 120);
+      if (!name || !phone || !/^\S+@\S+\.\S+$/.test(email)) return json({ error: "Please fill in all fields correctly." }, 400);
+      const res = await fetch("https://api.razorpay.com/v1/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Basic " + btoa(env.RAZORPAY_KEY_ID + ":" + env.RAZORPAY_KEY_SECRET),
+        },
+        body: JSON.stringify({
+          amount: 9900,
+          currency: "INR",
+          receipt: "ffd-" + Date.now(),
+          notes: { name, phone, email, workshop: "Freedom From Distraction, 6 Nov 2026" },
+        }),
+      });
+      const order = await res.json();
+      if (!res.ok || !order.id) {
+        console.error("Razorpay order failed:", JSON.stringify(order));
+        return json({ error: "Could not start payment" }, 502);
+      }
+      // Save the lead right away (unpaid) so you can follow up even if they do not finish paying
+      await env.WORKSHOP_LEADS.put(
+        "order-" + order.id,
+        JSON.stringify({ name, phone, email, orderId: order.id, paid: false, submittedAt: new Date().toISOString() })
+      );
+      return json({ ok: true, order_id: order.id, key_id: env.RAZORPAY_KEY_ID, amount: order.amount });
+    }
+
+    // ---- Razorpay popup checkout: verify the payment signature, then mark the lead as paid ----
+    if (url.pathname === "/api/verify-payment" && request.method === "POST") {
+      if (!env.RAZORPAY_KEY_SECRET) return json({ error: "Payments not configured" }, 503);
+      let d;
+      try { d = await request.json(); } catch { return json({ error: "Invalid request" }, 400); }
+      const orderId = (d.razorpay_order_id || "").toString();
+      const paymentId = (d.razorpay_payment_id || "").toString();
+      const signature = (d.razorpay_signature || "").toString();
+      if (!orderId || !paymentId || !signature) return json({ error: "Invalid request" }, 400);
+      const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.RAZORPAY_KEY_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(orderId + "|" + paymentId));
+      const expected = [...new Uint8Array(sigBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      if (expected !== signature) return json({ error: "Payment could not be verified" }, 400);
+      const raw = await env.WORKSHOP_LEADS.get("order-" + orderId);
+      if (raw) {
+        const lead = JSON.parse(raw);
+        lead.paid = true;
+        lead.paymentId = paymentId;
+        lead.paidAt = new Date().toISOString();
+        await env.WORKSHOP_LEADS.put("order-" + orderId, JSON.stringify(lead));
+        try { await sendAiSensyConfirmation(env, lead.name, lead.phone); } catch (err) { console.error("AiSensy send failed:", err); }
+      }
+      return json({ ok: true });
+    }
+
     // Clean URL for the post-registration thank-you page (the ads conversion page)
     if (url.pathname === "/thank-you" || url.pathname === "/thank-you/") {
       return env.ASSETS.fetch(new Request(new URL("/thank-you.html", url), request));
@@ -109,9 +169,105 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(sendDueReminders(env));
+    // Two cron triggers (see wrangler-workshop.jsonc): every 5 minutes pulls new Facebook lead-form leads,
+    // hourly sends the 24h reminders.
+    if (event.cron === FB_LEADS_CRON) {
+      ctx.waitUntil(pullFacebookLeads(env));
+    } else {
+      ctx.waitUntil(sendDueReminders(env));
+    }
   },
 };
+
+const FB_LEADS_CRON = "*/5 * * * *";
+const FB_MAX_ATTEMPTS = 3;
+
+const last10 = (p) => String(p || "").replace(/\D/g, "").slice(-10);
+
+function isBlockedPhone(env, phone) {
+  // BLOCKED_PHONES is a Cloudflare secret (comma-separated 10-digit numbers) so the numbers never sit in the code.
+  const list = (env.BLOCKED_PHONES || "").split(",").map((s) => last10(s)).filter(Boolean);
+  return list.includes(last10(phone));
+}
+
+// Polls the Facebook Lead Ads form for new leads and sends each one the AiSensy confirmation (with the group link).
+// Free replacement for a Pabbly connection. Needs three things set on the worker:
+//   FB_PAGE_TOKEN  (secret)  Facebook access token that can read the form's leads
+//   FB_FORM_ID     (var)     the lead form's ID
+//   FB_LEADS_AFTER (var)     ISO time; only leads created AFTER this are messaged, so old leads never get a message
+async function pullFacebookLeads(env) {
+  if (!env.FB_PAGE_TOKEN || !env.FB_FORM_ID || !env.FB_LEADS_AFTER) return;
+  const after = new Date(env.FB_LEADS_AFTER).getTime();
+  const version = env.FB_GRAPH_VERSION || "v24.0";
+
+  let res;
+  try {
+    res = await fetch(
+      `https://graph.facebook.com/${version}/${env.FB_FORM_ID}/leads?fields=id,created_time,field_data&limit=50`,
+      { headers: { Authorization: `Bearer ${env.FB_PAGE_TOKEN}` } }
+    );
+  } catch (err) {
+    console.error("Facebook leads fetch failed:", err);
+    return;
+  }
+  if (!res.ok) {
+    console.error(`Facebook leads ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    return;
+  }
+  const payload = await res.json();
+  const fresh = (payload.data || []).filter((l) => new Date(l.created_time).getTime() > after);
+  if (!fresh.length) return;
+
+  // Phones already registered on the landing page, so nobody gets the same message twice.
+  let known = null;
+  const knownPhones = async () => {
+    if (!known) known = new Set((await getAllLeads(env)).map((l) => last10(l.phone)));
+    return known;
+  };
+
+  for (const l of fresh.reverse()) {
+    const key = `fb-${l.id}`;
+    const existingRaw = await env.WORKSHOP_LEADS.get(key);
+    let lead = existingRaw ? JSON.parse(existingRaw) : null;
+
+    if (!lead) {
+      const f = {};
+      for (const x of l.field_data || []) f[x.name] = (x.values || [])[0] || "";
+      const name = (f.full_name || f.name || [f.first_name, f.last_name].filter(Boolean).join(" ")).trim();
+      const phone = (f.phone_number || f.phone || "").trim();
+      const email = (f.email || "").trim();
+
+      if (isBlockedPhone(env, phone)) {
+        // Keep no personal details for someone who asked to be removed; just remember the id so it is not retried.
+        await env.WORKSHOP_LEADS.put(key, JSON.stringify({ fbLeadId: l.id, submittedAt: l.created_time, excluded: true, blocked: true }));
+        continue;
+      }
+      lead = { name, phone, email, submittedAt: l.created_time, source: "facebook-form", fbLeadId: l.id, attempts: 0 };
+      if (!last10(phone)) {
+        lead.excluded = true; lead.note = "no phone number on the form";
+      } else if ((await knownPhones()).has(last10(phone))) {
+        lead.note = "already registered on the landing page, no second message sent";
+        lead.confirmationSentAt = "skipped-duplicate";
+      }
+    }
+
+    if (lead.confirmationSentAt || lead.excluded || lead.attempts >= FB_MAX_ATTEMPTS) {
+      if (!existingRaw) await env.WORKSHOP_LEADS.put(key, JSON.stringify(lead));
+      continue;
+    }
+
+    lead.attempts = (lead.attempts || 0) + 1;
+    try {
+      await sendAiSensyConfirmation(env, lead.name || "there", lead.phone);
+      lead.confirmationSentAt = new Date().toISOString();
+      delete lead.confirmationError;
+    } catch (err) {
+      lead.confirmationError = String(err).slice(0, 200);
+      console.error(`Facebook lead ${l.id} confirmation failed (attempt ${lead.attempts}):`, err);
+    }
+    await env.WORKSHOP_LEADS.put(key, JSON.stringify(lead));
+  }
+}
 
 const REMINDER_DELAY_MS = 24 * 60 * 60 * 1000;
 
@@ -309,6 +465,19 @@ function normalizeIndianPhone(raw) {
   return digits;
 }
 
+// The confirmation template's variables, in the order the approved AiSensy template expects them.
+// CONFIRM_PARAMS is a comma-separated list of: name, date, time, link (default "name" = the original 1-variable template).
+// The date and time come from the same vars as the landing page, so change them in one place per workshop.
+function confirmationParams(env, name) {
+  const parts = {
+    name: name.split(" ")[0] || name,
+    date: env.WORKSHOP_DATE_TEXT || "",
+    time: env.WORKSHOP_TIME_TEXT || "",
+    link: env.WORKSHOP_JOIN_LINK || "",
+  };
+  return (env.CONFIRM_PARAMS || "name").split(",").map((k) => parts[k.trim()] ?? "");
+}
+
 async function sendAiSensyConfirmation(env, name, phone) {
   const destination = normalizeIndianPhone(phone);
   const res = await fetch("https://backend.aisensy.com/campaign/t1/api/v2", {
@@ -316,10 +485,10 @@ async function sendAiSensyConfirmation(env, name, phone) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       apiKey: env.AISENSY_API_KEY,
-      campaignName: "Parents Workshop",
+      campaignName: env.WORKSHOP_CONFIRM_CAMPAIGN || "Manika Goel FFD workshop",
       destination,
       userName: name,
-      templateParams: [],
+      templateParams: confirmationParams(env, name),
       source: "workshop-registration",
       media: {},
       buttons: [],

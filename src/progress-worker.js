@@ -71,6 +71,20 @@ export default {
       return json({ ok: true });
     }
 
+    // ---- which week the shared form opens on (Manika sets it from the report page) ----
+    if (url.pathname === "/api/week") {
+      if (request.method === "POST") {
+        if (!authed(request, env)) return json({ error: "Wrong key" }, 401);
+        let d;
+        try { d = await request.json(); } catch { return json({ error: "Invalid request" }, 400); }
+        const w = num(d.week, 1, 6);
+        if (!w) return json({ error: "Invalid week" }, 400);
+        await env.L1_PROGRESS.put("currentWeek", String(w));
+        return json({ ok: true, week: w });
+      }
+      return json({ week: num(await env.L1_PROGRESS.get("currentWeek"), 1, 6) || 1 });
+    }
+
     // ---- Manika's report (private key required) ----
     if (url.pathname === "/api/report") {
       if (!authed(request, env)) return json({ error: "Wrong key" }, 401);
@@ -85,7 +99,7 @@ export default {
       subs.sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
       let roster = [];
       try { roster = JSON.parse((await env.L1_PROGRESS.get("roster")) || "[]"); } catch {}
-      return json({ ok: true, submissions: subs, roster });
+      return json({ ok: true, submissions: subs, roster, currentWeek: num(await env.L1_PROGRESS.get("currentWeek"), 1, 6) || 1 });
     }
 
     if (url.pathname === "/api/roster") {
