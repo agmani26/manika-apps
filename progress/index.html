@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Weekly Progress Check-in | Manika Goel</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#EEF1FC;font-family:Arial,Helvetica,sans-serif;color:#22294A;line-height:1.5;padding:16px 14px 60px;}
+  .wrap{max-width:680px;margin:0 auto;}
+  header{background:#2F3F7A;color:#fff;border-radius:18px;padding:26px 22px;text-align:center;}
+  header .pill{display:inline-block;background:#3A4F9E;border-radius:100px;padding:6px 16px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
+  header h1{margin-top:12px;font-size:clamp(24px,6vw,32px);line-height:1.2;}
+  header p{margin-top:10px;font-size:16px;opacity:.92;}
+  section{background:#fff;border-radius:16px;padding:22px 18px;margin-top:16px;box-shadow:0 8px 24px -16px rgba(34,41,74,.4);}
+  section h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#3A4F9E;margin-bottom:4px;}
+  section .sub{font-size:14px;color:#5A6797;margin-bottom:6px;}
+  .q{margin-top:20px;}
+  .q label.t{display:block;font-weight:700;font-size:16.5px;margin-bottom:8px;}
+  .q .hint{display:block;font-weight:400;font-size:13.5px;color:#5A6797;margin-top:2px;}
+  input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #C9D1EE;border-radius:10px;background:#fff;color:#22294A;}
+  textarea{min-height:96px;resize:vertical;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#3A4F9E;box-shadow:0 0 0 3px rgba(58,79,158,.18);}
+  .opts{display:flex;flex-direction:column;gap:8px;}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1.5px solid #C9D1EE;border-radius:10px;cursor:pointer;font-size:15.5px;}
+  .opt input{margin-top:3px;width:18px;height:18px;accent-color:#3A4F9E;flex:0 0 auto;}
+  .opt:has(input:checked){background:#EEF1FC;border-color:#3A4F9E;font-weight:700;}
+  .scale{display:grid;gap:6px;}
+  .scale.s8{grid-template-columns:repeat(8,1fr);} .scale.s10{grid-template-columns:repeat(5,1fr);}
+  .scale label{position:relative;}
+  .scale input{position:absolute;opacity:0;}
+  .scale span{display:block;text-align:center;padding:13px 0;border:1.5px solid #C9D1EE;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer;background:#fff;}
+  .scale input:checked+span{background:#3A4F9E;color:#fff;border-color:#3A4F9E;}
+  .ends{display:flex;justify-content:space-between;font-size:12.5px;color:#5A6797;margin-top:6px;}
+  .btn{display:block;width:100%;margin-top:22px;background:#3A4F9E;color:#fff;border:0;border-radius:100px;padding:18px;font:inherit;font-size:18px;font-weight:800;cursor:pointer;}
+  .btn:disabled{opacity:.6;}
+  .err{display:none;margin-top:14px;background:#FDECEC;color:#B3261E;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:700;}
+  .hp{position:absolute;left:-9999px;}
+  .done{display:none;background:#fff;border-radius:18px;padding:34px 22px;margin-top:16px;text-align:center;box-shadow:0 8px 24px -16px rgba(34,41,74,.4);}
+  .done h2{font-size:26px;color:#2F3F7A;}
+  .done p{margin-top:12px;font-size:17px;}
+  .foot{text-align:center;font-size:13px;color:#5A6797;margin-top:22px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="pill">Level 1 Program</span>
+    <h1>Weekly Progress Check-in</h1>
+    <p>Takes 5 minutes. There are no right or wrong answers. The more honest you are, the better I can guide your child. "Not this week" is a perfectly fine answer. 🙏</p>
+  </header>
+
+  <form id="f" novalidate>
+    <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+
+    <section>
+      <h2>1. About you</h2>
+      <div class="q"><label class="t" for="parentName">Your name</label><input type="text" id="parentName" autocomplete="name"></div>
+      <div class="q"><label class="t" for="whatsapp">Your WhatsApp number</label><input type="tel" id="whatsapp" inputmode="tel" autocomplete="tel"></div>
+      <div class="q"><label class="t" for="child">Your child's name</label><input type="text" id="child"></div>
+      <div class="q"><label class="t" for="week">Which week are you reporting on?</label>
+        <select id="week"><option value="">Choose the week</option><option value="1">Week 1</option><option value="2">Week 2</option><option value="3">Week 3</option><option value="4">Week 4</option><option value="5">Week 5</option><option value="6">Week 6</option></select></div>
+    </section>
+
+    <section>
+      <h2>2. Did everything get done?</h2>
+      <div class="q"><label class="t">How much of this week's program did you complete?</label>
+        <div class="opts" data-name="completion">
+          <label class="opt"><input type="radio" name="completion" value="Everything"> Everything</label>
+          <label class="opt"><input type="radio" name="completion" value="Most of it"> Most of it</label>
+          <label class="opt"><input type="radio" name="completion" value="Some of it"> Some of it</label>
+          <label class="opt"><input type="radio" name="completion" value="Very little"> Very little</label>
+          <label class="opt"><input type="radio" name="completion" value="Nothing"> Nothing yet</label>
+        </div></div>
+      <div class="q"><label class="t">What did get done? <span class="hint">Tick everything you completed this week</span></label>
+        <div class="opts" data-name="parts">
+          <label class="opt"><input type="checkbox" value="Live session"> I attended the live session</label>
+          <label class="opt"><input type="checkbox" value="Recording"> I watched the live session recording</label>
+          <label class="opt"><input type="checkbox" value="Parent lesson"> I watched the parent lesson</label>
+          <label class="opt"><input type="checkbox" value="Child lessons"> My child watched their lessons</label>
+          <label class="opt"><input type="checkbox" value="Home mission"> My child did the home mission</label>
+          <label class="opt"><input type="checkbox" value="Nothing"> None of these</label>
+        </div></div>
+      <div class="q"><label class="t" for="win">What is ONE thing you or your child learned this week?</label><textarea id="win"></textarea></div>
+    </section>
+
+    <section>
+      <h2>3. Practice</h2>
+      <p class="sub">Please answer exactly as it happened. This is how I find out what is really going on.</p>
+      <div class="q"><label class="t">On how many days this week did your child practise?</label>
+        <div class="scale s8" data-name="daysPracticed">
+          <label><input type="radio" name="daysPracticed" value="0"><span>0</span></label><label><input type="radio" name="daysPracticed" value="1"><span>1</span></label><label><input type="radio" name="daysPracticed" value="2"><span>2</span></label><label><input type="radio" name="daysPracticed" value="3"><span>3</span></label><label><input type="radio" name="daysPracticed" value="4"><span>4</span></label><label><input type="radio" name="daysPracticed" value="5"><span>5</span></label><label><input type="radio" name="daysPracticed" value="6"><span>6</span></label><label><input type="radio" name="daysPracticed" value="7"><span>7</span></label>
+        </div></div>
+      <div class="q"><label class="t">On a practice day, how long did your child practise?</label>
+        <div class="opts" data-name="sessionLength">
+          <label class="opt"><input type="radio" name="sessionLength" value="Did not practise"> Did not practise</label>
+          <label class="opt"><input type="radio" name="sessionLength" value="Under 5 minutes"> Under 5 minutes</label>
+          <label class="opt"><input type="radio" name="sessionLength" value="5 to 10 minutes"> 5 to 10 minutes</label>
+          <label class="opt"><input type="radio" name="sessionLength" value="10 minutes or more"> 10 minutes or more</label>
+        </div></div>
+      <div class="q"><label class="t" for="practiceDescribe">Describe one practice session. What did your child actually do? <span class="hint">Which technique, how they did it, how they felt about it</span></label><textarea id="practiceDescribe"></textarea></div>
+    </section>
+
+    <section>
+      <h2>4. Using it in studies</h2>
+      <div class="q"><label class="t">Did your child use this week's technique in real studies (homework, revision, tests)?</label>
+        <div class="opts" data-name="usedInStudies">
+          <label class="opt"><input type="radio" name="usedInStudies" value="Yes, several times"> Yes, several times</label>
+          <label class="opt"><input type="radio" name="usedInStudies" value="Once or twice"> Once or twice</label>
+          <label class="opt"><input type="radio" name="usedInStudies" value="Only in practice"> Only in practice, not in studies</label>
+          <label class="opt"><input type="radio" name="usedInStudies" value="Not at all"> Not at all</label>
+        </div></div>
+      <div class="q"><label class="t" for="studiesExample">Give one real example. What did they study, and how did they use the technique? <span class="hint">If they did not, tell me what stopped them</span></label><textarea id="studiesExample"></textarea></div>
+    </section>
+
+    <section>
+      <h2>5. Your involvement</h2>
+      <div class="q"><label class="t">How involved were you with your child's practice?</label>
+        <div class="opts" data-name="involvement">
+          <label class="opt"><input type="radio" name="involvement" value="Sat with them every day"> I sat with them almost every day</label>
+          <label class="opt"><input type="radio" name="involvement" value="A few times"> A few times</label>
+          <label class="opt"><input type="radio" name="involvement" value="Only checked in"> I only checked in</label>
+          <label class="opt"><input type="radio" name="involvement" value="Not involved"> Not involved this week</label>
+        </div></div>
+      <div class="q"><label class="t" for="practisedTogether">Did you practise anything yourself along with your child? What? <span class="hint">It is fine if the answer is "no"</span></label><textarea id="practisedTogether" style="min-height:70px"></textarea></div>
+    </section>
+
+    <section>
+      <h2>6. 30 Days Limitless Mindset Challenge</h2>
+      <div class="q"><label class="t">How many days this week did you complete the day's task?</label>
+        <div class="scale s8" data-name="mindsetDays">
+          <label><input type="radio" name="mindsetDays" value="0"><span>0</span></label><label><input type="radio" name="mindsetDays" value="1"><span>1</span></label><label><input type="radio" name="mindsetDays" value="2"><span>2</span></label><label><input type="radio" name="mindsetDays" value="3"><span>3</span></label><label><input type="radio" name="mindsetDays" value="4"><span>4</span></label><label><input type="radio" name="mindsetDays" value="5"><span>5</span></label><label><input type="radio" name="mindsetDays" value="6"><span>6</span></label><label><input type="radio" name="mindsetDays" value="7"><span>7</span></label>
+        </div></div>
+      <div class="q"><label class="t">Did your child take part in it?</label>
+        <div class="opts" data-name="mindsetChild">
+          <label class="opt"><input type="radio" name="mindsetChild" value="Every day"> Every day</label>
+          <label class="opt"><input type="radio" name="mindsetChild" value="Sometimes"> Sometimes</label>
+          <label class="opt"><input type="radio" name="mindsetChild" value="No"> No</label>
+        </div></div>
+    </section>
+
+    <section>
+      <h2>7. How is it going?</h2>
+      <div class="q"><label class="t">On a scale of 1 to 10, how is your child's progress so far?</label>
+        <div class="scale s10" data-name="progress">
+          <label><input type="radio" name="progress" value="1"><span>1</span></label><label><input type="radio" name="progress" value="2"><span>2</span></label><label><input type="radio" name="progress" value="3"><span>3</span></label><label><input type="radio" name="progress" value="4"><span>4</span></label><label><input type="radio" name="progress" value="5"><span>5</span></label><label><input type="radio" name="progress" value="6"><span>6</span></label><label><input type="radio" name="progress" value="7"><span>7</span></label><label><input type="radio" name="progress" value="8"><span>8</span></label><label><input type="radio" name="progress" value="9"><span>9</span></label><label><input type="radio" name="progress" value="10"><span>10</span></label>
+        </div><div class="ends"><span>No change</span><span>Big change</span></div></div>
+      <div class="q"><label class="t" for="progressWhy">Why that number, and not higher? <span class="hint">What are you seeing in your child that made you pick it?</span></label><textarea id="progressWhy"></textarea></div>
+      <div class="q"><label class="t">How keen is your child to do the practice?</label>
+        <div class="scale s10" data-name="childEnergy">
+          <label><input type="radio" name="childEnergy" value="1"><span>1</span></label><label><input type="radio" name="childEnergy" value="2"><span>2</span></label><label><input type="radio" name="childEnergy" value="3"><span>3</span></label><label><input type="radio" name="childEnergy" value="4"><span>4</span></label><label><input type="radio" name="childEnergy" value="5"><span>5</span></label><label><input type="radio" name="childEnergy" value="6"><span>6</span></label><label><input type="radio" name="childEnergy" value="7"><span>7</span></label><label><input type="radio" name="childEnergy" value="8"><span>8</span></label><label><input type="radio" name="childEnergy" value="9"><span>9</span></label><label><input type="radio" name="childEnergy" value="10"><span>10</span></label>
+        </div><div class="ends"><span>Avoids it</span><span>Loves it</span></div></div>
+      <div class="q"><label class="t">Honestly, how much effort did YOU put in this week as a parent?</label>
+        <div class="scale s10" data-name="parentEffort">
+          <label><input type="radio" name="parentEffort" value="1"><span>1</span></label><label><input type="radio" name="parentEffort" value="2"><span>2</span></label><label><input type="radio" name="parentEffort" value="3"><span>3</span></label><label><input type="radio" name="parentEffort" value="4"><span>4</span></label><label><input type="radio" name="parentEffort" value="5"><span>5</span></label><label><input type="radio" name="parentEffort" value="6"><span>6</span></label><label><input type="radio" name="parentEffort" value="7"><span>7</span></label><label><input type="radio" name="parentEffort" value="8"><span>8</span></label><label><input type="radio" name="parentEffort" value="9"><span>9</span></label><label><input type="radio" name="parentEffort" value="10"><span>10</span></label>
+        </div><div class="ends"><span>Very little</span><span>My best</span></div></div>
+    </section>
+
+    <section>
+      <h2>8. Challenges and support</h2>
+      <div class="q"><label class="t">What got in the way this week? <span class="hint">Tick all that apply</span></label>
+        <div class="opts" data-name="challenges">
+          <label class="opt"><input type="checkbox" value="Child not interested"> My child was not interested</label>
+          <label class="opt"><input type="checkbox" value="No time"> No time in our day</label>
+          <label class="opt"><input type="checkbox" value="Technique confusing"> The technique was confusing</label>
+          <label class="opt"><input type="checkbox" value="Phone or TV distraction"> Phone, games or TV distraction</label>
+          <label class="opt"><input type="checkbox" value="School or exam pressure"> School or exam pressure</label>
+          <label class="opt"><input type="checkbox" value="Tech problem"> Problem with videos or links</label>
+          <label class="opt"><input type="checkbox" value="Not sure how to help"> I am not sure how to help my child</label>
+          <label class="opt"><input type="checkbox" value="Forgot"> We forgot</label>
+          <label class="opt"><input type="checkbox" value="No challenge"> No challenge this week</label>
+        </div></div>
+      <div class="q"><label class="t" for="challengeText">Tell me about the biggest challenge. <span class="hint">What happened, in your own words?</span></label><textarea id="challengeText"></textarea></div>
+      <div class="q"><label class="t" for="triedToSolve">What have you already tried to solve it?</label><textarea id="triedToSolve" style="min-height:70px"></textarea></div>
+      <div class="q"><label class="t" for="supportNeeded">What guidance or support do you need from me right now?</label><textarea id="supportNeeded"></textarea></div>
+      <div class="q"><label class="t">Would you like a short call with me this week?</label>
+        <div class="opts" data-name="wantCall">
+          <label class="opt"><input type="radio" name="wantCall" value="Yes please"> Yes please</label>
+          <label class="opt"><input type="radio" name="wantCall" value="Not needed"> Not needed right now</label>
+        </div></div>
+    </section>
+
+    <div class="err" id="err"></div>
+    <button class="btn" type="submit" id="btn">Submit my progress</button>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Thank you 🙏</h2>
+    <p>Your progress is submitted. I will read every answer. If you asked for a call or help, I will reach out on WhatsApp.</p>
+    <p style="font-size:15px;color:#5A6797">See you at the next session. Keep going, small steps every day. 💛</p>
+  </div>
+
+  <p class="foot">Manika Goel &middot; Mind Performance Coach</p>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  // remember who filled it last week so it is quick every week
+  ['parentName','whatsapp','child'].forEach(function(id){ $(id).value = store.get('l1p_'+id); });
+  var qw = new URLSearchParams(location.search).get('week');
+  if (qw && /^[1-6]$/.test(qw)) $('week').value = qw;
+
+  function radio(name){ var c = document.querySelector('input[name="'+name+'"]:checked'); return c ? c.value : ''; }
+  function checks(name){ return Array.prototype.map.call(document.querySelectorAll('[data-name="'+name+'"] input:checked'), function(i){ return i.value; }); }
+  function fail(msg){ var e = $('err'); e.textContent = msg; e.style.display = 'block'; e.scrollIntoView({behavior:'smooth', block:'center'}); }
+
+  $('f').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    $('err').style.display = 'none';
+    var d = {
+      website: $('website').value,
+      parentName: $('parentName').value.trim(), whatsapp: $('whatsapp').value.trim(), child: $('child').value.trim(), week: $('week').value,
+      completion: radio('completion'), parts: checks('parts'), win: $('win').value.trim(),
+      daysPracticed: radio('daysPracticed'), sessionLength: radio('sessionLength'), practiceDescribe: $('practiceDescribe').value.trim(),
+      usedInStudies: radio('usedInStudies'), studiesExample: $('studiesExample').value.trim(),
+      involvement: radio('involvement'), practisedTogether: $('practisedTogether').value.trim(),
+      mindsetDays: radio('mindsetDays'), mindsetChild: radio('mindsetChild'),
+      progress: radio('progress'), progressWhy: $('progressWhy').value.trim(), childEnergy: radio('childEnergy'), parentEffort: radio('parentEffort'),
+      challenges: checks('challenges'), challengeText: $('challengeText').value.trim(), triedToSolve: $('triedToSolve').value.trim(),
+      supportNeeded: $('supportNeeded').value.trim(), wantCall: radio('wantCall')
+    };
+    if (!d.parentName || !d.child || d.whatsapp.replace(/\D/g,'').length < 10 || !d.week){ fail('Please fill in your name, WhatsApp number, child\'s name and the week.'); return; }
+    if (!d.completion || d.daysPracticed === '' || !d.usedInStudies || !d.involvement || !d.progress){
+      fail('Please answer the main questions: how much got done, days practised, use in studies, your involvement and the 1 to 10 progress.'); return;
+    }
+    var b = $('btn'); b.disabled = true; b.textContent = 'Submitting...';
+    fetch('/api/submit', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(d) })
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+      .then(function(x){
+        if (!x.ok){ b.disabled = false; b.textContent = 'Submit my progress'; fail(x.j.error || 'Something went wrong. Please try again.'); return; }
+        store.set('l1p_parentName', d.parentName); store.set('l1p_whatsapp', d.whatsapp); store.set('l1p_child', d.child);
+        $('f').style.display = 'none'; $('done').style.display = 'block'; window.scrollTo(0,0);
+      })
+      .catch(function(){ b.disabled = false; b.textContent = 'Submit my progress'; fail('No internet connection. Please try again.'); });
+  });
+})();
+</script>
+</body>
+</html>

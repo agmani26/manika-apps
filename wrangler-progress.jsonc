@@ -1,0 +1,16 @@
+{
+  "name": "manika-progress",
+  "compatibility_date": "2024-09-23",
+  "main": "src/progress-worker.js",
+  "assets": {
+    "directory": "./progress",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "kv_namespaces": [
+    { "binding": "L1_PROGRESS", "id": "36b9b365337049d0bc2c46ed17b66db5" }
+  ],
+  "routes": [
+    { "pattern": "progress.manikagoel.com", "custom_domain": true }
+  ]
+}

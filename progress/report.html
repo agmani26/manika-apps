@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>L1 Progress Report | Manika</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#EEF1FC;font-family:Arial,Helvetica,sans-serif;color:#22294A;line-height:1.45;padding:16px 14px 60px;}
+  .wrap{max-width:980px;margin:0 auto;}
+  h1{font-size:26px;color:#2F3F7A;} h2{font-size:18px;color:#2F3F7A;margin-bottom:8px;}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;}
+  select,input,textarea,button{font:inherit;font-size:15px;}
+  select,input[type=password],textarea{padding:10px 12px;border:1.5px solid #C9D1EE;border-radius:10px;background:#fff;color:#22294A;}
+  button{background:#3A4F9E;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;}
+  button.alt{background:#fff;color:#3A4F9E;border:1.5px solid #3A4F9E;}
+  .card{background:#fff;border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 6px 20px -14px rgba(34,41,74,.4);}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px;}
+  .stat{background:#fff;border-radius:14px;padding:14px;text-align:center;}
+  .stat b{display:block;font-size:28px;color:#2F3F7A;} .stat span{font-size:13px;color:#5A6797;}
+  .tag{display:inline-block;border-radius:100px;padding:3px 10px;font-size:12px;font-weight:800;color:#fff;}
+  .G{background:#1E8E4E;} .A{background:#D98A00;} .R{background:#C62828;} .B{background:#3A4F9E;}
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#5A6797;padding:8px 6px;border-bottom:2px solid #E0E5F7;}
+  td{padding:10px 6px;border-bottom:1px solid #EEF1FC;vertical-align:top;}
+  tr.row{cursor:pointer;} tr.row:hover td{background:#F6F8FF;}
+  .detail td{background:#F6F8FF;font-size:14px;}
+  .detail dl{display:grid;grid-template-columns:200px 1fr;gap:6px 12px;}
+  .detail dt{font-weight:700;color:#3A4F9E;} .detail dd{white-space:pre-wrap;word-break:break-word;}
+  .flags{margin-top:4px;font-size:13px;color:#B3261E;font-weight:700;}
+  .scroll{overflow-x:auto;}
+  .muted{color:#5A6797;font-size:14px;}
+  .pend a{color:#1E8E4E;font-weight:700;text-decoration:none;}
+  textarea{width:100%;min-height:110px;margin-top:8px;}
+  @media(max-width:640px){.detail dl{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>L1 Progress Report</h1>
+  <p class="muted">Who submitted, who did not, and what is really happening.</p>
+
+  <div class="card" id="login">
+    <h2>Enter your report key</h2>
+    <div class="bar"><input type="password" id="key" placeholder="Report key"><button id="go">Open report</button></div>
+    <p class="muted" id="lerr" style="margin-top:8px;color:#B3261E"></p>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="bar">
+      <label for="wk"><b>Week</b></label>
+      <select id="wk"></select>
+      <button class="alt" id="csv">Download CSV</button>
+      <button class="alt" id="reload">Refresh</button>
+    </div>
+    <div class="stats" id="stats"></div>
+
+    <div class="card">
+      <h2>Needs your attention</h2>
+      <div id="attn" class="muted">Nothing flagged.</div>
+    </div>
+
+    <div class="card pend">
+      <h2>Not submitted yet</h2>
+      <div id="pending" class="muted"></div>
+    </div>
+
+    <div class="card">
+      <h2>Submissions</h2>
+      <p class="muted" style="margin-bottom:8px">Tap a row to read all the answers.</p>
+      <div class="scroll"><table id="tbl"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Enrolled parents (roster)</h2>
+      <p class="muted">One per line: <b>Parent name, WhatsApp number, Child name</b>. This is how the "not submitted yet" list works.</p>
+      <textarea id="roster" placeholder="Priya Sharma, 9876543210, Aarav"></textarea>
+      <div class="bar"><button id="saveRoster">Save roster</button><span class="muted" id="rmsg"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = '', DATA = {submissions:[], roster:[]};
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var ls = { get:function(k){ try{return localStorage.getItem(k)||'';}catch(e){return '';} }, set:function(k,v){ try{localStorage.setItem(k,v);}catch(e){} } };
+
+  function status(s){
+    var d = s.daysPracticed == null ? 0 : s.daysPracticed, used = s.usedInStudies, flags = [], st;
+    var used0 = used === 'Not at all' || used === 'Only in practice', usedY = used === 'Yes, several times' || used === 'Once or twice';
+    if (d >= 5 && usedY) st = 'G'; else if (d <= 2 || (used0 && d <= 3)) st = 'R'; else st = 'A';
+    if (d <= 2 && s.progress != null && s.progress <= 4) flags.push('Low practice, low progress: the child is not practising yet, so the program has not had a chance to work.');
+    if (d >= 5 && usedY && s.progress != null && s.progress <= 4) flags.push('Practising and using it, but still low progress. Worth a call.');
+    if (s.involvement === 'Not involved' || s.involvement === 'Only checked in') flags.push('Parent not involved in practice.');
+    if (s.sessionLength === 'Did not practise' || s.sessionLength === 'Under 5 minutes') flags.push('Sessions are too short or not happening.');
+    if (s.wantCall === 'Yes please') flags.push('Asked for a call.');
+    if ((s.supportNeeded || '').length > 3 && !/^(no|nil|nothing|none|na|n\/a)\W*$/i.test(s.supportNeeded)) flags.push('Asked for guidance.');
+    if (s.mindsetDays != null && s.mindsetDays <= 2) flags.push('Not following the 30 Days Mindset challenge.');
+    return {st:st, flags:flags};
+  }
+  function ist(t){ var d = new Date(new Date(t).getTime() + 19800000); return d.toISOString().slice(0,16).replace('T',' '); }
+  function stLabel(k){ return {G:'On track',A:'Partly',R:'Not practising'}[k]; }
+
+  function render(){
+    var wk = Number($('wk').value);
+    var subs = DATA.submissions.filter(function(s){ return s.week === wk; });
+    // latest per parent
+    var seen = {}, latest = [];
+    subs.forEach(function(s){ if (!seen[s.phone10]) { seen[s.phone10] = 1; latest.push(s); } });
+    var counts = {G:0,A:0,R:0}, sum = 0, n = 0;
+    latest.forEach(function(s){ var x = status(s); counts[x.st]++; if (s.progress != null){ sum += s.progress; n++; } });
+    var roster = DATA.roster || [];
+    var pend = roster.filter(function(r){ return !seen[r.phone10]; });
+    $('stats').innerHTML =
+      '<div class="stat"><b>'+latest.length+(roster.length ? ' / '+roster.length : '')+'</b><span>Submitted (Week '+wk+')</span></div>'+
+      '<div class="stat"><b>'+(roster.length ? pend.length : '-')+'</b><span>Not submitted</span></div>'+
+      '<div class="stat"><b>'+(n ? (sum/n).toFixed(1) : '-')+'</b><span>Average progress /10</span></div>'+
+      '<div class="stat"><b style="color:#1E8E4E">'+counts.G+'</b><span>On track</span></div>'+
+      '<div class="stat"><b style="color:#D98A00">'+counts.A+'</b><span>Partly</span></div>'+
+      '<div class="stat"><b style="color:#C62828">'+counts.R+'</b><span>Not practising</span></div>';
+
+    var attn = latest.map(function(s){ return {s:s, x:status(s)}; }).filter(function(o){ return o.x.flags.length; });
+    $('attn').innerHTML = attn.length ? attn.map(function(o){
+      return '<div style="margin-top:10px"><b>'+esc(o.s.parentName)+'</b> <span class="muted">(child: '+esc(o.s.child)+')</span> <span class="tag '+o.x.st+'">'+stLabel(o.x.st)+'</span>'+
+        '<div class="flags">'+o.x.flags.map(esc).join('<br>')+'</div></div>'; }).join('') : 'Nothing flagged.';
+
+    $('pending').innerHTML = !roster.length ? 'Add your enrolled parents below to see who has not submitted.' :
+      (pend.length ? pend.map(function(r){
+        var msg = encodeURIComponent('Hi '+(r.parentName||'')+', please fill this week\'s progress check-in for '+(r.child||'your child')+' when you get a minute: https://progress.manikagoel.com/?week='+wk+' 🙏');
+        return '<div style="margin-top:8px">'+esc(r.parentName)+' <span class="muted">('+esc(r.child)+', '+esc(r.phone10)+')</span> &middot; <a target="_blank" rel="noopener" href="https://wa.me/91'+esc(r.phone10)+'?text='+msg+'">Send reminder on WhatsApp</a></div>'; }).join('') : 'Everyone on your list has submitted. 🎉');
+
+    var rows = '<tr><th>Date</th><th>Parent / child</th><th>Status</th><th>Days</th><th>Studies</th><th>Progress</th></tr>';
+    subs.forEach(function(s, i){
+      var x = status(s);
+      rows += '<tr class="row" data-i="'+i+'"><td>'+ist(s.submittedAt)+'</td><td><b>'+esc(s.parentName)+'</b><br><span class="muted">'+esc(s.child)+' &middot; '+esc(s.phone10)+'</span></td>'+
+        '<td><span class="tag '+x.st+'">'+stLabel(x.st)+'</span></td><td>'+(s.daysPracticed == null ? '-' : s.daysPracticed+'/7')+'</td><td>'+esc(s.usedInStudies)+'</td><td>'+(s.progress == null ? '-' : s.progress+'/10')+'</td></tr>'+
+        '<tr class="detail" id="d'+i+'" style="display:none"><td colspan="6">'+detail(s)+'</td></tr>';
+    });
+    $('tbl').innerHTML = subs.length ? rows : '<tr><td class="muted">No submissions for Week '+wk+' yet.</td></tr>';
+    Array.prototype.forEach.call(document.querySelectorAll('tr.row'), function(r){ r.onclick = function(){ var d = $('d'+r.getAttribute('data-i')); d.style.display = d.style.display === 'none' ? '' : 'none'; }; });
+    render.subs = subs;
+  }
+  function detail(s){
+    var f = [
+      ['WhatsApp', s.whatsapp], ['How much got done', s.completion], ['What got done', (s.parts||[]).join(', ')], ['One thing learned', s.win],
+      ['Days practised', s.daysPracticed], ['Session length', s.sessionLength], ['Practice session described', s.practiceDescribe],
+      ['Used in studies', s.usedInStudies], ['Real example', s.studiesExample],
+      ['Parent involvement', s.involvement], ['Practised together', s.practisedTogether],
+      ['30 Days Mindset: days / child', (s.mindsetDays == null ? '-' : s.mindsetDays+'/7')+' / '+(s.mindsetChild||'-')],
+      ['Progress /10', s.progress], ['Why that number', s.progressWhy], ['Child keenness /10', s.childEnergy], ['Parent effort /10', s.parentEffort],
+      ['Challenges ticked', (s.challenges||[]).join(', ')], ['Biggest challenge', s.challengeText], ['Already tried', s.triedToSolve],
+      ['Guidance needed', s.supportNeeded], ['Wants a call', s.wantCall]
+    ];
+    var x = status(s);
+    return (x.flags.length ? '<div class="flags" style="margin-bottom:8px">'+x.flags.map(esc).join('<br>')+'</div>' : '')+
+      '<dl>'+f.filter(function(r){ return r[1] !== '' && r[1] != null; }).map(function(r){ return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'; }).join('')+'</dl>';
+  }
+
+  function csv(){
+    var cols = [['Submitted (IST)',function(s){return ist(s.submittedAt);}],['Week','week'],['Parent','parentName'],['WhatsApp','whatsapp'],['Child','child'],['Status',function(s){return stLabel(status(s).st);}],
+      ['How much got done','completion'],['What got done',function(s){return (s.parts||[]).join('; ');}],['One thing learned','win'],['Days practised','daysPracticed'],['Session length','sessionLength'],
+      ['Practice described','practiceDescribe'],['Used in studies','usedInStudies'],['Real example','studiesExample'],['Parent involvement','involvement'],['Practised together','practisedTogether'],
+      ['Mindset days','mindsetDays'],['Mindset child','mindsetChild'],['Progress /10','progress'],['Why that number','progressWhy'],['Child keenness /10','childEnergy'],['Parent effort /10','parentEffort'],
+      ['Challenges',function(s){return (s.challenges||[]).join('; ');}],['Biggest challenge','challengeText'],['Already tried','triedToSolve'],['Guidance needed','supportNeeded'],['Wants a call','wantCall'],
+      ['Flags',function(s){return status(s).flags.join(' | ');}]];
+    var q = function(v){ return '"'+String(v == null ? '' : v).replace(/"/g,'""')+'"'; };
+    var lines = [cols.map(function(c){return q(c[0]);}).join(',')];
+    DATA.submissions.slice().sort(function(a,b){ return a.week - b.week || b.submittedAt.localeCompare(a.submittedAt); }).forEach(function(s){
+      lines.push(cols.map(function(c){ return q(typeof c[1] === 'function' ? c[1](s) : s[c[1]]); }).join(','));
+    });
+    var blob = new Blob(['﻿'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'l1-progress-'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+  }
+
+  function load(){
+    return fetch('/api/report', {headers:{'X-Report-Key':KEY}}).then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); }).then(function(x){
+      if (!x.ok){ $('lerr').textContent = 'That key is not right.'; $('login').style.display = ''; $('app').style.display = 'none'; ls.set('l1p_key',''); return; }
+      DATA = x.j; ls.set('l1p_key', KEY);
+      $('login').style.display = 'none'; $('app').style.display = '';
+      var cur = $('wk').value;
+      if (!$('wk').options.length){
+        for (var i=1;i<=6;i++){ var o = document.createElement('option'); o.value = i; o.textContent = 'Week '+i; $('wk').appendChild(o); }
+        var maxW = DATA.submissions.reduce(function(m,s){ return Math.max(m,s.week); }, 1); $('wk').value = maxW;
+      } else $('wk').value = cur;
+      $('roster').value = (DATA.roster||[]).map(function(r){ return [r.parentName, r.phone10, r.child].join(', '); }).join('\n');
+      render();
+    });
+  }
+  $('go').onclick = function(){ KEY = $('key').value.trim(); $('lerr').textContent = ''; if (KEY) load(); };
+  $('key').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('go').click(); });
+  $('wk').onchange = render; $('reload').onclick = load; $('csv').onclick = csv;
+  $('saveRoster').onclick = function(){
+    var roster = $('roster').value.split(/\n/).map(function(l){ var p = l.split(','); return {parentName:(p[0]||'').trim(), phone10:(p[1]||'').replace(/\D/g,'').slice(-10), child:(p[2]||'').trim()}; }).filter(function(r){ return r.parentName || r.phone10; });
+    fetch('/api/roster', {method:'POST', headers:{'Content-Type':'application/json','X-Report-Key':KEY}, body:JSON.stringify({roster:roster})}).then(function(r){ return r.json(); }).then(function(j){
+      $('rmsg').textContent = j.ok ? 'Saved ('+j.count+' parents).' : 'Could not save.'; if (j.ok) load();
+    });
+  };
+  var saved = ls.get('l1p_key'); if (saved){ KEY = saved; load(); }
+})();
+</script>
+</body>
+</html>
