@@ -33,7 +33,17 @@
   .muted{color:#5A6797;font-size:14px;}
   .pend a{color:#1E8E4E;font-weight:700;text-decoration:none;}
   textarea{width:100%;min-height:110px;margin-top:8px;}
+  .sub{border:1.5px solid #D5DBF2;border-radius:14px;margin-top:14px;overflow:hidden;background:#fff;}
+  .sub .hd{background:#3A4F9E;color:#fff;padding:12px 14px;}
+  .sub .hd b{font-size:17px;} .sub .hd span{font-size:13px;opacity:.9;}
+  .sub .sec{background:#EEF1FC;color:#2F3F7A;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding:7px 14px;}
+  .sub .qa{padding:10px 14px;border-bottom:1px solid #EEF1FC;}
+  .sub .qq{font-size:13px;color:#5A6797;font-weight:700;margin-bottom:3px;}
+  .sub .aa{font-size:15px;white-space:pre-wrap;word-break:break-word;}
+  .sub .aa.none{color:#9AA3C7;font-style:italic;}
+  .sub .fl{background:#FDECEA;color:#B3261E;font-weight:700;font-size:13px;padding:8px 14px;}
   @media(max-width:640px){.detail dl{grid-template-columns:1fr;}}
+  @media print{body{background:#fff;padding:0;} .bar,#login,.stats,.pend,#tbl,button,.card:not(:has(#answers)){display:none!important;} .sub{break-inside:avoid;}}
 </style>
 </head>
 <body>
@@ -62,6 +72,13 @@
     <div class="stats" id="stats"></div>
 
     <div class="card">
+      <h2>Parents' answers</h2>
+      <p class="muted">Every question with the parent's own answer. Newest first.</p>
+      <div class="bar"><input type="text" id="find" placeholder="Search a parent or child name" style="padding:10px 12px;border:1.5px solid #C9D1EE;border-radius:10px;min-width:220px"><button class="alt" id="print">Print / Save as PDF</button></div>
+      <div id="answers"></div>
+    </div>
+
+    <div class="card">
       <h2>Needs your attention</h2>
       <div id="attn" class="muted">Nothing flagged.</div>
     </div>
@@ -72,8 +89,7 @@
     </div>
 
     <div class="card">
-      <h2>Submissions</h2>
-      <p class="muted" style="margin-bottom:8px">Tap a row to read all the answers.</p>
+      <h2>Quick summary table</h2>
       <div class="scroll"><table id="tbl"></table></div>
     </div>
 
@@ -147,6 +163,55 @@
     $('tbl').innerHTML = subs.length ? rows : '<tr><td class="muted">No submissions for Week '+wk+' yet.</td></tr>';
     Array.prototype.forEach.call(document.querySelectorAll('tr.row'), function(r){ r.onclick = function(){ var d = $('d'+r.getAttribute('data-i')); d.style.display = d.style.display === 'none' ? '' : 'none'; }; });
     render.subs = subs;
+    renderAnswers(subs, wk);
+  }
+  var SECTIONS = [
+    ['About you', [
+      ['Your name', function(s){return s.parentName;}], ['Your WhatsApp number', function(s){return s.whatsapp;}], ['Your child\'s name', function(s){return s.child;}], ['Which week are you reporting on?', function(s){return 'Week '+s.week;}]]],
+    ['Did everything get done?', [
+      ['How much of this week\'s program did you complete?', function(s){return s.completion;}],
+      ['What did get done?', function(s){return (s.parts||[]).join(', ');}],
+      ['What is ONE thing you or your child learned this week?', function(s){return s.win;}]]],
+    ['Practice', [
+      ['On how many days this week did your child practise?', function(s){return s.daysPracticed == null ? '' : s.daysPracticed+' out of 7 days';}],
+      ['On a practice day, how long did your child practise?', function(s){return s.sessionLength;}],
+      ['Describe one practice session. What did your child actually do?', function(s){return s.practiceDescribe;}]]],
+    ['Using it in studies', [
+      ['Did your child use this week\'s technique in real studies (homework, revision, tests)?', function(s){return s.usedInStudies;}],
+      ['Give one real example. What did they study, and how did they use the technique?', function(s){return s.studiesExample;}]]],
+    ['Your involvement', [
+      ['How involved were you with your child\'s practice?', function(s){return s.involvement;}],
+      ['Did you practise anything yourself along with your child? What?', function(s){return s.practisedTogether;}]]],
+    ['30 Days Limitless Mindset Challenge', [
+      ['How many days this week did you complete the day\'s task?', function(s){return s.mindsetDays == null ? '' : s.mindsetDays+' out of 7 days';}],
+      ['Did your child take part in it?', function(s){return s.mindsetChild;}]]],
+    ['How is it going?', [
+      ['On a scale of 1 to 10, how is your child\'s progress so far?', function(s){return s.progress == null ? '' : s.progress+' / 10';}],
+      ['Why that number, and not higher?', function(s){return s.progressWhy;}],
+      ['How keen is your child to do the practice?', function(s){return s.childEnergy == null ? '' : s.childEnergy+' / 10';}],
+      ['Honestly, how much effort did YOU put in this week as a parent?', function(s){return s.parentEffort == null ? '' : s.parentEffort+' / 10';}]]],
+    ['Challenges and support', [
+      ['What got in the way this week?', function(s){return (s.challenges||[]).join(', ');}],
+      ['Tell me about the biggest challenge. What happened, in your own words?', function(s){return s.challengeText;}],
+      ['What have you already tried to solve it?', function(s){return s.triedToSolve;}],
+      ['What guidance or support do you need from me right now?', function(s){return s.supportNeeded;}],
+      ['Would you like a short call with me this week?', function(s){return s.wantCall;}]]]
+  ];
+  function renderAnswers(subs, wk){
+    var q = ($('find').value || '').toLowerCase().trim();
+    var list = subs.filter(function(s){ return !q || (s.parentName+' '+s.child).toLowerCase().indexOf(q) > -1; });
+    if (!list.length){ $('answers').innerHTML = '<p class="muted" style="margin-top:10px">'+(subs.length ? 'No match.' : 'No submissions for Week '+wk+' yet.')+'</p>'; return; }
+    $('answers').innerHTML = list.map(function(s){
+      var x = status(s);
+      return '<div class="sub"><div class="hd"><b>'+esc(s.parentName)+'</b> &nbsp;<span>child: '+esc(s.child)+' &middot; Week '+s.week+' &middot; '+ist(s.submittedAt)+' IST</span> &nbsp;<span class="tag '+x.st+'">'+stLabel(x.st)+'</span></div>'+
+        (x.flags.length ? '<div class="fl">'+x.flags.map(esc).join('<br>')+'</div>' : '')+
+        SECTIONS.map(function(sec){
+          return '<div class="sec">'+esc(sec[0])+'</div>'+sec[1].map(function(f){
+            var a = f[1](s), has = a !== '' && a != null;
+            return '<div class="qa"><div class="qq">'+esc(f[0])+'</div><div class="aa'+(has ? '' : ' none')+'">'+(has ? esc(a) : 'Not answered')+'</div></div>';
+          }).join('');
+        }).join('')+'</div>';
+    }).join('');
   }
   function detail(s){
     var f = [
@@ -199,6 +264,8 @@
   $('go').onclick = function(){ KEY = $('key').value.trim(); $('lerr').textContent = ''; if (KEY) load(); };
   $('key').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('go').click(); });
   $('wk').onchange = render; $('reload').onclick = load; $('csv').onclick = csv;
+  $('find').oninput = function(){ if (render.subs) renderAnswers(render.subs, Number($('wk').value)); };
+  $('print').onclick = function(){ window.print(); };
   $('saveWk').onclick = function(){
     fetch('/api/week', {method:'POST', headers:{'Content-Type':'application/json','X-Report-Key':KEY}, body:JSON.stringify({week:Number($('curwk').value)})}).then(function(r){ return r.json(); }).then(function(j){
       $('wmsg').textContent = j.ok ? 'Saved. The link now opens on Week '+j.week+'.' : 'Could not save.';
