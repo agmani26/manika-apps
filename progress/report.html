@@ -127,17 +127,17 @@
 
   function render(){
     var wk = Number($('wk').value);
-    var subs = DATA.submissions.filter(function(s){ return s.week === wk; });
+    var subs = wk === 0 ? DATA.submissions.slice() : DATA.submissions.filter(function(s){ return s.week === wk; });
     // latest per parent
     var seen = {}, latest = [];
-    subs.forEach(function(s){ if (!seen[s.phone10]) { seen[s.phone10] = 1; latest.push(s); } });
+    subs.forEach(function(s){ var k = s.phone10 + (wk === 0 ? '-' + s.week : ''); if (!seen[k]) { seen[k] = 1; latest.push(s); } });
     var counts = {G:0,A:0,R:0}, sum = 0, n = 0;
     latest.forEach(function(s){ var x = status(s); counts[x.st]++; if (s.progress != null){ sum += s.progress; n++; } });
     var roster = DATA.roster || [];
-    var pend = roster.filter(function(r){ return !seen[r.phone10]; });
+    var pend = wk === 0 ? [] : roster.filter(function(r){ return !seen[r.phone10]; });
     $('stats').innerHTML =
-      '<div class="stat"><b>'+latest.length+(roster.length ? ' / '+roster.length : '')+'</b><span>Submitted (Week '+wk+')</span></div>'+
-      '<div class="stat"><b>'+(roster.length ? pend.length : '-')+'</b><span>Not submitted</span></div>'+
+      '<div class="stat"><b>'+latest.length+(roster.length ? ' / '+roster.length : '')+'</b><span>Submitted ('+(wk === 0 ? 'all weeks' : 'Week '+wk)+')</span></div>'+
+      '<div class="stat"><b>'+(roster.length && wk !== 0 ? pend.length : '-')+'</b><span>Not submitted</span></div>'+
       '<div class="stat"><b>'+(n ? (sum/n).toFixed(1) : '-')+'</b><span>Average progress /10</span></div>'+
       '<div class="stat"><b style="color:#1E8E4E">'+counts.G+'</b><span>On track</span></div>'+
       '<div class="stat"><b style="color:#D98A00">'+counts.A+'</b><span>Partly</span></div>'+
@@ -148,7 +148,7 @@
       return '<div style="margin-top:10px"><b>'+esc(o.s.parentName)+'</b> <span class="muted">(child: '+esc(o.s.child)+')</span> <span class="tag '+o.x.st+'">'+stLabel(o.x.st)+'</span>'+
         '<div class="flags">'+o.x.flags.map(esc).join('<br>')+'</div></div>'; }).join('') : 'Nothing flagged.';
 
-    $('pending').innerHTML = !roster.length ? 'Add your enrolled parents below to see who has not submitted.' :
+    $('pending').innerHTML = wk === 0 ? 'Pick a single week above to see who has not submitted.' : !roster.length ? 'Add your enrolled parents below to see who has not submitted.' :
       (pend.length ? pend.map(function(r){
         var msg = encodeURIComponent('Hi '+(r.parentName||'')+', please fill this week\'s progress check-in for '+(r.child||'your child')+' when you get a minute: https://progress.manikagoel.com/?week='+wk+' 🙏');
         return '<div style="margin-top:8px">'+esc(r.parentName)+' <span class="muted">('+esc(r.child)+', '+esc(r.phone10)+')</span> &middot; <a target="_blank" rel="noopener" href="https://wa.me/91'+esc(r.phone10)+'?text='+msg+'">Send reminder on WhatsApp</a></div>'; }).join('') : 'Everyone on your list has submitted. 🎉');
@@ -160,7 +160,7 @@
         '<td><span class="tag '+x.st+'">'+stLabel(x.st)+'</span></td><td>'+(s.daysPracticed == null ? '-' : s.daysPracticed+'/7')+'</td><td>'+esc(s.usedInStudies)+'</td><td>'+(s.progress == null ? '-' : s.progress+'/10')+'</td></tr>'+
         '<tr class="detail" id="d'+i+'" style="display:none"><td colspan="6">'+detail(s)+'</td></tr>';
     });
-    $('tbl').innerHTML = subs.length ? rows : '<tr><td class="muted">No submissions for Week '+wk+' yet.</td></tr>';
+    $('tbl').innerHTML = subs.length ? rows : '<tr><td class="muted">No submissions '+(wk === 0 ? 'yet' : 'for Week '+wk+' yet')+'.</td></tr>';
     Array.prototype.forEach.call(document.querySelectorAll('tr.row'), function(r){ r.onclick = function(){ var d = $('d'+r.getAttribute('data-i')); d.style.display = d.style.display === 'none' ? '' : 'none'; }; });
     render.subs = subs;
     renderAnswers(subs, wk);
@@ -200,7 +200,7 @@
   function renderAnswers(subs, wk){
     var q = ($('find').value || '').toLowerCase().trim();
     var list = subs.filter(function(s){ return !q || (s.parentName+' '+s.child).toLowerCase().indexOf(q) > -1; });
-    if (!list.length){ $('answers').innerHTML = '<p class="muted" style="margin-top:10px">'+(subs.length ? 'No match.' : 'No submissions for Week '+wk+' yet.')+'</p>'; return; }
+    if (!list.length){ $('answers').innerHTML = '<p class="muted" style="margin-top:10px">'+(subs.length ? 'No match.' : 'No submissions '+(wk === 0 ? 'yet' : 'for Week '+wk+' yet')+'.')+'</p>'; return; }
     $('answers').innerHTML = list.map(function(s){
       var x = status(s);
       return '<div class="sub"><div class="hd"><b>'+esc(s.parentName)+'</b> &nbsp;<span>child: '+esc(s.child)+' &middot; Week '+s.week+' &middot; '+ist(s.submittedAt)+' IST</span> &nbsp;<span class="tag '+x.st+'">'+stLabel(x.st)+'</span></div>'+
@@ -253,7 +253,7 @@
       var cur = $('wk').value;
       if (!$('wk').options.length){
         for (var i=1;i<=6;i++){ var o = document.createElement('option'); o.value = i; o.textContent = 'Week '+i; $('wk').appendChild(o); }
-        var maxW = DATA.submissions.reduce(function(m,s){ return Math.max(m,s.week); }, 1); $('wk').value = maxW;
+        var oa = document.createElement('option'); oa.value = 0; oa.textContent = 'All weeks'; $('wk').insertBefore(oa, $('wk').firstChild); $('wk').value = 0;
       } else $('wk').value = cur;
       if (!$('curwk').options.length){ for (var j=1;j<=6;j++){ var oo = document.createElement('option'); oo.value = j; oo.textContent = 'Week '+j; $('curwk').appendChild(oo); } }
       $('curwk').value = DATA.currentWeek || 1;
