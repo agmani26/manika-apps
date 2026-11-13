@@ -663,6 +663,17 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
 
   .vt-grid-3{grid-template-columns:repeat(3,1fr);}
   @media(max-width:760px){.vt-grid-3{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto;}}
+
+  /* ===== Meet Manika: phone layout (photo big + centred, credentials 2-up) ===== */
+  .meet .coach-photo-lg{aspect-ratio:4/5;object-position:center top;}
+  @media(max-width:760px){
+    .meet .coach-flex{grid-template-columns:1fr !important;gap:24px;margin-top:26px;}
+    .meet .coach-photo-lg{width:100%;max-width:400px !important;margin:0 auto;aspect-ratio:4/5;}
+    .meet .cred-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .meet .cred-big li{display:block;text-align:center;padding:14px 10px 14px;font-size:14px;line-height:1.35;}
+    .meet .cred-big li::before{position:static;transform:none;margin:0 auto 8px;}
+    .meet .cred-big li:last-child:nth-child(odd){grid-column:1 / -1;}
+  }
 </style>
 </head>
 <body>
@@ -670,7 +681,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
 <!-- ================= TOP (modelled on high-converting workshop page) ================= -->
 <div class="attn-bar">
   <div class="attn-title">Attention: Parents of Children <span style="white-space:nowrap">(8&ndash;18)</span> &ndash; Live Workshop</div>
-  <div class="attn-when"><span>&#128197; 15 Nov 2026</span><span class="attn-sep">|</span><span>&#9200; 11:30 AM IST</span></div>
+  <div class="attn-when"><span>&#128197; 22 Nov 2026</span><span class="attn-sep">|</span><span>&#9200; 11:30 AM IST</span></div>
 </div>
 <section class="top">
   <div class="wrap top-wrap">
@@ -720,7 +731,7 @@ src="https://www.facebook.com/tr?id=1435343400520995&ev=PageView&noscript=1"
       <p class="meet-sub">Mind Performance Coach &amp; Counselling Psychologist</p>
     </div>
     <div class="coach-flex">
-      <img class="coach-photo-lg" src="img/coach-3.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Manika Goel with her awards">
+      <img class="coach-photo-lg" src="img/coach-3-portrait.webp" width="720" height="900" loading="lazy" decoding="async" alt="Manika Goel with her awards">
       <div class="coach-right">
         <ul class="cred-big">
           <li><b>9+ years</b> of helping children and parents</li>
@@ -1190,7 +1201,7 @@ document.addEventListener('keydown', function(e){
       if(!o.ok || !o.d.order_id){ window.location.href = FALLBACK; return; }
       var rz = new Razorpay({
         key: o.d.key_id, amount: o.d.amount, currency: 'INR', order_id: o.d.order_id,
-        name: 'Being Performer', description: 'Freedom From Distraction Workshop, 15 Nov',
+        name: 'Being Performer', description: 'Freedom From Distraction Workshop, 22 Nov',
         prefill: { name: name, email: email, contact: phone },
         theme: { color: '#2F3F7A' },
         modal: { ondismiss: function(){ btn.disabled = false; btn.innerHTML = 'Pay &#8377;99 &rarr;'; } },

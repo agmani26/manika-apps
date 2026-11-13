@@ -14,14 +14,14 @@
     { "pattern": "workshop.manikagoel.com", "custom_domain": true }
   ],
   "triggers": {
-    "crons": ["0 * * * *"]
+    "crons": ["0 * * * *", "*/5 * * * *"]
   },
   "vars": {
     // Single source of truth for the 24h reminder message. Update these two
     // whenever the workshop date changes, or when switching from the WhatsApp
     // Group to the WhatsApp Community link - no code change needed, just
     // redeploy after editing.
-    "WORKSHOP_DATE_LABEL": "4th October, 11:30 AM IST",
+    "WORKSHOP_DATE_LABEL": "Sunday, 22nd November, 11:30 AM IST",
     "WORKSHOP_JOIN_LINK": "https://chat.whatsapp.com/G4HiDMVgJk2FKrqDK6Vi77",
     // Must exactly match the AiSensy campaign name wrapping the approved
     // "workshop reminder" template (2 variables: date, join link).
