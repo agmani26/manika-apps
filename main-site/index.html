@@ -85,12 +85,21 @@
     background: rgba(9,9,11,0.75); backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
   }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; gap: 12px; }
   .nav-logo { font-weight: 800; font-size: 1.15rem; }
   .nav-logo span { color: var(--gold); }
   .nav-links { display: flex; gap: 32px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
   .nav-links a:hover { color: var(--gold); }
   @media (max-width: 760px) { .nav-links { display: none; } }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-social { display: flex; gap: 8px; }
+  .nav-social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: color .2s, border-color .2s; }
+  .nav-social a:hover { color: var(--gold); border-color: var(--gold); }
+  @media (max-width: 480px) { .nav-right > .btn-ghost { display: none; } .nav-inner { padding: 14px 18px; } .nav-social a { width: 34px; height: 34px; } }
+  .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; align-items: center; gap: 8px; background: var(--gold); color: #1A1305; font-weight: 800; font-size: 0.9rem; padding: 12px 18px; border-radius: 999px; box-shadow: var(--shadow-glow), var(--shadow-card); transition: transform .2s; }
+  .wa-float:hover { transform: translateY(-2px); }
+  .wa-float svg { width: 20px; height: 20px; }
+  @media (max-width: 560px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
 
   /* ---------- HERO ---------- */
   .hero { position: relative; padding: 100px 0 90px; overflow: hidden; }
@@ -219,7 +228,7 @@
   /* ---------- PROGRAMS ---------- */
   .programs { padding: 0 0 110px; text-align: center; }
   .programs-head h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); margin-top: 14px; }
-  .programs-grid { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; }
+  .programs-grid { margin-top: 50px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; text-align: left; }
   .program-card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 36px 30px; display: flex; flex-direction: column; position: relative;
@@ -246,6 +255,7 @@
   }
   .video-frame:hover { border-color: var(--gold); }
   .video-player { position: relative; overflow: hidden; cursor: pointer; width: 100%; }
+  .video-player a { display:block; position:absolute; inset:0; }
   .video-player img, .video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
   .video-player .play-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 78px; height: 78px; transition: transform .2s; }
   .video-player:hover .play-overlay { transform: translate(-50%, -50%) scale(1.1); }
@@ -342,7 +352,14 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </div>
-    <a class="btn-ghost" href="https://workshop.manikagoel.com" target="_blank" rel="noopener">Free Training</a>
+    <div class="nav-right">
+      <div class="nav-social">
+        <a href="https://www.instagram.com/beingperformer/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/manika.goel.77" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.8-.8z"/></svg></a>
+        <a href="https://wa.me/919811991428?text=Hi%20Manika%2C%20I%20found%20you%20on%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
+      </div>
+      <a class="btn-ghost" href="https://workshop.manikagoel.com" target="_blank" rel="noopener">Free Training</a>
+    </div>
   </div>
 </nav>
 
@@ -486,7 +503,7 @@
     <div class="programs-head reveal">
       <div class="pill-badge">Join My Community</div>
       <h2>Choose Your <span class="accent">Growth</span> Path</h2>
-      <p style="color:var(--text-muted); max-width:52ch; margin:16px auto 0;">Three ways to start — from a free live workshop to hands-on competitive training and certification.</p>
+      <p style="color:var(--text-muted); max-width:52ch; margin:16px auto 0;">Four ways to start — from a free live workshop and a DMIT assessment to hands-on competitive training and certification.</p>
     </div>
     <div class="programs-grid reveal">
       <div class="program-card featured">
@@ -495,6 +512,12 @@
         <h3>Parent Workshop</h3>
         <p>A free live session for parents to understand why focus is the real challenge behind falling grades — and what actually helps, backed by neuroscience, not more tuitions.</p>
         <a class="btn-gold" href="https://workshop.manikagoel.com" target="_blank" rel="noopener">Reserve Your Seat &rarr;</a>
+      </div>
+      <div class="program-card">
+        <div class="eyebrow">Assessment &middot; 1:1</div>
+        <h3>DMIT Counselling</h3>
+        <p>Understand your child before you label them. A simple, non-invasive fingerprint assessment that shows how your child naturally learns, their strengths and where they need support, followed by a 1:1 session to walk you through the report. For children aged 3 to 18.</p>
+        <a class="btn-ghost" href="https://dmit.manikagoel.com" target="_blank" rel="noopener">Know More &rarr;</a>
       </div>
       <div class="program-card">
         <div class="eyebrow">Coaching</div>
@@ -520,11 +543,80 @@
       <h2>Watch: How to Train Your Child's Mind for Focus &amp; Memory</h2>
       <p>A free training video for parents of bright 8-18 year olds. Press play to watch.</p>
     </div>
-    <div class="video-frame video-player" id="trainingPlayer" role="button" tabindex="0" aria-label="Play the free training video">
-      <img src="/free-training-thumbnail.jpg" alt="Free Mind Training Module with Manika Goel" loading="lazy" />
-      <div class="play-btn play-overlay">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="#1A1305"><path d="M8 5v14l11-7z"/></svg>
+    <div class="video-frame video-player" id="trainingPlayer">
+      <a href="/free-training/#play" id="trainingLink" aria-label="Play the free training video">
+        <img src="/free-training-thumbnail.jpg" alt="Free Mind Training Module with Manika Goel" />
+        <span class="play-btn play-overlay"><svg width="26" height="26" viewBox="0 0 24 24" fill="#1A1305"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="testimonials-head reveal">
+      <div class="eyebrow">What Parents Say</div>
+      <h2>In their words.</h2>
+    </div>
+    <div class="testi-carousel">
+      <div class="testi-viewport">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-slide">
+            <div class="testi-card">
+              <div>
+                <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="testi-quote">"The first session itself was transformative — Manika created a mind map for my son on the challenges he was facing and showed us the right direction. The sessions focused on building his confidence with an actionable roadmap, using NLP techniques to shift his daily habits. He feels happier and more confident now."</div>
+              </div>
+              <div class="testi-attr"><strong>Personal Coaching parent</strong> — Trustpilot, Jan 2025</div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-card">
+              <div>
+                <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="testi-quote">"I enrolled my child in the memory classes and found them extremely helpful — the techniques taught are really worth it. I was looking for something like this for a long time, and I'm so glad I found an excellent trainer in Manika. She is so passionate about her work."</div>
+              </div>
+              <div class="testi-attr"><strong>Sunaina Sharma</strong> — Facebook review</div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-card">
+              <div>
+                <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="testi-quote">"My 8-year-old son enjoyed the 30-day Super Achiever's Challenge. We opted for a one-on-one session and it was pleasant, interactive, and interesting — he looked forward to every class. The highlight was how the course content was personalised for him based on his DMIT report."</div>
+              </div>
+              <div class="testi-attr"><strong>Veena Venkat</strong> — Trustpilot</div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-card">
+              <div>
+                <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="testi-quote">"You taught us how to memorize using the journey method, pegging, and even the musical window technique — we could turn the periodic table into music. The 5-day concentration challenge was incredibly useful. It was fantastic every session, the way you interact with us."</div>
+              </div>
+              <div class="testi-attr"><strong>Ambika Kasbag</strong> — Trustpilot</div>
+            </div>
+          </div>
+          <div class="testi-slide">
+            <div class="testi-card">
+              <div>
+                <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <div class="testi-quote">"My son has ADHD and was facing speech and focus struggles — moody, unmanageable, procrastinating daily. After attending Manika's workshop, I saw real positive change. She explains creatively how the brain actually retains information, and he tried techniques like Pomodoro and the mirror technique with real enthusiasm. Thank you isn't enough for her effort."</div>
+              </div>
+              <div class="testi-attr"><strong>Anshu Malni</strong> — Trustpilot</div>
+            </div>
+          </div>
+        </div>
       </div>
+      <div class="testi-nav">
+        <button class="testi-arrow" id="testiPrev" aria-label="Previous testimonial">&#8592;</button>
+        <div class="testi-dots" id="testiDots"></div>
+        <button class="testi-arrow" id="testiNext" aria-label="Next testimonial">&#8594;</button>
+      </div>
+    </div>
+    <div class="testi-rating">
+      <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span><strong>4.8</strong> rating on Trustpilot</span>
     </div>
   </div>
 </section>
@@ -547,6 +639,7 @@
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
+        <a href="https://wa.me/919811991428?text=Hi%20Manika%2C%20I%20found%20you%20on%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener">WhatsApp: +91 98119 91428</a>
         <a href="mailto:info@performersclub.in">info@performersclub.in</a>
         <a href="https://www.linkedin.com/in/manika-goel-94a2b484/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://www.instagram.com/beingperformer/" target="_blank" rel="noopener">Instagram</a>
@@ -560,6 +653,8 @@
     </div>
   </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/919811991428?text=Hi%20Manika%2C%20I%20found%20you%20on%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg><span>Chat with Manika</span></a>
 
 <script>
 (function () {
@@ -598,13 +693,16 @@
 
 (function () {
   var box = document.getElementById('trainingPlayer');
-  function play() {
-    if (box.querySelector('iframe')) return;
-    box.innerHTML = '<iframe src="https://www.youtube.com/embed/9nvzO_fQbw4?autoplay=1&rel=0" title="Free Mind Training Module" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    box.removeAttribute('role'); box.style.cursor = 'default';
-  }
-  box.addEventListener('click', play);
-  box.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); play(); } });
+  var link = document.getElementById('trainingLink');
+  link.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/9nvzO_fQbw4?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1';
+    f.title = 'Free Mind Training Module';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.innerHTML = ''; box.appendChild(f); box.style.cursor = 'default';
+  });
 })();
 
 (function () {
