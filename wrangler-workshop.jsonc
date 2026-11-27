@@ -21,11 +21,15 @@
     // whenever the workshop date changes, or when switching from the WhatsApp
     // Group to the WhatsApp Community link - no code change needed, just
     // redeploy after editing.
-    "WORKSHOP_DATE_LABEL": "Sunday, 22nd November, 11:30 AM IST",
-    "WORKSHOP_JOIN_LINK": "https://chat.whatsapp.com/G4HiDMVgJk2FKrqDK6Vi77",
+    "WORKSHOP_DATE_LABEL": "Sunday, 29th November, 11:30 AM IST",
+    "WORKSHOP_JOIN_LINK": "https://chat.whatsapp.com/FDkESl3Oj3nJTO8gr8jWqn",
     // Must exactly match the AiSensy campaign name wrapping the approved
     // "workshop reminder" template (2 variables: date, join link).
     "WORKSHOP_REMINDER_CAMPAIGN": "Workshop Reminder 24h",
+    "WORKSHOP_CONFIRM_CAMPAIGN": "FFD workshop 29th nov",
+    "CONFIRM_PARAMS": "name,date,time,link",
+    "WORKSHOP_DATE_TEXT": "Sunday, 29th November",
+    "WORKSHOP_TIME_TEXT": "11:30 AM IST",
     // Registrations before this moment are excluded from the automated
     // reminder (they were already handled manually). Do not change this.
     "REMINDER_CUTOFF": "2026-09-25T08:36:15.000Z"
