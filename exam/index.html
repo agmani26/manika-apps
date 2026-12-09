@@ -228,8 +228,9 @@
       task: "Let your child teach you one topic as if you were 6 years old. Wherever they get stuck is what to revise." },
     { n: 6, title: "Day 6", sub: "Exam study skills", yt: "fIIJjk79fh0",
       task: "Try today's tip in your child's very next study session." },
-    { n: 7, title: "A Calm Mind Scores Better", sub: "How to keep your child calm before exams", video: "videos/day-7.mp4",
-      task: "Tonight, skip the questions about marks. Ask your child: \"What went well today?\" and just listen." }
+    // Day 7: new recording pending (the old Day 7 was used as the sneak peek). Add video: "videos/day-7.mp4" when ready.
+    { n: 7, title: "Final Day: Your Exam Success Plan", sub: "Putting it all together", video: null,
+      task: "Pick the 2 tips from this week that worked best for your child and make them part of every study day." }
   ];
 
   var KEY = "examSeriesStart", WKEY = "examSeriesWatched";
@@ -269,12 +270,13 @@
     var unlockOn = addDays(start, d.n - 1);
     d.open = unlockOn <= today;
     d.isToday = unlockOn === today;
-    if (d.open) { unlocked++; current = d; }
+    if (d.open) { unlocked++; if (d.video || d.yt) current = d; }
 
     var el = document.createElement("div");
     el.className = "day " + (d.open ? "open" : "locked");
     el.id = "day-" + d.n;
-    var right = d.open
+    var ready = !!(d.video || d.yt);
+    var right = d.open && !ready ? '<span class="lock">Coming soon</span>' : d.open
       ? (watched[d.n] ? '<span class="watched">✓ Watched</span>' : '<button class="play" type="button">▶ Watch</button>')
       : '<span class="lock">🔒 Locked</span>';
     el.innerHTML =
@@ -283,7 +285,7 @@
       (d.isToday ? '<span class="today">TODAY</span>' : "") + '</p>' +
       '<p class="sub">' + (d.open ? d.sub : "Come back to watch") + '</p></div>' +
       '<div class="act">' + right + '</div>';
-    if (d.open) el.addEventListener("click", function () { show(d, true); });
+    if (d.open && ready) el.addEventListener("click", function () { show(d, true); });
     list.appendChild(el);
   });
 
