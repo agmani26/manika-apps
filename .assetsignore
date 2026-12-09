@@ -13,3 +13,4 @@ README.md
 .env.*
 wrangler-refer.jsonc
 src
+wrangler-exam.jsonc

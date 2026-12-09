@@ -1,0 +1,12 @@
+{
+  // Exam Excellence Series: free 7-day video hub. Static only, own subdomain.
+  "name": "manika-exam",
+  "compatibility_date": "2024-09-23",
+  "assets": {
+    "directory": "./exam",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "exam.manikagoel.com", "custom_domain": true }
+  ]
+}
