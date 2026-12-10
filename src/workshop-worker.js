@@ -96,6 +96,77 @@ export default {
       return json({ ok: true });
     }
 
+    // ---- Exam Excellence Series (exam.manikagoel.com) checkout. Lives here because this worker holds the
+    // Razorpay keys. Orders go to their own KV (EXAM_ORDERS) so buyers never get workshop reminders.
+    if (url.pathname.startsWith("/api/exam/")) {
+      const cors = {
+        "Access-Control-Allow-Origin": "https://exam.manikagoel.com",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+      };
+      const out = (body, status = 200) =>
+        new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+      if (request.method !== "POST") return out({ error: "Method not allowed" }, 405);
+      if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET || !env.EXAM_ACCESS_SECRET) return out({ error: "Payments not configured" }, 503);
+      let d;
+      try { d = await request.json(); } catch { return out({ error: "Invalid request" }, 400); }
+
+      if (url.pathname === "/api/exam/create-order") {
+        const name = (d.name || "").toString().trim().slice(0, 100);
+        const phone = (d.phone || "").toString().trim().slice(0, 20);
+        const email = (d.email || "").toString().trim().slice(0, 120);
+        if (!name || phone.replace(/\D/g, "").length < 10 || !/^\S+@\S+\.\S+$/.test(email)) {
+          return out({ error: "Please fill in your name, WhatsApp number and email." }, 400);
+        }
+        const amount = Number(env.EXAM_PRICE_PAISE || 29900);
+        const res = await fetch("https://api.razorpay.com/v1/orders", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Basic " + btoa(env.RAZORPAY_KEY_ID + ":" + env.RAZORPAY_KEY_SECRET),
+          },
+          body: JSON.stringify({
+            amount,
+            currency: "INR",
+            receipt: "exam-" + Date.now(),
+            notes: { name, phone, email, product: "Exam Excellence Series" },
+          }),
+        });
+        const order = await res.json();
+        if (!res.ok || !order.id) {
+          console.error("Razorpay exam order failed:", JSON.stringify(order));
+          return out({ error: "Could not start payment. Please try again." }, 502);
+        }
+        await env.EXAM_ORDERS.put(
+          "order-" + order.id,
+          JSON.stringify({ name, phone, email, orderId: order.id, amount, paid: false, submittedAt: new Date().toISOString() })
+        );
+        return out({ ok: true, order_id: order.id, key_id: env.RAZORPAY_KEY_ID, amount: order.amount });
+      }
+
+      if (url.pathname === "/api/exam/verify") {
+        const orderId = (d.razorpay_order_id || "").toString();
+        const paymentId = (d.razorpay_payment_id || "").toString();
+        const signature = (d.razorpay_signature || "").toString();
+        if (!orderId || !paymentId || !signature) return out({ error: "Invalid request" }, 400);
+        const expected = await hmacHex(env.RAZORPAY_KEY_SECRET, orderId + "|" + paymentId);
+        if (expected !== signature) return out({ error: "Payment could not be verified" }, 400);
+        const raw = await env.EXAM_ORDERS.get("order-" + orderId);
+        if (raw) {
+          const o = JSON.parse(raw);
+          o.paid = true;
+          o.paymentId = paymentId;
+          o.paidAt = new Date().toISOString();
+          await env.EXAM_ORDERS.put("order-" + orderId, JSON.stringify(o));
+        }
+        // Access token the exam site checks (same EXAM_ACCESS_SECRET is set on both workers)
+        const token = await hmacHex(env.EXAM_ACCESS_SECRET, "order:" + orderId);
+        return out({ ok: true, order_id: orderId, token });
+      }
+      return out({ error: "Not found" }, 404);
+    }
+
     // Clean URL for the post-registration thank-you page (the ads conversion page)
     if (url.pathname === "/thank-you" || url.pathname === "/thank-you/") {
       return env.ASSETS.fetch(new Request(new URL("/thank-you.html", url), request));
@@ -500,4 +571,10 @@ async function sendAiSensyConfirmation(env, name, phone) {
     const body = await res.text();
     throw new Error(`AiSensy ${res.status}: ${body}`);
   }
+}
+
+async function hmacHex(secret, message) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }

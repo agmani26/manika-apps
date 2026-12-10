@@ -8,7 +8,8 @@
     "not_found_handling": "404-page"
   },
   "kv_namespaces": [
-    { "binding": "WORKSHOP_LEADS", "id": "58044c982f524b2d8b192d787eee8862" }
+    { "binding": "WORKSHOP_LEADS", "id": "58044c982f524b2d8b192d787eee8862" },
+    { "binding": "EXAM_ORDERS", "id": "63ef40320901497abde8179b4b27fb65" }
   ],
   "routes": [
     { "pattern": "workshop.manikagoel.com", "custom_domain": true }

@@ -3,330 +3,355 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Exam Excellence Series · Manika Goel</title>
-<meta name="robots" content="noindex" />
+<title>Exam Excellence Series · 7 Days to Study Smarter | Manika Goel</title>
+<meta name="description" content="A 7-day video series for students preparing for exams and boards: study planning, memory, focus and exam calm. By Mind Performance Coach Manika Goel." />
+<meta property="og:title" content="Exam Excellence Series · 7 Days to Study Smarter" />
+<meta property="og:description" content="7 short videos. Study smarter, remember more, stay calm in the exam hall." />
+<meta property="og:image" content="https://exam.manikagoel.com/videos/day-0.jpg" />
 <style>
   :root {
-    --navy: #1b2a4a;
-    --plum: #2d1b5e;
-    --gold: #f5c542;
-    --lilac: #c9a9ff;
-    --ink: #1f1d2b;
-    --ink-soft: #5a5670;
-    --ink-faint: #9a96ad;
-    --surface: #ffffff;
-    --bg: #f5f3fa;
-    --line: rgba(31, 29, 43, 0.10);
-    --locked: #ebe8f2;
+    --navy: #1b2a4a; --plum: #2d1b5e; --gold: #f5c542; --lilac: #c9a9ff;
+    --ink: #1f1d2b; --soft: #5a5670; --faint: #9a96ad; --bg: #f7f5fb; --line: rgba(31,29,43,.10);
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  .hero {
-    background: linear-gradient(160deg, var(--navy) 0%, var(--plum) 100%);
-    color: #fff;
-    padding: 44px 22px 36px;
-    text-align: center;
-  }
-  .eyebrow {
-    font-size: 0.74rem;
-    letter-spacing: 0.18em;
-    font-weight: 700;
-    color: var(--lilac);
-    margin: 0 0 10px;
-  }
-  h1 {
-    font-size: clamp(1.6rem, 8vw, 2.5rem);
-    line-height: 1.1;
-    margin: 0 0 14px;
-    font-weight: 800;
-  }
-  h1 span { color: var(--gold); }
-  .lede {
-    max-width: 34ch;
-    margin: 0 auto;
-    color: #e6e0f7;
-    font-size: 0.98rem;
-  }
-  .progress {
-    max-width: 420px;
-    margin: 24px auto 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .track {
-    flex: 1;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.18);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .fill { height: 100%; width: 0; background: var(--gold); border-radius: 4px; transition: width .4s; }
-  .plabel { font-size: 0.82rem; color: #e6e0f7; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+  section { padding: 46px 0; }
+  h2 { font-size: clamp(1.45rem, 6vw, 2rem); line-height: 1.2; margin: 0 0 10px; text-align: center; }
+  .kicker { text-align: center; font-size: .74rem; font-weight: 800; letter-spacing: .16em; color: var(--plum); margin: 0 0 8px; }
+  .intro { text-align: center; color: var(--soft); max-width: 44ch; margin: 0 auto 26px; }
 
-  .page { max-width: 640px; margin: 0 auto; padding: 26px 16px 64px; }
+  /* hero */
+  .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--plum) 100%); color: #fff; text-align: center; padding: 40px 0 48px; }
+  .hero .kicker { color: var(--lilac); }
+  .hero h1 { font-size: clamp(2.1rem, 9vw, 3.1rem); line-height: 1.05; margin: 6px 0 14px; font-weight: 800; }
+  .hero h1 span { color: var(--gold); }
+  .hero p.sub { color: #e6e0f7; max-width: 36ch; margin: 0 auto 26px; font-size: 1.05rem; }
+  .vid { max-width: 340px; margin: 0 auto 10px; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.35); background: #000; }
+  .vid video { width: 100%; display: block; aspect-ratio: 9/16; }
+  .vid-note { font-size: .84rem; color: var(--lilac); margin: 8px 0 26px; }
 
-  .player {
-    display: none;
-    background: var(--surface);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 28px rgba(27, 42, 74, 0.14);
-    margin-bottom: 26px;
-  }
-  .player.show { display: block; }
-  .player video {
-    display: block;
-    width: 100%;
-    max-height: 78vh;
-    background: #000;
-  }
-  .player iframe { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 78vh; border: 0; background: #000; }
-  .player-info { padding: 14px 18px 18px; }
-  .player-info .d { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; color: var(--plum); }
-  .player-info h2 { margin: 2px 0 4px; font-size: 1.15rem; }
-  .player-info p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
-  .task {
-    margin-top: 12px;
-    background: #fff8e1;
-    border-left: 4px solid var(--gold);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 0.9rem;
-    color: var(--ink);
-  }
-  .task b { display: block; font-size: 0.74rem; letter-spacing: 0.08em; color: #9a6b00; }
+  .price { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin: 0 0 14px; }
+  .price s { color: var(--faint); font-size: 1.2rem; }
+  .hero .price s { color: #b9b1d6; }
+  .price b { font-size: 2.2rem; font-weight: 800; }
+  .hero .price b { color: var(--gold); }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; background: #ffe7a3; color: #6b4a00; padding: 3px 9px; border-radius: 6px; margin-bottom: 10px; }
+  .btn { display: inline-block; border: 0; cursor: pointer; text-decoration: none; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 1.08rem; padding: 16px 28px; border-radius: 12px; box-shadow: 0 6px 18px rgba(245,197,66,.35); width: 100%; max-width: 380px; }
+  .btn:hover { filter: brightness(1.04); }
+  .small { font-size: .82rem; color: #d8d0f0; margin-top: 10px; }
 
-  .days { display: flex; flex-direction: column; gap: 10px; }
-  .day {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    cursor: pointer;
-    transition: transform .15s, box-shadow .15s;
-  }
-  .day.open:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(27, 42, 74, 0.10); }
-  .day.locked { background: var(--locked); border-color: transparent; cursor: default; }
-  .day.active { border: 2px solid var(--plum); }
-  .num {
-    width: 48px; height: 48px; flex-shrink: 0;
-    border-radius: 12px;
-    background: linear-gradient(160deg, var(--navy), var(--plum));
-    color: var(--gold);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-weight: 800; line-height: 1;
-  }
-  .num small { font-size: 0.56rem; letter-spacing: 0.1em; color: var(--lilac); margin-bottom: 3px; }
+  /* days */
+  .days { display: grid; gap: 12px; }
+  .day { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; gap: 14px; align-items: flex-start; }
+  .num { width: 50px; height: 50px; flex-shrink: 0; border-radius: 12px; background: linear-gradient(160deg, var(--navy), var(--plum)); color: var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; line-height: 1; }
+  .num small { font-size: .55rem; letter-spacing: .1em; color: var(--lilac); margin-bottom: 3px; }
   .num b { font-size: 1.25rem; }
-  .day.locked .num { background: #d9d5e3; color: #fff; }
-  .day.locked .num small { color: #fff; }
-  .body { flex: 1; min-width: 0; }
-  .title { margin: 0; font-weight: 700; font-size: 0.98rem; }
-  .sub { margin: 1px 0 0; font-size: 0.84rem; color: var(--ink-soft); }
-  .day.locked .title, .day.locked .sub { color: var(--ink-faint); }
-  .today {
-    display: inline-block; margin-left: 8px; vertical-align: middle;
-    font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em;
-    background: var(--gold); color: var(--navy);
-    padding: 2px 7px; border-radius: 5px;
-  }
-  .watched { color: #2e8b57; font-size: 0.8rem; font-weight: 700; }
-  .act { flex-shrink: 0; font-size: 0.82rem; font-weight: 700; }
-  .play {
-    background: var(--plum); color: #fff; border: 0;
-    padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-  }
-  .lock { color: var(--ink-faint); }
+  .day h3 { margin: 2px 0 3px; font-size: 1.02rem; }
+  .day p { margin: 0; color: var(--soft); font-size: .92rem; }
 
-  .cta {
-    display: none;
-    margin-top: 28px;
-    background: linear-gradient(160deg, var(--navy) 0%, var(--plum) 100%);
-    color: #fff;
-    border-radius: 16px;
-    padding: 24px 20px;
-    text-align: center;
-  }
-  .cta.show { display: block; }
-  .cta h3 { margin: 0 0 8px; font-size: 1.25rem; }
-  .cta p { margin: 0 0 16px; color: #e6e0f7; font-size: 0.94rem; }
-  .cta a {
-    display: block; text-decoration: none; font-weight: 800;
-    padding: 13px 16px; border-radius: 10px; margin-top: 10px;
-  }
-  .cta .primary { background: var(--gold); color: var(--navy); }
-  .cta .secondary { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .step { background: #fff; border-radius: 14px; padding: 18px 14px; text-align: center; border: 1px solid var(--line); }
+  .step b { display: block; font-size: 1.6rem; color: var(--plum); }
+  .step h4 { margin: 4px 0; font-size: .98rem; }
+  .step p { margin: 0; font-size: .85rem; color: var(--soft); }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
 
-  footer { margin-top: 34px; text-align: center; font-size: 0.8rem; color: var(--ink-faint); }
-  footer p { margin: 0 0 4px; }
+  /* who */
+  .who { background: #fff; border-radius: 16px; padding: 22px; border: 1px solid var(--line); }
+  .who ul { margin: 0; padding: 0; list-style: none; }
+  .who li { padding: 8px 0 8px 30px; position: relative; border-bottom: 1px dashed var(--line); }
+  .who li:last-child { border-bottom: 0; }
+  .who li::before { content: "✓"; position: absolute; left: 4px; top: 8px; color: #2e8b57; font-weight: 800; }
+
+  /* coach */
+  .coach { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: center; background: #fff; border-radius: 18px; padding: 20px; border: 1px solid var(--line); }
+  .coach img { border-radius: 14px; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .coach h3 { margin: 0 0 2px; font-size: 1.3rem; }
+  .coach .role { color: var(--plum); font-weight: 700; font-size: .92rem; margin: 0 0 10px; }
+  .coach ul { margin: 0; padding-left: 18px; font-size: .9rem; color: var(--soft); }
+  .coach li { margin: 3px 0; }
+  .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .stage img { border-radius: 12px; aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  @media (max-width: 560px) { .coach { grid-template-columns: 1fr; } .coach img { max-width: 260px; margin: 0 auto; } }
+
+  /* testimonials */
+  .testis { display: grid; gap: 14px; }
+  .testis img { border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+
+  /* final */
+  .final { background: linear-gradient(160deg, var(--navy) 0%, var(--plum) 100%); color: #fff; text-align: center; border-radius: 20px; padding: 32px 20px; }
+  .final h2 { color: #fff; }
+  .final p { color: #e6e0f7; }
+  .final .price b { color: var(--gold); }
+  .final .price s { color: #b9b1d6; }
+
+  /* access code */
+  .access { margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; text-align: center; }
+  .access p { margin: 0 0 10px; color: var(--soft); font-size: .92rem; }
+  .access form { display: flex; gap: 8px; max-width: 380px; margin: 0 auto; }
+  .access input { flex: 1; min-width: 0; }
+  .access button { background: var(--plum); color: #fff; border: 0; border-radius: 10px; padding: 0 16px; font-weight: 700; cursor: pointer; }
+  .msg { font-size: .86rem; margin-top: 8px; min-height: 1.2em; }
+  .msg.err { color: #c0392b; } .msg.okc { color: #2e8b57; }
+  .locked-note { display: none; background: #fff3cd; color: #6b4a00; border-radius: 10px; padding: 10px 12px; font-size: .9rem; margin-bottom: 12px; }
+  .locked-note.show { display: block; }
+
+  input { font: inherit; padding: 12px 14px; border: 1px solid #d6d1e3; border-radius: 10px; width: 100%; background: #fff; color: var(--ink); }
+  input:focus { outline: 2px solid var(--lilac); border-color: var(--plum); }
+
+  /* modal */
+  .modal { position: fixed; inset: 0; background: rgba(20,16,40,.6); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+  .modal.show { display: flex; }
+  .sheet { background: #fff; width: 100%; max-width: 440px; border-radius: 20px 20px 0 0; padding: 24px 20px 28px; }
+  @media (min-width: 600px) { .modal { align-items: center; } .sheet { border-radius: 20px; } }
+  .sheet h3 { margin: 0 0 4px; }
+  .sheet p { margin: 0 0 14px; color: var(--soft); font-size: .92rem; }
+  .sheet label { display: block; font-size: .8rem; font-weight: 700; margin: 10px 0 4px; }
+  .sheet .btn { margin-top: 16px; max-width: none; }
+  .close { float: right; background: none; border: 0; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--faint); }
+
+  footer { text-align: center; font-size: .8rem; color: var(--faint); padding: 30px 18px 90px; }
+  footer a { color: var(--soft); }
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 40; transform: translateY(110%); transition: transform .25s; }
+  .sticky.show { transform: none; }
+  .sticky .p { font-size: .82rem; color: var(--soft); line-height: 1.2; }
+  .sticky .p b { display: block; font-size: 1.1rem; color: var(--ink); }
+  .sticky .btn { width: auto; padding: 12px 18px; font-size: .95rem; }
 </style>
 </head>
 <body>
-<section class="hero">
-  <p class="eyebrow">FREE · 7 DAYS · 1 VIDEO A DAY</p>
-  <h1>Exam <span>Excellence</span> Series</h1>
-  <p class="lede">Simple, practical ways to help your child study smarter, remember more and stay calm in the exam hall.</p>
-  <div class="progress">
-    <div class="track"><div class="fill" id="fill"></div></div>
-    <span class="plabel" id="plabel">Day 1 of 7</span>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">FOR STUDENTS PREPARING FOR EXAMS &amp; BOARDS</p>
+    <h1>Exam <span>Excellence</span><br>Series</h1>
+    <p class="sub">7 days. 7 short videos. Help your child study smarter, remember more and stay calm in the exam hall.</p>
+    <div class="vid">
+      <video controls playsinline preload="metadata" poster="/videos/day-0.jpg" src="/videos/day-0.mp4"></video>
+    </div>
+    <p class="vid-note">▶ Watch the free sneak peek</p>
+    <span class="tag">LAUNCH PRICE</span>
+    <div class="price"><s>₹999</s><b>₹299</b></div>
+    <button class="btn buy" type="button">Get instant access</button>
+    <p class="small">One-time payment · Instant access · Watch on any phone</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">WHAT'S INSIDE</p>
+    <h2>One short video a day, for 7 days</h2>
+    <p class="intro">Each video comes with a small mission your child can try the same day, so the tips actually get used.</p>
+    <div class="days">
+      <div class="day"><div class="num"><small>DAY</small><b>0</b></div><div><h3>Welcome: Start Here</h3><p>How to keep your child calm and supported before exams.</p></div></div>
+      <div class="day"><div class="num"><small>DAY</small><b>1</b></div><div><h3>Build Your Exam Study Plan</h3><p>Assess the schedule, prioritise subjects and plan the weeks before exams.</p></div></div>
+      <div class="day"><div class="num"><small>DAY</small><b>2</b></div><div><h3>Remember What You Study</h3><p>Active recall and spaced revision, so learning stays till exam day.</p></div></div>
+      <div class="day"><div class="num"><small>DAY</small><b>3</b></div><div><h3>Smarter Study Habits</h3><p>Small changes in how your child studies that make a big difference.</p></div></div>
+      <div class="day"><div class="num"><small>DAY</small><b>4</b></div><div><h3>Study in Smart Chunks</h3><p>Break big chapters into small wins, without the overwhelm.</p></div></div>
+      <div class="day"><div class="num"><small>DAY</small><b>5</b></div><div><h3>The Feynman Technique</h3><p>Understand any topic deeply by explaining it simply.</p></div></div>
+      <div class="day"><div class="num"><small>DAY</small><b>6</b></div><div><h3>Exam-Ready Mindset</h3><p>Build focus and confidence for the days before the exam.</p></div></div>
+      <div class="day"><div class="num"><small>DAY</small><b>7</b></div><div><h3>Your Exam Success Plan</h3><p>Put it all together into a simple plan your child can follow.</p></div></div>
+    </div>
   </div>
 </section>
 
-<main class="page">
-  <div class="player" id="player">
-    <div id="media"></div>
-    <div class="player-info">
-      <div class="d" id="p-day"></div>
-      <h2 id="p-title"></h2>
-      <p id="p-sub"></p>
-      <div class="task" id="p-task"><b>TODAY'S MISSION</b><span id="p-task-text"></span></div>
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">HOW IT WORKS</p>
+    <h2>Simple, and at your own pace</h2>
+    <p class="intro">&nbsp;</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h4>Get access</h4><p>Pay once and you're in straight away.</p></div>
+      <div class="step"><b>2</b><h4>Watch Day 0 &amp; 1</h4><p>Both open the moment you start.</p></div>
+      <div class="step"><b>3</b><h4>One new day, daily</h4><p>A new video and mission unlock each day.</p></div>
     </div>
   </div>
+</section>
 
-  <div class="days" id="days"></div>
-
-  <div class="cta" id="cta">
-    <h3>You've finished the series 🎉</h3>
-    <p>Want personal help for your child's focus, memory and exam confidence?</p>
-    <a class="primary" href="https://topmate.io/manika3110/1622625" target="_blank" rel="noopener">Book a FREE clarity call</a>
-    <a class="secondary" href="https://workshop.manikagoel.com" target="_blank" rel="noopener">Join my free parent workshop</a>
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">WHO IT'S FOR</p>
+    <h2>This series is for your child if they…</h2>
+    <p class="intro">&nbsp;</p>
+    <div class="who">
+      <ul>
+        <li>Study for hours but forget it in the exam</li>
+        <li>Don't know where to start when the syllabus feels huge</li>
+        <li>Get anxious or blank out before or during exams</li>
+        <li>Are preparing for finals, boards or competitive exams</li>
+        <li>Are bright, but their marks don't show it yet</li>
+      </ul>
+    </div>
   </div>
+</section>
 
-  <footer>
-    <p>A new video unlocks every day, counting from the day you first open this page.</p>
-    <p>Trouble with a video? Message Manika on WhatsApp.</p>
-    <p>Exam Excellence Series · Manika Goel, Mind Performance Coach</p>
-  </footer>
-</main>
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">YOUR COACH</p>
+    <h2>Meet Manika Goel</h2>
+    <p class="intro">&nbsp;</p>
+    <div class="coach">
+      <img src="/img/coach-3-portrait.webp" alt="Manika Goel" loading="lazy" />
+      <div>
+        <h3>Manika Goel</h3>
+        <p class="role">Mind Performance Coach &amp; Counselling Psychologist</p>
+        <ul>
+          <li><b>9+ years</b> helping children and parents</li>
+          <li><b>10,000+</b> students and parents coached</li>
+          <li>Regional President, World Memory Championship Committee 2023</li>
+          <li>Executive Member, Memory Sports Federation of India</li>
+          <li>Certified NLP Practitioner, NFNLP (U.S.A)</li>
+          <li>Counselling Psychologist, Symbiosis Institute, Pune</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stage">
+      <img src="/img/sch-1.webp" alt="Manika addressing students at a school" loading="lazy" />
+      <img src="/img/sch-2.webp" alt="Goal-setting session with school students" loading="lazy" />
+    </div>
+  </div>
+</section>
 
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">WHAT PARENTS SAY</p>
+    <h2>Real words from parents</h2>
+    <p class="intro">&nbsp;</p>
+    <div class="testis">
+      <img src="/img/orig-17.webp" alt="Parent WhatsApp message: a very mindful series, one day at a time" loading="lazy" />
+      <img src="/img/orig-10.webp" alt="Trustpilot review: Highly recommend Personal Coaching with Manika" loading="lazy" />
+      <img src="/img/orig-13.webp" alt="Trustpilot review by Veena Venkat" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Give your child a calmer, smarter exam season</h2>
+      <p>7 days · 7 videos · 7 small missions</p>
+      <span class="tag">LAUNCH PRICE</span>
+      <div class="price"><s>₹999</s><b>₹299</b></div>
+      <button class="btn buy" type="button">Get instant access</button>
+    </div>
+
+    <div class="access" id="access">
+      <div class="locked-note" id="locked-note">This series needs access. Get it below, or enter your code if you have one.</div>
+      <p>Already have an access code from Manika?</p>
+      <form id="code-form">
+        <input id="code" placeholder="Enter your code" autocomplete="off" autocapitalize="characters" />
+        <button type="submit">Unlock</button>
+      </form>
+      <div class="msg" id="code-msg"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Questions? Message Manika on WhatsApp.</p>
+  <p>© Manika Goel · Mind Performance Coach ·
+    <a href="https://workshop.manikagoel.com/terms-and-conditions.html" target="_blank" rel="noopener">Terms</a> ·
+    <a href="https://workshop.manikagoel.com/privacy-policy.html" target="_blank" rel="noopener">Privacy</a></p>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="p">Exam Excellence Series<b>₹299 <s style="color:#9a96ad;font-size:.8rem;font-weight:400">₹999</s></b></div>
+  <button class="btn buy" type="button">Get access</button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="sheet">
+    <button class="close" type="button" id="close" aria-label="Close">×</button>
+    <h3 id="m-title">Get the Exam Excellence Series</h3>
+    <p>₹299 · instant access after payment</p>
+    <form id="buy-form">
+      <label for="name">Parent's name</label>
+      <input id="name" autocomplete="name" required />
+      <label for="phone">WhatsApp number</label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required />
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required />
+      <button class="btn" type="submit" id="pay-btn">Pay ₹299 &amp; start now</button>
+      <div class="msg" id="buy-msg"></div>
+    </form>
+  </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
 <script>
 (function () {
-  // Each visitor's first-open date (IST) opens Day 0 (intro) AND Day 1 together. Day N (N>=1) unlocks N-1 days later.
-  // video: a file in this folder (self-hosted mp4) OR a YouTube id (yt) while a day's edit is pending.
-  var DAYS = [
-    { n: 0, title: "Welcome: Start Here", sub: "Watch this first, then go to Day 1", video: "videos/day-0.mp4",
-      task: "Watch this together with your child, then tap Day 1 below." },
-    { n: 1, title: "Build Your Exam Study Plan", sub: "Assess your schedule, prioritise subjects, plan smart", video: "videos/day-1.mp4",
-      task: "Sit with your child for 15 minutes and list every subject with the date of its exam. Mark the 2 that need the most time." },
-    { n: 2, title: "Remember What You Study", sub: "Active recall and spaced revision", video: "videos/day-2.mp4",
-      task: "After today's study, close the book and ask your child to say or write everything they remember. Then check what they missed." },
-    { n: 3, title: "Day 3", sub: "Exam study skills", yt: "DGvxOORpTdM",
-      task: "Try today's tip in your child's very next study session." },
-    { n: 4, title: "Study in Smart Chunks", sub: "Break big chapters into small wins", video: "videos/day-4.mp4",
-      task: "Pick one big chapter and split it into 4–5 small parts. Finish one part at a time, with a short break between." },
-    { n: 5, title: "The Feynman Technique", sub: "Learn anything by teaching it simply", video: "videos/day-5.mp4",
-      task: "Let your child teach you one topic as if you were 6 years old. Wherever they get stuck is what to revise." },
-    { n: 6, title: "Day 6", sub: "Exam study skills", yt: "fIIJjk79fh0",
-      task: "Try today's tip in your child's very next study session." },
-    // Day 7: new recording pending (the old Day 7 was used as the sneak peek). Add video: "videos/day-7.mp4" when ready.
-    { n: 7, title: "Final Day: Your Exam Success Plan", sub: "Putting it all together", video: null,
-      task: "Pick the 2 tips from this week that worked best for your child and make them part of every study day." }
-  ];
+  var API = "https://workshop.manikagoel.com/api/exam";
+  var modal = document.getElementById("modal");
+  var buyMsg = document.getElementById("buy-msg");
+  var payBtn = document.getElementById("pay-btn");
 
-  var KEY = "examSeriesStart", WKEY = "examSeriesWatched";
+  document.querySelectorAll(".buy").forEach(function (b) {
+    b.addEventListener("click", function () { modal.classList.add("show"); document.getElementById("name").focus(); });
+  });
+  document.getElementById("close").addEventListener("click", function () { modal.classList.remove("show"); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("show"); });
 
-  function istToday() {
-    var now = new Date();
-    var ist = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 330 * 60000);
-    return ist.getFullYear() + "-" + String(ist.getMonth() + 1).padStart(2, "0") + "-" + String(ist.getDate()).padStart(2, "0");
+  // Sticky buy bar once the hero button scrolls away
+  var heroBtn = document.querySelector(".hero .buy");
+  var sticky = document.getElementById("sticky");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { sticky.classList.toggle("show", !es[0].isIntersecting); }).observe(heroBtn);
   }
-  function addDays(s, k) {
-    var d = new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) + k));
-    return d.toISOString().slice(0, 10);
+
+  if (/[?&]locked=1/.test(location.search)) document.getElementById("locked-note").classList.add("show");
+
+  function post(url, body) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); });
   }
-  function getCookie(n) {
-    var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
-    return m ? decodeURIComponent(m[1]) : null;
-  }
-  function setCookie(n, v) {
-    document.cookie = n + "=" + encodeURIComponent(v) + "; Max-Age=" + 60 * 60 * 24 * 180 + "; Path=/; Secure; SameSite=Lax";
-  }
-  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} setCookie(k, v); }
-  function load(k) { var a = null; try { a = localStorage.getItem(k); } catch (e) {} return a || getCookie(k); }
 
-  // Earliest recorded start wins (in-app browsers sometimes lose localStorage but keep cookies).
-  var today = istToday();
-  var local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
-  var start = [local, getCookie(KEY)].filter(Boolean).sort()[0] || today;
-  store(KEY, start);
-
-  var watched = {};
-  try { (load(WKEY) || "").split(",").filter(Boolean).forEach(function (n) { watched[n] = 1; }); } catch (e) {}
-
-  var list = document.getElementById("days");
-  var unlocked = 0, current = null;
-
-  DAYS.forEach(function (d) {
-    var unlockOn = addDays(start, Math.max(d.n - 1, 0));
-    d.open = unlockOn <= today;
-    d.isToday = unlockOn === today;
-    if (d.open) { if (d.n > 0) unlocked++; if (d.video || d.yt) current = d; }
-
-    var el = document.createElement("div");
-    el.className = "day " + (d.open ? "open" : "locked");
-    el.id = "day-" + d.n;
-    var ready = !!(d.video || d.yt);
-    var right = d.open && !ready ? '<span class="lock">Coming soon</span>' : d.open
-      ? (watched[d.n] ? '<span class="watched">✓ Watched</span>' : '<button class="play" type="button">▶ Watch</button>')
-      : '<span class="lock">🔒 Locked</span>';
-    el.innerHTML =
-      '<div class="num"><small>DAY</small><b>' + d.n + '</b></div>' +
-      '<div class="body"><p class="title">' + (d.open ? d.title : "Unlocks tomorrow".replace("tomorrow", d.n - unlocked === 1 ? "tomorrow" : "in " + (d.n - unlocked) + " days")) +
-      (d.isToday ? '<span class="today">TODAY</span>' : "") + '</p>' +
-      '<p class="sub">' + (d.open ? d.sub : "Come back to watch") + '</p></div>' +
-      '<div class="act">' + right + '</div>';
-    if (d.open && ready) el.addEventListener("click", function () { show(d, true); });
-    list.appendChild(el);
+  document.getElementById("buy-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var email = document.getElementById("email").value.trim();
+    buyMsg.className = "msg"; buyMsg.textContent = "";
+    payBtn.disabled = true; payBtn.textContent = "Starting payment…";
+    post(API + "/create-order", { name: name, phone: phone, email: email })
+      .then(function (o) {
+        var rzp = new Razorpay({
+          key: o.key_id,
+          order_id: o.order_id,
+          amount: o.amount,
+          currency: "INR",
+          name: "Manika Goel",
+          description: "Exam Excellence Series",
+          prefill: { name: name, email: email, contact: phone },
+          theme: { color: "#2d1b5e" },
+          handler: function (resp) {
+            buyMsg.className = "msg okc"; buyMsg.textContent = "Payment received! Opening your series…";
+            post(API + "/verify", resp)
+              .then(function (v) { return post("/api/claim", { order_id: v.order_id, token: v.token }); })
+              .then(function () { location.href = "/series/"; })
+              .catch(function (err) { buyMsg.className = "msg err"; buyMsg.textContent = err.message + " (Payment ID: " + resp.razorpay_payment_id + ")"; });
+          },
+          modal: { ondismiss: function () { payBtn.disabled = false; payBtn.textContent = "Pay ₹299 & start now"; } }
+        });
+        rzp.on("payment.failed", function () { buyMsg.className = "msg err"; buyMsg.textContent = "Payment didn't go through. Please try again."; });
+        rzp.open();
+      })
+      .catch(function (err) {
+        buyMsg.className = "msg err"; buyMsg.textContent = err.message;
+        payBtn.disabled = false; payBtn.textContent = "Pay ₹299 & start now";
+      });
   });
 
-  document.getElementById("fill").style.width = (unlocked / 7 * 100) + "%";
-  document.getElementById("plabel").textContent = "Day " + unlocked + " of 7";
-
-  function markWatched(d) {
-    if (watched[d.n]) return;
-    watched[d.n] = 1;
-    store(WKEY, Object.keys(watched).join(","));
-    var act = document.querySelector("#day-" + d.n + " .act");
-    if (act) act.innerHTML = '<span class="watched">✓ Watched</span>';
-    if (d.n === 7) document.getElementById("cta").classList.add("show");
-  }
-
-  function show(d, scroll) {
-    var media = document.getElementById("media");
-    if (d.video) {
-      media.innerHTML = '<video controls playsinline preload="metadata" poster="' + d.video.replace('.mp4', '.jpg') + '" src="' + d.video + '"></video>';
-      var v = media.querySelector("video");
-      v.addEventListener("timeupdate", function () { if (v.duration && v.currentTime / v.duration > 0.8) markWatched(d); });
-    } else {
-      media.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + d.yt + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-      markWatched(d);
-    }
-    document.getElementById("p-day").textContent = d.n === 0 ? "DAY 0 · START HERE" : "DAY " + d.n + " OF 7";
-    document.getElementById("p-title").textContent = d.title;
-    document.getElementById("p-sub").textContent = d.sub;
-    document.getElementById("p-task-text").textContent = d.task;
-    document.querySelectorAll(".day").forEach(function (x) { x.classList.remove("active"); });
-    document.getElementById("day-" + d.n).classList.add("active");
-    var p = document.getElementById("player");
-    p.classList.add("show");
-    if (scroll) p.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  if (!watched[0]) current = DAYS[0];
-  if (current) show(current, false);
-  if (watched[7] && unlocked === 7) document.getElementById("cta").classList.add("show");
+  document.getElementById("code-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var m = document.getElementById("code-msg");
+    m.className = "msg"; m.textContent = "Checking…";
+    post("/api/unlock", { code: document.getElementById("code").value })
+      .then(function () { m.className = "msg okc"; m.textContent = "Unlocked! Opening your series…"; location.href = "/series/"; })
+      .catch(function (err) { m.className = "msg err"; m.textContent = err.message; });
+  });
 })();
 </script>
 </body>

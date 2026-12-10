@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Exam Excellence Series · Manika Goel</title>
+<meta name="robots" content="noindex" />
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --plum: #2d1b5e;
+    --gold: #f5c542;
+    --lilac: #c9a9ff;
+    --ink: #1f1d2b;
+    --ink-soft: #5a5670;
+    --ink-faint: #9a96ad;
+    --surface: #ffffff;
+    --bg: #f5f3fa;
+    --line: rgba(31, 29, 43, 0.10);
+    --locked: #ebe8f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--plum) 100%);
+    color: #fff;
+    padding: 44px 22px 36px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--lilac);
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 8vw, 2.5rem);
+    line-height: 1.1;
+    margin: 0 0 14px;
+    font-weight: 800;
+  }
+  h1 span { color: var(--gold); }
+  .lede {
+    max-width: 34ch;
+    margin: 0 auto;
+    color: #e6e0f7;
+    font-size: 0.98rem;
+  }
+  .progress {
+    max-width: 420px;
+    margin: 24px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .track {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .fill { height: 100%; width: 0; background: var(--gold); border-radius: 4px; transition: width .4s; }
+  .plabel { font-size: 0.82rem; color: #e6e0f7; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .page { max-width: 640px; margin: 0 auto; padding: 26px 16px 64px; }
+
+  .player {
+    display: none;
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(27, 42, 74, 0.14);
+    margin-bottom: 26px;
+  }
+  .player.show { display: block; }
+  .player video {
+    display: block;
+    width: 100%;
+    max-height: 78vh;
+    background: #000;
+  }
+  .player iframe { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 78vh; border: 0; background: #000; }
+  .player-info { padding: 14px 18px 18px; }
+  .player-info .d { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; color: var(--plum); }
+  .player-info h2 { margin: 2px 0 4px; font-size: 1.15rem; }
+  .player-info p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+  .task {
+    margin-top: 12px;
+    background: #fff8e1;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .task b { display: block; font-size: 0.74rem; letter-spacing: 0.08em; color: #9a6b00; }
+
+  .days { display: flex; flex-direction: column; gap: 10px; }
+  .day {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .day.open:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(27, 42, 74, 0.10); }
+  .day.locked { background: var(--locked); border-color: transparent; cursor: default; }
+  .day.active { border: 2px solid var(--plum); }
+  .num {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(160deg, var(--navy), var(--plum));
+    color: var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 800; line-height: 1;
+  }
+  .num small { font-size: 0.56rem; letter-spacing: 0.1em; color: var(--lilac); margin-bottom: 3px; }
+  .num b { font-size: 1.25rem; }
+  .day.locked .num { background: #d9d5e3; color: #fff; }
+  .day.locked .num small { color: #fff; }
+  .body { flex: 1; min-width: 0; }
+  .title { margin: 0; font-weight: 700; font-size: 0.98rem; }
+  .sub { margin: 1px 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+  .day.locked .title, .day.locked .sub { color: var(--ink-faint); }
+  .today {
+    display: inline-block; margin-left: 8px; vertical-align: middle;
+    font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em;
+    background: var(--gold); color: var(--navy);
+    padding: 2px 7px; border-radius: 5px;
+  }
+  .watched { color: #2e8b57; font-size: 0.8rem; font-weight: 700; }
+  .act { flex-shrink: 0; font-size: 0.82rem; font-weight: 700; }
+  .play {
+    background: var(--plum); color: #fff; border: 0;
+    padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+  }
+  .lock { color: var(--ink-faint); }
+
+  .cta {
+    display: none;
+    margin-top: 28px;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--plum) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .cta.show { display: block; }
+  .cta h3 { margin: 0 0 8px; font-size: 1.25rem; }
+  .cta p { margin: 0 0 16px; color: #e6e0f7; font-size: 0.94rem; }
+  .cta a {
+    display: block; text-decoration: none; font-weight: 800;
+    padding: 13px 16px; border-radius: 10px; margin-top: 10px;
+  }
+  .cta .primary { background: var(--gold); color: var(--navy); }
+  .cta .secondary { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+
+  footer { margin-top: 34px; text-align: center; font-size: 0.8rem; color: var(--ink-faint); }
+  footer p { margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <p class="eyebrow">FREE · 7 DAYS · 1 VIDEO A DAY</p>
+  <h1>Exam <span>Excellence</span> Series</h1>
+  <p class="lede">Simple, practical ways to help your child study smarter, remember more and stay calm in the exam hall.</p>
+  <div class="progress">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="plabel" id="plabel">Day 1 of 7</span>
+  </div>
+</section>
+
+<main class="page">
+  <div class="player" id="player">
+    <div id="media"></div>
+    <div class="player-info">
+      <div class="d" id="p-day"></div>
+      <h2 id="p-title"></h2>
+      <p id="p-sub"></p>
+      <div class="task" id="p-task"><b>TODAY'S MISSION</b><span id="p-task-text"></span></div>
+    </div>
+  </div>
+
+  <div class="days" id="days"></div>
+
+  <div class="cta" id="cta">
+    <h3>You've finished the series 🎉</h3>
+    <p>Want personal help for your child's focus, memory and exam confidence?</p>
+    <a class="primary" href="https://topmate.io/manika3110/1622625" target="_blank" rel="noopener">Book a FREE clarity call</a>
+    <a class="secondary" href="https://workshop.manikagoel.com" target="_blank" rel="noopener">Join my free parent workshop</a>
+  </div>
+
+  <footer>
+    <p>A new video unlocks every day, counting from the day you first open this page.</p>
+    <p>Trouble with a video? Message Manika on WhatsApp.</p>
+    <p>Exam Excellence Series · Manika Goel, Mind Performance Coach</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  // Each visitor's first-open date (IST) opens Day 0 (intro) AND Day 1 together. Day N (N>=1) unlocks N-1 days later.
+  // video: a file in this folder (self-hosted mp4) OR a YouTube id (yt) while a day's edit is pending.
+  var DAYS = [
+    { n: 0, title: "Welcome: Start Here", sub: "Watch this first, then go to Day 1", video: "/videos/day-0.mp4",
+      task: "Watch this together with your child, then tap Day 1 below." },
+    { n: 1, title: "Build Your Exam Study Plan", sub: "Assess your schedule, prioritise subjects, plan smart", video: "/videos/day-1.mp4",
+      task: "Sit with your child for 15 minutes and list every subject with the date of its exam. Mark the 2 that need the most time." },
+    { n: 2, title: "Remember What You Study", sub: "Active recall and spaced revision", video: "/videos/day-2.mp4",
+      task: "After today's study, close the book and ask your child to say or write everything they remember. Then check what they missed." },
+    { n: 3, title: "Smarter Study Habits", sub: "Small changes that make a big difference", yt: "DGvxOORpTdM",
+      task: "Try today's tip in your child's very next study session." },
+    { n: 4, title: "Study in Smart Chunks", sub: "Break big chapters into small wins", video: "/videos/day-4.mp4",
+      task: "Pick one big chapter and split it into 4–5 small parts. Finish one part at a time, with a short break between." },
+    { n: 5, title: "The Feynman Technique", sub: "Learn anything by teaching it simply", video: "/videos/day-5.mp4",
+      task: "Let your child teach you one topic as if you were 6 years old. Wherever they get stuck is what to revise." },
+    { n: 6, title: "Exam-Ready Mindset", sub: "Focus and confidence before the exam", yt: "fIIJjk79fh0",
+      task: "Try today's tip in your child's very next study session." },
+    // Day 7: new recording pending (the old Day 7 was used as the sneak peek). Add video: "/videos/day-7.mp4" when ready.
+    { n: 7, title: "Final Day: Your Exam Success Plan", sub: "Putting it all together", video: null,
+      task: "Pick the 2 tips from this week that worked best for your child and make them part of every study day." }
+  ];
+
+  var KEY = "examSeriesStart", WKEY = "examSeriesWatched";
+
+  function istToday() {
+    var now = new Date();
+    var ist = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 330 * 60000);
+    return ist.getFullYear() + "-" + String(ist.getMonth() + 1).padStart(2, "0") + "-" + String(ist.getDate()).padStart(2, "0");
+  }
+  function addDays(s, k) {
+    var d = new Date(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10) + k));
+    return d.toISOString().slice(0, 10);
+  }
+  function getCookie(n) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function setCookie(n, v) {
+    document.cookie = n + "=" + encodeURIComponent(v) + "; Max-Age=" + 60 * 60 * 24 * 180 + "; Path=/; Secure; SameSite=Lax";
+  }
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} setCookie(k, v); }
+  function load(k) { var a = null; try { a = localStorage.getItem(k); } catch (e) {} return a || getCookie(k); }
+
+  // Earliest recorded start wins (in-app browsers sometimes lose localStorage but keep cookies).
+  var today = istToday();
+  var local = null; try { local = localStorage.getItem(KEY); } catch (e) {}
+  var start = [local, getCookie(KEY)].filter(Boolean).sort()[0] || today;
+  store(KEY, start);
+
+  var watched = {};
+  try { (load(WKEY) || "").split(",").filter(Boolean).forEach(function (n) { watched[n] = 1; }); } catch (e) {}
+
+  var list = document.getElementById("days");
+  var unlocked = 0, current = null;
+
+  DAYS.forEach(function (d) {
+    var unlockOn = addDays(start, Math.max(d.n - 1, 0));
+    d.open = unlockOn <= today;
+    d.isToday = unlockOn === today;
+    if (d.open) { if (d.n > 0) unlocked++; if (d.video || d.yt) current = d; }
+
+    var el = document.createElement("div");
+    el.className = "day " + (d.open ? "open" : "locked");
+    el.id = "day-" + d.n;
+    var ready = !!(d.video || d.yt);
+    var right = d.open && !ready ? '<span class="lock">Coming soon</span>' : d.open
+      ? (watched[d.n] ? '<span class="watched">✓ Watched</span>' : '<button class="play" type="button">▶ Watch</button>')
+      : '<span class="lock">🔒 Locked</span>';
+    el.innerHTML =
+      '<div class="num"><small>DAY</small><b>' + d.n + '</b></div>' +
+      '<div class="body"><p class="title">' + (d.open ? d.title : "Unlocks tomorrow".replace("tomorrow", d.n - unlocked === 1 ? "tomorrow" : "in " + (d.n - unlocked) + " days")) +
+      (d.isToday ? '<span class="today">TODAY</span>' : "") + '</p>' +
+      '<p class="sub">' + (d.open ? d.sub : "Come back to watch") + '</p></div>' +
+      '<div class="act">' + right + '</div>';
+    if (d.open && ready) el.addEventListener("click", function () { show(d, true); });
+    list.appendChild(el);
+  });
+
+  document.getElementById("fill").style.width = (unlocked / 7 * 100) + "%";
+  document.getElementById("plabel").textContent = "Day " + unlocked + " of 7";
+
+  function markWatched(d) {
+    if (watched[d.n]) return;
+    watched[d.n] = 1;
+    store(WKEY, Object.keys(watched).join(","));
+    var act = document.querySelector("#day-" + d.n + " .act");
+    if (act) act.innerHTML = '<span class="watched">✓ Watched</span>';
+    if (d.n === 7) document.getElementById("cta").classList.add("show");
+  }
+
+  function show(d, scroll) {
+    var media = document.getElementById("media");
+    if (d.video) {
+      media.innerHTML = '<video controls playsinline preload="metadata" poster="' + d.video.replace('.mp4', '.jpg') + '" src="' + d.video + '"></video>';
+      var v = media.querySelector("video");
+      v.addEventListener("timeupdate", function () { if (v.duration && v.currentTime / v.duration > 0.8) markWatched(d); });
+    } else {
+      media.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + d.yt + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      markWatched(d);
+    }
+    document.getElementById("p-day").textContent = d.n === 0 ? "DAY 0 · START HERE" : "DAY " + d.n + " OF 7";
+    document.getElementById("p-title").textContent = d.title;
+    document.getElementById("p-sub").textContent = d.sub;
+    document.getElementById("p-task-text").textContent = d.task;
+    document.querySelectorAll(".day").forEach(function (x) { x.classList.remove("active"); });
+    document.getElementById("day-" + d.n).classList.add("active");
+    var p = document.getElementById("player");
+    p.classList.add("show");
+    if (scroll) p.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  if (!watched[0]) current = DAYS[0];
+  if (current) show(current, false);
+  if (watched[7] && unlocked === 7) document.getElementById("cta").classList.add("show");
+})();
+</script>
+</body>
+</html>
