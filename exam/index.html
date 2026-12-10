@@ -213,9 +213,11 @@
 
 <script>
 (function () {
-  // Each visitor's first-open date (IST) is their Day 1. Day N unlocks N-1 days later.
+  // Each visitor's first-open date (IST) opens Day 0 (intro) AND Day 1 together. Day N (N>=1) unlocks N-1 days later.
   // video: a file in this folder (self-hosted mp4) OR a YouTube id (yt) while a day's edit is pending.
   var DAYS = [
+    { n: 0, title: "Welcome: Start Here", sub: "Watch this first, then go to Day 1", video: "videos/day-0.mp4",
+      task: "Watch this together with your child, then tap Day 1 below." },
     { n: 1, title: "Build Your Exam Study Plan", sub: "Assess your schedule, prioritise subjects, plan smart", video: "videos/day-1.mp4",
       task: "Sit with your child for 15 minutes and list every subject with the date of its exam. Mark the 2 that need the most time." },
     { n: 2, title: "Remember What You Study", sub: "Active recall and spaced revision", video: "videos/day-2.mp4",
@@ -267,10 +269,10 @@
   var unlocked = 0, current = null;
 
   DAYS.forEach(function (d) {
-    var unlockOn = addDays(start, d.n - 1);
+    var unlockOn = addDays(start, Math.max(d.n - 1, 0));
     d.open = unlockOn <= today;
     d.isToday = unlockOn === today;
-    if (d.open) { unlocked++; if (d.video || d.yt) current = d; }
+    if (d.open) { if (d.n > 0) unlocked++; if (d.video || d.yt) current = d; }
 
     var el = document.createElement("div");
     el.className = "day " + (d.open ? "open" : "locked");
@@ -311,7 +313,7 @@
       media.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + d.yt + '?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
       markWatched(d);
     }
-    document.getElementById("p-day").textContent = "DAY " + d.n + " OF 7";
+    document.getElementById("p-day").textContent = d.n === 0 ? "DAY 0 · START HERE" : "DAY " + d.n + " OF 7";
     document.getElementById("p-title").textContent = d.title;
     document.getElementById("p-sub").textContent = d.sub;
     document.getElementById("p-task-text").textContent = d.task;
@@ -322,6 +324,7 @@
     if (scroll) p.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  if (!watched[0]) current = DAYS[0];
   if (current) show(current, false);
   if (watched[7] && unlocked === 7) document.getElementById("cta").classList.add("show");
 })();
