@@ -60,7 +60,48 @@ export default {
           mainBlock: clean(data.mainBlock, 60),
           gaps: clean(data.gaps, 120),
           parentOften: Number(data.parentOften) || 0,
+          aware: Number.isFinite(Number(data.aware)) ? Math.max(0, Math.min(100, Math.round(Number(data.aware)))) : null,
+          awareGaps: clean(data.awareGaps, 80),
           submittedAt: new Date().toISOString(),
+        })
+      );
+      return json({ ok: true, id });
+    }
+
+    // "Did this show you something you did not know?" — saved onto the parent's lead record
+    if (url.pathname === "/api/feedback") {
+      if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+      const len = Number(request.headers.get("content-length") || 0);
+      if (len > 3000) return json({ error: "Too large" }, 413);
+      let data;
+      try {
+        data = await request.json();
+      } catch {
+        return json({ error: "Invalid request" }, 400);
+      }
+      const rating = clean(data.rating, 20);
+      if (!["Yes, a lot", "A little", "Not really"].includes(rating)) return json({ error: "Invalid rating" }, 400);
+      const feedback = { rating, surprise: clean(data.surprise, 400), at: new Date().toISOString() };
+
+      const id = clean(data.id, 80);
+      if (/^\d{13}-[0-9a-f-]{36}$/.test(id)) {
+        const raw = await env.SCORECARD_LEADS.get(id);
+        if (raw) {
+          const rec = JSON.parse(raw);
+          rec.feedback = feedback;
+          await env.SCORECARD_LEADS.put(id, JSON.stringify(rec));
+          return json({ ok: true });
+        }
+      }
+      // lead id missing (e.g. the lead save had not finished): keep the feedback on its own
+      await env.SCORECARD_LEADS.put(
+        `fb-${Date.now()}-${crypto.randomUUID()}`,
+        JSON.stringify({
+          feedbackOnly: true,
+          parentName: clean(data.parentName, 60),
+          whatsapp: clean(data.whatsapp, 25),
+          child: clean(data.child, 40),
+          feedback,
         })
       );
       return json({ ok: true });

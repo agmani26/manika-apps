@@ -2,166 +2,263 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>The Focus Scorecard — Manika Goel</title>
+<title>The Focus Scorecard | Manika Goel</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="A 2-minute check of where your child's focus stands right now. 10 questions, one honest score, and what to do next." />
+<meta name="description" content="Find out what is really holding your child's focus back. 15 quick questions, a real focus score, and a 7-day plan built from your own answers." />
 <style>
   :root{
-    --cream:#FAF3E9; --gold:#C9A227; --ink:#2B2118; --muted:#7A6F5E;
-    --paper:#FFFFFF; --plum:#3B2A2E; --rose-dark:#A8452F; --rose:#C1573F;
-    --line:#E7DCC9; --good:#4B7B4B; --mid:#C9A227; --low:#A8452F;
+    --navy:#0F1630; --navy2:#1B2548; --gold:#C8962E; --ink:#1C2540; --muted:#5A6380;
+    --card:#FFFFFF; --bg:#EEF1F8; --line:#DDE2EF; --good:#1F8A5B; --mid:#C8962E; --low:#C8472F;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{-webkit-text-size-adjust:100%;}
-  body{
-    font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
-    background:var(--cream); color:var(--ink); line-height:1.6;
-    padding:24px 16px 60px; min-height:100vh;
-  }
-  .wrap{max-width:620px;margin:0 auto;}
-  .card{
-    background:var(--paper); border:1px solid var(--line); border-radius:20px;
-    padding:34px 30px; box-shadow:0 20px 50px -24px rgba(43,33,24,0.28);
-  }
-  .brand{text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;}
-  h1{font-family:'Fraunces','Georgia',serif;font-size:clamp(24px,5vw,32px);line-height:1.2;text-align:center;color:var(--ink);}
-  h1 .accent{color:var(--rose);}
-  .sub{text-align:center;color:var(--muted);font-size:15px;margin-top:14px;}
-  .rules{background:var(--cream);border-radius:14px;padding:16px 18px;margin-top:22px;font-size:14px;color:var(--muted);}
-  .rules b{color:var(--ink);}
-  .rules ul{margin:8px 0 0;padding-left:18px;}
-  .rules li{margin:4px 0;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Calibri,sans-serif;background:var(--navy);color:var(--ink);line-height:1.55;padding:20px 14px 60px;min-height:100vh;}
+  .wrap{max-width:640px;margin:0 auto;}
+  .card{background:var(--card);border-radius:22px;padding:32px 28px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);}
+  .brand{text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:16px;}
+  h1,h2,h3,.serif{font-family:Cambria,Georgia,serif;}
+  h1{font-size:clamp(26px,6vw,36px);line-height:1.15;text-align:center;color:var(--navy);}
+  h1 .gold{color:var(--gold);}
+  .sub{text-align:center;color:var(--muted);font-size:16px;margin-top:14px;}
+  .box{background:var(--bg);border-radius:14px;padding:16px 18px;margin-top:22px;font-size:14.5px;color:var(--muted);}
+  .box b{color:var(--ink);}
+  .box ul{padding-left:18px;margin-top:6px;}
+  .box li{margin:4px 0;}
   button{font-family:inherit;cursor:pointer;border:none;}
-  .btn{
-    display:block;width:100%;background:var(--plum);color:#FBF3EC;font-size:16px;font-weight:600;
-    padding:15px 20px;border-radius:100px;margin-top:24px;transition:transform .12s ease,opacity .12s ease;
-  }
+  .btn{display:block;width:100%;background:var(--navy);color:#fff;font-size:16px;font-weight:700;padding:15px 20px;border-radius:100px;margin-top:22px;transition:transform .12s;}
   .btn:hover{transform:translateY(-1px);}
-  .btn.secondary{background:transparent;color:var(--plum);border:1.5px solid var(--line);margin-top:12px;}
-  .btn.gold{background:var(--gold);color:var(--ink);}
-
-  /* progress */
+  .btn.gold{background:var(--gold);color:var(--navy);}
+  .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line);margin-top:12px;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+  label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-top:18px;margin-bottom:6px;}
+  input,select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);}
+  input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold);}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px;}
   .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
-  .progress-track{flex:1;height:8px;background:var(--line);border-radius:100px;overflow:hidden;}
-  .progress-fill{height:100%;background:var(--rose);width:0;transition:width .3s ease;}
-  .progress-label{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
-
-  .q-eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
-  .q-text{font-family:'Fraunces','Georgia',serif;font-size:clamp(19px,3.6vw,23px);line-height:1.32;margin-top:10px;color:var(--ink);}
-  .q-help{font-size:14px;color:var(--muted);margin-top:10px;}
-  .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;}
-  .answers.three{grid-template-columns:1fr 1fr 1fr;}
-  .ans{
-    background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:16px 12px;
-    font-size:15px;font-weight:600;color:var(--ink);transition:all .12s ease;
-  }
-  .ans:hover{border-color:var(--rose);background:#fff;}
-  .back-link{display:inline-block;margin-top:20px;font-size:13px;color:var(--muted);background:none;text-decoration:underline;}
+  .track{flex:1;height:8px;background:var(--line);border-radius:100px;overflow:hidden;}
+  .fill{height:100%;background:var(--gold);width:0;transition:width .3s;}
+  .plabel{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  .qtext{font-family:Cambria,Georgia,serif;font-size:clamp(20px,4.2vw,25px);line-height:1.3;margin-top:10px;color:var(--navy);}
+  .qhelp{font-size:14px;color:var(--muted);margin-top:10px;}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;}
+  .ans{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px 10px;font-size:16px;font-weight:700;color:var(--ink);transition:all .12s;}
+  .ans:hover{border-color:var(--gold);background:#fff;}
+  .back{margin-top:18px;font-size:13px;color:var(--muted);background:none;text-decoration:underline;}
+  .hidden{display:none !important;}
 
   /* result */
-  .score-ring{
-    width:150px;height:150px;border-radius:50%;margin:6px auto 0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;border:8px solid var(--line);
-  }
-  .score-num{font-family:'Fraunces','Georgia',serif;font-size:44px;line-height:1;color:var(--ink);}
-  .score-of{font-size:13px;color:var(--muted);margin-top:2px;}
-  .band{text-align:center;font-family:'Fraunces','Georgia',serif;font-size:22px;margin-top:18px;}
-  .band-body{text-align:center;color:var(--muted);font-size:15px;margin-top:8px;}
-  .section-title{font-family:'Fraunces','Georgia',serif;font-size:18px;margin:26px 0 10px;color:var(--ink);}
-  .next-list{list-style:none;}
-  .next-list li{position:relative;padding-left:26px;margin:10px 0;font-size:14.5px;color:var(--ink);}
-  .next-list li::before{content:"→";position:absolute;left:0;color:var(--rose);font-weight:700;}
-  .parent-note{background:var(--cream);border-left:3px solid var(--gold);border-radius:8px;padding:14px 16px;font-size:14px;color:var(--muted);margin-top:20px;}
-  .divider{height:1px;background:var(--line);margin:28px 0;}
-  .cta-box{background:var(--plum);color:#F3EAE4;border-radius:16px;padding:22px 20px;text-align:center;margin-top:8px;}
-  .cta-box h3{font-family:'Fraunces','Georgia',serif;font-size:19px;color:#FBF3EC;}
-  .cta-box p{font-size:14px;margin-top:8px;color:#D9C9C4;}
-  .cta-box a{display:inline-block;margin-top:16px;background:var(--gold);color:var(--ink);font-weight:600;font-size:15px;
-    padding:13px 26px;border-radius:100px;text-decoration:none;}
-  .foot{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;}
-  .hidden{display:none;}
+  .ringwrap{display:flex;justify-content:center;margin-top:4px;}
+  .ring{width:164px;height:164px;border-radius:50%;border:9px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .ring .n{font-family:Cambria,Georgia,serif;font-size:54px;line-height:1;}
+  .ring .of{font-size:13px;color:var(--muted);margin-top:2px;}
+  .rtitle{text-align:center;font-family:Cambria,Georgia,serif;font-size:clamp(22px,5vw,28px);margin-top:16px;color:var(--navy);}
+  .band{text-align:center;font-weight:700;font-size:17px;margin-top:6px;}
+  .bandtxt{text-align:center;color:var(--muted);font-size:15px;margin-top:8px;}
+  .calc{text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px;}
+  .delta{background:var(--bg);border-radius:12px;padding:12px 16px;margin-top:16px;font-size:14.5px;text-align:center;color:var(--ink);}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;}
+  .mini{background:var(--bg);border-radius:14px;padding:14px 14px;text-align:center;}
+  .mini .v{font-family:Cambria,Georgia,serif;font-size:30px;line-height:1.1;}
+  .mini .l{font-size:12.5px;color:var(--muted);margin-top:4px;}
+  h2.sec{font-size:20px;color:var(--navy);margin:30px 0 12px;}
+  .block{background:var(--navy);color:#EDEFF7;border-radius:18px;padding:22px 22px 20px;}
+  .block .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  .block h3{font-size:26px;color:#fff;margin-top:6px;}
+  .block p{font-size:15px;margin-top:10px;color:#D3D8EA;}
+  .block .why{margin-top:12px;background:var(--navy2);border-radius:12px;padding:12px 14px;font-size:14px;color:#E4E8F5;}
+  .block .why ul{padding-left:18px;margin-top:6px;}
+  .block .why li{margin:4px 0;}
+  .block .link{margin-top:12px;background:var(--navy2);border-radius:12px;padding:12px 14px;font-size:14px;color:#fff;}
+  .block .link b{color:var(--gold);}
+  .area{margin:14px 0;}
+  .area .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;font-weight:600;}
+  .area .pct{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;}
+  .bar{height:12px;background:var(--line);border-radius:100px;margin-top:6px;overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;border-radius:100px;transition:width .9s ease;}
+  .chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:100px;margin-left:8px;vertical-align:middle;}
+  .chip.weak{background:#FBE3DD;color:var(--low);}
+  .chip.strong{background:#DDF1E7;color:var(--good);}
+  .glance{list-style:none;}
+  .glance li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
+  .glance .a{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:100px;color:#fff;min-width:84px;text-align:center;}
+  .steps{list-style:none;counter-reset:s;}
+  .steps li{counter-increment:s;position:relative;padding-left:46px;margin:18px 0;font-size:15.5px;}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .steps .why2{display:block;font-size:13.5px;color:var(--muted);margin-bottom:4px;}
+  .steps .do{font-weight:600;color:var(--ink);}
+  .days{list-style:none;}
+  .days li{display:flex;gap:14px;background:var(--bg);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px;}
+  .days .d{flex:none;font-weight:800;color:var(--gold);min-width:46px;}
+  .note{background:var(--bg);border-left:4px solid var(--gold);border-radius:8px;padding:14px 16px;font-size:14.5px;color:var(--ink);margin-top:20px;}
+  .second{font-size:14.5px;color:var(--muted);margin-top:12px;}
+  .cta{background:var(--navy);color:#EDEFF7;border-radius:18px;padding:24px 22px;text-align:center;margin-top:30px;}
+  .cta h3{font-size:21px;color:#fff;}
+  .cta p{font-size:14.5px;margin-top:8px;color:#D3D8EA;}
+  .cta a{display:inline-block;margin-top:16px;background:var(--gold);color:var(--navy);font-weight:800;font-size:15.5px;padding:13px 26px;border-radius:100px;text-decoration:none;}
+  .foot{text-align:center;font-size:12.5px;color:var(--muted);margin-top:22px;}
 
-  @media (max-width:480px){
-    .card{padding:26px 20px;}
-    .answers.three{grid-template-columns:1fr;}
-  }
-
-  /* print — blank copy for offline use */
+  .answers.one{grid-template-columns:1fr;}
+  .two.three{grid-template-columns:1fr 1fr 1fr;}
+  .block .brain{margin-top:12px;background:#24305A;border-left:3px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:14px;color:#E4E8F5;}
+  .block .brain b{color:var(--gold);}
+  .notice{background:var(--bg);border-radius:14px;padding:16px 18px;margin-top:14px;}
+  .notice p.t{font-size:14.5px;color:var(--ink);}
+  .notice label{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px;margin:10px 0 0;cursor:pointer;}
+  .notice input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--gold);padding:0;}
+  .notice .res{margin-top:12px;font-size:14px;font-weight:600;color:var(--navy);}
+  .obs{list-style:none;}
+  .obs li{background:var(--bg);border-radius:14px;padding:14px 16px;margin:10px 0;font-size:15px;}
+  .obs .q{font-weight:700;color:var(--navy);}
+  .obs .w{display:block;color:var(--muted);font-size:14px;margin-top:6px;}
+  .obs .o{display:block;margin-top:8px;font-weight:600;color:var(--ink);}
+  .obs .o::before{content:"Try this: ";color:var(--gold);}
+  .days li{align-items:flex-start;}
+  .days input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--good);padding:0;}
+  .days .txt{flex:1;}
+  .days .ob{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;}
+  .days li.done .txt{opacity:.55;text-decoration:line-through;}
+  details.gl summary{cursor:pointer;font-family:Cambria,Georgia,serif;font-size:20px;color:var(--navy);margin:30px 0 8px;}
+  .fb{border:1.5px solid var(--line);border-radius:18px;padding:20px 20px;margin-top:30px;}
+  .fb h3{font-size:19px;color:var(--navy);}
+  .fb .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;}
+  .fb .opts button{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 6px;font-weight:700;font-size:14px;color:var(--ink);}
+  .fb .opts button.on{border-color:var(--gold);background:#FFF6E3;}
+  .fb textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-top:12px;min-height:76px;resize:vertical;}
+  .fb .thanks{margin-top:10px;font-weight:600;color:var(--good);}
+  @media (max-width:480px){.card{padding:26px 18px;} .two.three .mini .v{font-size:24px;} .two.three{gap:8px;}}
   @media print{
     body{background:#fff;padding:0;}
-    .card{box-shadow:none;border:none;}
-    .btn,.back-link,.progress-row,.cta-box,.foot{display:none !important;}
-    #screen-intro,#screen-q,#screen-result{display:block !important;}
-    .print-only{display:block !important;}
-    .print-q{border-bottom:1px solid #ccc;padding:10px 0;page-break-inside:avoid;}
-    .print-q .n{font-weight:700;}
-    .print-box{display:inline-block;border:1px solid #333;width:34px;height:18px;margin:0 4px;vertical-align:middle;}
+    .card{box-shadow:none;border-radius:0;padding:0;}
+    .noprint,.btn,.back,.progress-row{display:none !important;}
+    .block,.cta,.glance .a,.bar i,.chip,.steps li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    h2.sec{break-after:avoid;} .area,.days li,.block,.steps li{break-inside:avoid;}
   }
-  .print-only{display:none;}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <!-- INTRO -->
-  <section id="screen-intro" class="card">
-    <div class="brand">Manika Goel · Mind Performance Coach</div>
-    <h1>The <span class="accent">Focus Scorecard</span></h1>
-    <p class="sub">A 2-minute check of where your child's focus stands right now — 10 questions, one honest score, and what to do next.</p>
-    <div class="rules">
-      <b>Before you start:</b>
+  <section id="s-intro" class="card">
+    <div class="brand">Manika Goel &middot; Mind Performance Coach</div>
+    <h1>The <span class="gold">Focus Scorecard</span></h1>
+    <p class="sub">Get a real focus score for your child, see what is really holding their focus back, and leave with steps you can start tonight.</p>
+    <div class="box">
+      <b>What you will get:</b>
       <ul>
-        <li>Answer for your child's <b>usual behaviour over the last 30 days</b> — not their best day or their worst day.</li>
-        <li>Be honest. No score is a bad score — it's a starting line.</li>
-        <li>You'll get a score out of 10, what it means, and your first three steps.</li>
+        <li>A <b>focus score out of 100</b>, worked out from your answers.</li>
+        <li>Your child's <b>main focus block</b>, and what is happening in the brain behind it.</li>
+        <li>What you <b>have not noticed yet</b> about your child's focus, and how to spot it this week.</li>
+        <li><b>3 steps to start tonight</b> and a <b>1-week planner</b> built from your own answers.</li>
       </ul>
     </div>
-    <button class="btn" onclick="start()">Start the Scorecard</button>
-    <button class="btn secondary" onclick="window.print()">Print a blank copy</button>
-
-    <!-- printable blank version -->
-    <div class="print-only" id="print-blank"></div>
+    <div class="box">
+      <b>Before you start:</b>
+      <ul>
+        <li>It takes about 5 minutes. 15 questions about your child, 4 about how well you know their focus, and 3 about you.</li>
+        <li>Answer for your child's <b>usual behaviour over the last 30 days</b>, not their best or worst day.</li>
+        <li>Be honest. No score is a bad score. It is a starting line.</li>
+        <li>You can take it again for another child. Each child gets their own result.</li>
+      </ul>
+    </div>
+    <button class="btn gold" id="go-info">Start the Scorecard</button>
   </section>
 
-  <!-- QUESTION -->
-  <section id="screen-q" class="card hidden">
-    <div class="progress-row">
-      <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
-      <div class="progress-label" id="plabel">1 / 13</div>
+  <!-- ABOUT YOUR CHILD -->
+  <section id="s-info" class="card hidden">
+    <div class="brand">Step 1 of 2</div>
+    <h1 style="font-size:28px">First, tell us about your child</h1>
+    <p class="sub">So the score can be made for them.</p>
+    <label for="cname">Your child's first name</label>
+    <input id="cname" type="text" autocomplete="off" maxlength="30" placeholder="For example, Aarav" />
+    <label for="cage">Your child's age</label>
+    <select id="cage">
+      <option value="">Choose an age group</option>
+      <option>8 to 10 years</option>
+      <option>11 to 13 years</option>
+      <option>14 to 16 years</option>
+      <option>17 to 18 years</option>
+    </select>
+    <div id="lead-fields" class="hidden">
+      <label for="pname">Your name</label>
+      <input id="pname" type="text" autocomplete="name" maxlength="50" />
+      <label for="pwa">Your WhatsApp number</label>
+      <input id="pwa" type="tel" autocomplete="tel" maxlength="20" placeholder="10-digit number" />
+      <p class="hint">We will use this only to send you your child's focus profile and a few useful tips.</p>
+      <input id="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
     </div>
-    <div class="q-eyebrow" id="qeyebrow">About your child</div>
-    <div class="q-text" id="qtext"></div>
-    <div class="q-help" id="qhelp"></div>
+    <button class="btn" id="go-q" disabled>Continue</button>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="s-q" class="card hidden">
+    <div class="progress-row"><div class="track"><div class="fill" id="fill"></div></div><div class="plabel" id="plabel"></div></div>
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="qhelp" id="qhelp"></div>
     <div class="answers" id="answers"></div>
-    <button class="back-link" id="backbtn" onclick="goBack()">← Back</button>
+    <button class="back" id="back">&larr; Back</button>
   </section>
 
   <!-- RESULT -->
-  <section id="screen-result" class="card hidden">
-    <div class="brand">Your child's focus — today</div>
-    <div class="score-ring" id="ring">
-      <div class="score-num" id="scorenum">0</div>
-      <div class="score-of">out of 10</div>
+  <section id="s-result" class="card hidden">
+    <div class="brand">The Focus Scorecard</div>
+    <div class="rtitle" id="rtitle"></div>
+    <div class="ringwrap" style="margin-top:18px"><div class="ring" id="ring"><div class="n" id="rnum">0</div><div class="of">focus score / 100</div></div></div>
+    <div class="band" id="rband"></div>
+    <div class="bandtxt" id="rbandtxt"></div>
+    <div class="calc">How it is worked out: each answer scores Always 3, Often 2, Sometimes 1, Rarely 0. Your child's total out of 45 is shown out of 100.</div>
+    <div class="delta hidden" id="rdelta"></div>
+    <div class="two three" id="rtwo"></div>
+
+    <h2 class="sec serif" id="h-block"></h2>
+    <div class="block" id="rblock"></div>
+    <div class="notice" id="rnotice"></div>
+
+    <h2 class="sec serif">Focus profile in 5 areas</h2>
+    <div id="rareas"></div>
+    <p class="second" id="rsecond"></p>
+
+    <h2 class="sec serif" id="h-obs"></h2>
+    <p class="second" id="obs-intro" style="margin-top:0"></p>
+    <ul class="obs" id="robs"></ul>
+
+    <h2 class="sec serif" id="h-steps"></h2>
+    <ol class="steps" id="rsteps"></ol>
+
+    <h2 class="sec serif">Your 1-week planner</h2>
+    <p class="second" style="margin-top:0">Tick each day as you finish it. Your ticks stay saved on this phone.</p>
+    <ul class="days" id="rdays"></ul>
+
+    <div class="note" id="rnote"></div>
+
+    <details class="gl"><summary>Your answers at a glance</summary>
+      <ul class="glance" id="rglance"></ul>
+    </details>
+
+    <div class="fb noprint" id="fb">
+      <h3>Did this scorecard show you something you did not know?</h3>
+      <div class="opts" id="fb-opts">
+        <button data-v="Yes, a lot">Yes, a lot</button>
+        <button data-v="A little">A little</button>
+        <button data-v="Not really">Not really</button>
+      </div>
+      <textarea id="fb-text" maxlength="400" placeholder="What surprised you most? (optional)"></textarea>
+      <button class="btn" id="fb-send" disabled>Send my feedback</button>
+      <p class="thanks hidden" id="fb-thanks">Thank you! Manika reads every answer.</p>
     </div>
-    <div class="band" id="bandtitle"></div>
-    <div class="band-body" id="bandbody"></div>
 
-    <div class="section-title">Your first three steps</div>
-    <ul class="next-list" id="nextlist"></ul>
-
-    <div class="parent-note" id="parentnote"></div>
-
-    <div class="divider"></div>
-
-    <div class="cta-box">
-      <h3>Turn this score into a plan</h3>
-      <p>Book a 1:1 call with Manika. Bring your child's score — we'll go through what it means and the exact next steps for your child.</p>
-      <a href="https://topmate.io/manika3110/1756234" target="_blank" rel="noopener">Book a 1:1 call →</a>
+    <div class="cta noprint">
+      <h3>Want this turned into a full plan?</h3>
+      <p>Book a 1:1 call with Manika. Bring this report and we will go through it together, step by step.</p>
+      <a id="cta-link" href="https://topmate.io/manika3110/1622625" target="_blank" rel="noopener">Book a 1:1 Clarity Session</a>
     </div>
 
-    <button class="btn secondary" onclick="window.print()">Save / print my result</button>
-    <button class="btn secondary" onclick="location.reload()">Retake</button>
-    <p class="foot">Your answers stay on this device. Nothing is sent anywhere.</p>
+    <button class="btn gold noprint" id="share">Share your child's score card on WhatsApp</button>
+    <button class="btn ghost noprint" id="print">Save or print this report</button>
+    <button class="btn ghost noprint" id="retake">Check another child</button>
+    <p class="foot noprint" id="rfoot"></p>
   </section>
 
 </div>
@@ -170,176 +267,455 @@
 (function(){
   "use strict";
 
-  var childQuestions = [
-    {t:"Can your child study without checking or asking for the phone for a reasonable stretch?", h:"A 'reasonable stretch' = roughly 20–30 minutes for their age."},
-    {t:"Do they stay with one task until it's done, without switching to something else?", h:"Switching = opening another tab, another book, another app mid-task."},
-    {t:"Do they get back to studying without repeated reminders from you?", h:"One nudge is fine. Three or four in an hour is not."},
-    {t:"Do they listen fully when someone is explaining something?", h:"Eyes up, following along — not nodding while somewhere else."},
-    {t:"Can they stay focused when there's some noise or activity around them?", h:"A sibling in the room, some kitchen sound — not total silence required."},
-    {t:"Do they finish homework without drifting off several times?", h:"Some drift is normal. Constant drift is the flag."},
-    {t:"Do they remember what they studied a few days later?", h:"Not word-for-word — but the main ideas hold."},
-    {t:"Do they stay calm when a topic is hard, instead of shutting down or giving up?", h:"Frustration is fine. Melting down or quitting is the pattern to notice."},
-    {t:"Do they plan their study time, even loosely, on their own?", h:"'I'll do maths first, then history' — some structure, unprompted."},
-    {t:"Can they sit with something boring for a few minutes for a payoff later?", h:"Delaying a reward — finish the revision, then the game."}
+  // Set this to the web address that receives leads. Leave empty to keep everything on the device.
+  var CONFIG = { LEAD_ENDPOINT: "/api/lead", TOPMATE: "https://topmate.io/manika3110/1622625", SITE: "https://scorecard.manikagoel.com" };
+
+  // five areas in a fixed tie-break order
+  var AREAS = [
+    { id:"phone",  label:"Phone and screen pull",   block:"The Phone Pull",
+      what:"Screens keep pulling {n}'s attention away. The brain picks the quick reward over the slow one, so studying loses every time.",
+      focus:"<b>O: Organise the environment.</b> Fix the place so the phone is out of reach before study starts.",
+      second:"Screens are pulling at {n}'s attention too." },
+    { id:"start",  label:"Self-start and planning", block:"The Unstructured Starter",
+      what:"{n} can focus, but needs someone to start them off and keep them going. With no plan of their own, you become the reminder.",
+      focus:"<b>S: Follow the system.</b> A simple daily routine does the job that reminders do now.",
+      second:"{n} also needs more structure to start without reminders." },
+    { id:"task",   label:"Staying on task",         block:"The Drifter",
+      what:"{n} starts well, then the mind wanders before the task is finished. Attention fades faster than the work.",
+      focus:"<b>U: Use colours, pictures and emotions.</b> Short blocks and interesting work keep attention alive longer.",
+      second:"{n}'s mind also drifts in the middle of tasks." },
+    { id:"memory", label:"Listening and memory",    block:"The Leaky Learner",
+      what:"Information goes in, but it does not stay. {n} may listen and study, yet the learning does not hold a few days later.",
+      focus:"<b>U: Use colours, pictures and emotions.</b> Memory sticks to pictures, stories and feelings, not plain reading.",
+      second:"Learning does not stay well for {n} either." },
+    { id:"calm",   label:"Calm when it is hard",    block:"The Overwhelmed Child",
+      what:"When work gets hard or boring, {n} shuts down, gives up or melts down. It is not laziness. Hard tasks feel too big to face.",
+      focus:"<b>C: Connect, do not correct.</b> A child who feels safe asks for help early. <b>F: Find the real cause</b> of what feels too big.",
+      second:"{n} also finds hard tasks overwhelming." }
   ];
 
-  var parentQuestions = [
-    {t:"In the last week, how often did you check your phone while your child was mid-homework or mid-conversation near you?", opts:["Often","Sometimes","Rarely"]},
-    {t:"How often were you visibly rushed or stressed during after-school / study time?", opts:["Often","Sometimes","Rarely"]},
-    {t:'How often did "just focus" come out without explaining what was actually going on?', opts:["Often","Sometimes","Rarely"]}
-  ];
-
-  var TOTAL = childQuestions.length + parentQuestions.length; // 13
-  var idx = 0;
-  var childScore = 0;
-  var childAnswers = [];
-  var parentAnswers = [];
-
-  var el = function(id){ return document.getElementById(id); };
-
-  window.start = function(){
-    el('screen-intro').classList.add('hidden');
-    el('screen-q').classList.remove('hidden');
-    idx = 0; childScore = 0; childAnswers = []; parentAnswers = [];
-    render();
+  // what is happening in the brain, and signs parents usually also see, per main block
+  var BRAIN = {
+    phone:"Every reel, game and notification gives the brain a quick hit of dopamine, the feel-good chemical. Studying gives its reward much later. A growing brain will pick the quick hit almost every time. This is not weak willpower. It is how the brain works, so the fix is to change the setting, not to give more lectures.",
+    start:"The part of the brain that plans and gets us started (the prefrontal cortex, just behind the forehead) is the last part to fully grow. It keeps developing into the mid-20s. Until then, many children need something outside them to get started. Right now, that something is you, reminding. The goal is to hand that job over to a simple routine.",
+    task:"When work feels dull or unclear, the brain starts looking for something new. Drifting is the brain asking for a break or a reason to care. It does not mean the child cannot focus. Shorter blocks and a clear goal give the brain what it is looking for.",
+    memory:"The brain lets go of most new information within days unless it is pulled back out and used. Re-reading feels like studying, but it does very little. Recalling from memory, without looking, is what makes learning stay.",
+    calm:"When a task feels too big, the brain's alarm system (the amygdala) treats it like a threat. The thinking part of the brain goes quiet, and the child shuts down, argues or gives up. Calm has to come first. Learning can only happen after."
+  };
+  var NOTICE = {
+    phone:["Picks up the phone \"just to check the time\" and loses 20 minutes","Gets bored or irritable quickly when there is no screen around","Wants the phone nearby while studying, \"for music\" or \"for doubts\""],
+    start:["Says \"I will start in 5 minutes\" more than once","Studies hard just before exams, but not much in between","Sits at the desk but spends the first part arranging books, sharpening pencils or getting water"],
+    task:["Reads the same page twice and cannot say what was on it","Starts homework well, but rushes or leaves the last part","Fidgets, doodles or stares out of the window in the middle of a task"],
+    memory:["Knew it the night before, then blanked in the exam","Says \"I studied this!\" but cannot explain it","Revises by reading the same chapter again and again"],
+    calm:["Says \"I am just bad at maths\" (or another subject)","Cries, gets angry or goes silent when stuck","Avoids even opening a hard chapter"]
   };
 
+  // 4 awareness questions: how well does the parent know the child's focus? Each gap becomes something to watch this week.
+  var AQ = [
+    {id:"time", t:"Do you know what time of day {n} focuses best?", h:"Not when they are free. When their focus is actually sharpest.",
+      w:"Every child has a best hour for focus. Putting the hardest subject in that hour can make the same work feel much easier.",
+      o:"For each study session this week, note the time and rate {n}'s focus from 1 to 5. By Day 7 you will know {n}'s best hour.", d:"Note the study time and rate {n}'s focus from 1 to 5."},
+    {id:"first5", t:"Do you know what {n} actually does in the first 5 minutes after sitting down to study?", h:"Not what you hope happens. What really happens.",
+      w:"The first 5 minutes often decide how the whole session goes. A lot of focus is lost before real study even begins.",
+      o:"Tonight, quietly watch the first 5 minutes. How long before the first real line of work? What pulled {n} away first?", d:"Quietly watch {n}'s first 5 minutes of study. What happened first?"},
+    {id:"subject", t:"Do you know which subject {n} avoids most, and the real reason why?", h:"The real reason, not just \"it is boring\".",
+      w:"Usually it is not the whole subject. It is one small part: one chapter, one type of sum, or one bad test that left a mark.",
+      o:"Ask {n} kindly, and give no advice after: \"Which subject feels heaviest, and which part of it exactly?\" Just listen.", d:"Ask {n}: \"Which part of which subject feels heaviest?\" Just listen."},
+    {id:"feel", t:"Do you know what {n} is feeling just before they get distracted?", h:"Bored, stuck, tired or worried. From the outside, they all look the same.",
+      w:"Distraction is often an escape from a feeling. A bored child, a stuck child and a worried child all reach for the phone, but each one needs a different fix.",
+      o:"Next time {n} drifts off mid-study, ask gently: \"What were you feeling just before that?\" Write down the answer.", d:"When {n} drifts off, ask gently what they were feeling just before."}
+  ];
+  var AO = ["Yes, I know","I think so","Not really"], AP = [2,1,0];
+
+  // 15 questions: each has its own insight, step and daily action (used when the answer is low)
+  var Q = [
+    {id:"phone1", a:"phone", s:"Studies 20 to 30 minutes without the phone", t:"Can {n} study for 20 to 30 minutes without checking or asking for the phone?", h:"A reasonable stretch for their age.",
+      ins:"{n} reaches for the phone within minutes of starting to study.",
+      step:"Park the phone outside the study room before {n} sits down. Not on the desk, and not face down.",
+      day:"Park the phone outside the study room and study for 20 minutes."},
+    {id:"task1", a:"task", s:"Stays with one task until it is done", t:"Does {n} stay with one task until it is done, without switching to something else?", h:"Switching means another book, tab or app halfway through.",
+      ins:"{n} switches tasks before finishing one.",
+      step:"Keep only one task on the desk at a time, and have {n} say the goal aloud before starting.",
+      day:"Study with one task on the desk and say the goal aloud first."},
+    {id:"start1", a:"start", s:"Gets back to work without reminders", t:"Does {n} get back to studying without repeated reminders from you?", h:"One nudge is fine. Three or four in an hour is not.",
+      ins:"{n} needs repeated reminders to keep going.",
+      step:"Replace reminders with one question: \"What is your plan for today?\" Then wait.",
+      day:"Do not remind. Ask only: \"What is your plan for today?\""},
+    {id:"memory1", a:"memory", s:"Listens fully when something is explained", t:"Does {n} listen fully when someone is explaining something?", h:"Eyes up and following along, not nodding while somewhere else.",
+      ins:"{n} does not fully take in what is being explained.",
+      step:"Before you explain anything, ask {n} to listen for one thing, then tell it back in one line.",
+      day:"Explain one small thing, then ask {n} to tell it back in one line."},
+    {id:"calm1", a:"calm", s:"Stays calm when a topic is hard", t:"Does {n} stay calm when a topic is hard, instead of shutting down or giving up?", h:"Frustration is normal. Melting down or quitting is the pattern to notice.",
+      ins:"Hard topics make {n} shut down or give up.",
+      step:"When {n} gets stuck, ask \"Which part feels hardest?\" before you give any advice.",
+      day:"When {n} is stuck, ask \"Which part feels hardest?\" and just listen."},
+    {id:"phone2", a:"phone", s:"Puts the screen away without an argument", t:"When you ask {n} to put the phone or screen away, do they do it without a big argument?", h:"Think of the last few times it happened.",
+      ins:"Handing over the screen turns into an argument.",
+      step:"Agree the screen times together beforehand: when, for how long, and who decides. Then the rule is the agreement, not you.",
+      day:"Agree today's screen window together, and write it down."},
+    {id:"task2", a:"task", s:"Finishes homework without drifting", t:"Does {n} finish homework without drifting off several times?", h:"Some drifting is normal. Constant drifting is the flag.",
+      ins:"{n}'s mind drifts several times during homework.",
+      step:"Use short blocks: 15 to 20 minutes of work and a 5 minute break, so the mind never has to hold on for too long.",
+      day:"Do two 15-minute study blocks with a 5 minute break between them."},
+    {id:"start2", a:"start", s:"Plans study time on their own", t:"Does {n} plan their study time on their own, even loosely?", h:"For example, \"maths first, then history\", without being told.",
+      ins:"{n} does not plan study time unless told.",
+      step:"Every night, {n} writes tomorrow's top 3 tasks on a small note.",
+      day:"Tonight, {n} writes tomorrow's top 3 tasks on a small note."},
+    {id:"memory2", a:"memory", s:"Remembers what they studied days later", t:"Does {n} remember what they studied a few days later?", h:"Not word for word, but the main ideas stay.",
+      ins:"What {n} studies does not stay a few days later.",
+      step:"Revise after 1 day, 3 days and 1 week, for just 5 to 10 minutes each time.",
+      day:"Without looking, {n} recalls yesterday's topic for 5 minutes."},
+    {id:"calm2", a:"calm", s:"Waits for a reward after boring work", t:"Can {n} sit with something boring for a few minutes to get a reward later?", h:"For example, finish the revision first, then the game.",
+      ins:"{n} finds it hard to wait for a reward.",
+      step:"Use a small \"first this, then that\" deal: finish the revision, then the game or snack. Keep it every time.",
+      day:"Make one \"first this, then that\" deal today and keep it."},
+    {id:"phone3", a:"phone", s:"Stops games or videos on time", t:"Can {n} stop a game or video when the time is up?", h:"Without anger or bargaining for \"five more minutes\".",
+      ins:"Stopping a game or video is hard for {n}, because it ends in the middle of the reward.",
+      step:"Give a 2-minute warning before screen time ends, and have the next activity ready so there is no empty gap.",
+      day:"Give a 2-minute warning before screen time ends, with the next activity ready."},
+    {id:"task3", a:"task", s:"Stays focused with some noise around", t:"Can {n} stay focused when there is some noise or activity around them?", h:"A sibling in the room or kitchen sounds. Total silence is not needed.",
+      ins:"Noise or activity around {n} breaks their attention easily.",
+      step:"Choose a quieter fixed study spot, and try the same soft instrumental music every time {n} studies.",
+      day:"Study in the quieter spot, with the same soft music."},
+    {id:"start3", a:"start", s:"Starts homework without delay", t:"Does {n} sit down to start homework within a few minutes, without delaying or arguing?", h:"Think of a usual school day.",
+      ins:"Starting homework turns into delay or an argument.",
+      step:"Shrink the start: ask for just the first 2 minutes of the easiest task, then build from there.",
+      day:"Ask {n} for just a 2-minute start on the easiest task."},
+    {id:"memory3", a:"memory", s:"Explains what they learned in their own words", t:"Can {n} explain what they just read or learned in their own words?", h:"Ask them to tell you about a topic and see how clear it is.",
+      ins:"{n} reads or listens, but cannot yet explain it in their own words.",
+      step:"After studying, {n} explains the topic back to you in one minute.",
+      day:"{n} teaches you one topic in one minute."},
+    {id:"calm3", a:"calm", s:"Tries again after a mistake", t:"After a mistake or low marks, does {n} try again instead of giving up?", h:"Within a day or so.",
+      ins:"A mistake or low marks makes {n} give up instead of trying again.",
+      step:"Praise the effort and the retry, not only the marks. Never compare with other children.",
+      day:"Praise one effort or retry out loud, without mentioning marks."}
+  ];
+  var PQ = [
+    "In the last week, how often did you check your phone while your child was doing homework or talking to you?",
+    "How often were you visibly rushed or stressed during after-school or study time?",
+    "How often did \"just focus\" come out, without explaining what was actually going on?"
+  ];
+  var CH = ["Always","Often","Sometimes","Rarely"], CP = [3,2,1,0];
+  var CCOL = {3:"#1F8A5B",2:"#7BA33A",1:"#C8962E",0:"#C8472F"};
+  var PH = ["Often","Sometimes","Rarely"];
+  var TOTALQ = Q.length + AQ.length + PQ.length;
+
+  var S = { name:"", age:"", pname:"", pwa:"", i:0, ans:[], aans:[], pans:[], leadId:"" };
+  var $ = function(id){ return document.getElementById(id); };
+  function show(id){ ["s-intro","s-info","s-q","s-result"].forEach(function(x){ $(x).classList.toggle("hidden", x!==id); }); window.scrollTo(0,0); }
+  function fill(str){ return String(str).replace(/\{n\}/g, S.name || "your child"); }
+  function area(id){ for (var k=0;k<AREAS.length;k++) if (AREAS[k].id===id) return AREAS[k]; }
+
+  // ---------- intro / info ----------
+  if (CONFIG.LEAD_ENDPOINT) $("lead-fields").classList.remove("hidden");
+  $("go-info").onclick = function(){ show("s-info"); $("cname").focus(); };
+  function infoOk(){
+    var ok = $("cname").value.trim().length>0 && $("cage").value;
+    if (CONFIG.LEAD_ENDPOINT) ok = ok && $("pname").value.trim().length>0 && $("pwa").value.replace(/\D/g,"").length>=10;
+    $("go-q").disabled = !ok;
+  }
+  ["cname","cage","pname","pwa"].forEach(function(id){ $(id).addEventListener("input", infoOk); $(id).addEventListener("change", infoOk); });
+  $("go-q").onclick = function(){
+    S.name = $("cname").value.trim(); S.age = $("cage").value;
+    S.pname = $("pname").value.trim(); S.pwa = $("pwa").value.trim();
+    S.i = 0; S.ans = []; S.aans = []; S.pans = [];
+    show("s-q"); render();
+  };
+
+  // ---------- questions ----------
   function render(){
-    var pct = Math.round((idx / TOTAL) * 100);
-    el('pfill').style.width = pct + "%";
-    el('plabel').textContent = (idx + 1) + " / " + TOTAL;
-    el('backbtn').style.visibility = idx === 0 ? "hidden" : "visible";
-
-    var answers = el('answers');
-    answers.innerHTML = "";
-
-    if (idx < childQuestions.length){
-      var q = childQuestions[idx];
-      el('qeyebrow').textContent = "About your child  ·  question " + (idx + 1) + " of 10";
-      el('qtext').textContent = q.t;
-      el('qhelp').textContent = q.h;
-      answers.className = "answers";
-      makeBtn(answers, "Yes", function(){ answer(true); });
-      makeBtn(answers, "Not really", function(){ answer(false); });
+    var i = S.i;
+    $("fill").style.width = Math.round(i/TOTALQ*100) + "%";
+    $("plabel").textContent = (i+1) + " of " + TOTALQ;
+    $("back").style.visibility = i===0 ? "hidden" : "visible";
+    var box = $("answers"); box.innerHTML = "";
+    box.classList.toggle("one", i >= Q.length);
+    if (i < Q.length){
+      $("eyebrow").textContent = "About " + S.name;
+      $("qtext").textContent = fill(Q[i].t);
+      $("qhelp").textContent = Q[i].h;
+      CH.forEach(function(lab,k){ btn(box, lab, function(){ S.ans[i] = CP[k]; next(); }); });
+    } else if (i < Q.length + AQ.length){
+      var a = i - Q.length;
+      $("eyebrow").textContent = "How well do you know " + S.name + "'s focus?";
+      $("qtext").textContent = fill(AQ[a].t);
+      $("qhelp").textContent = AQ[a].h;
+      AO.forEach(function(lab,k){ btn(box, lab, function(){ S.aans[a] = AP[k]; next(); }); });
     } else {
-      var pi = idx - childQuestions.length;
-      var pq = parentQuestions[pi];
-      el('qeyebrow').textContent = "A quick check on you  ·  " + (pi + 1) + " of 3";
-      el('qtext').textContent = pq.t;
-      el('qhelp').textContent = "Answer honestly — this part is just for your own reflection.";
-      answers.className = "answers three";
-      pq.opts.forEach(function(o){
-        makeBtn(answers, o, function(){ parentAnswer(o); });
+      var p = i - Q.length - AQ.length;
+      $("eyebrow").textContent = "A quick check on you";
+      $("qtext").textContent = PQ[p];
+      $("qhelp").textContent = "Answer honestly. This part is only for your own reflection.";
+      PH.forEach(function(lab){ btn(box, lab, function(){ S.pans[p] = lab; next(); }); });
+    }
+  }
+  function btn(parent, label, fn){ var b=document.createElement("button"); b.className="ans"; b.textContent=label; b.onclick=fn; parent.appendChild(b); }
+  function next(){ S.i++; if (S.i >= TOTALQ) result(); else render(); }
+  $("back").onclick = function(){ if (S.i>0){ S.i--; render(); } };
+
+  // ---------- scoring ----------
+  function levelColor(p){ return p>=70 ? "var(--good)" : (p>=40 ? "var(--mid)" : "var(--low)"); }
+  var WORD = {3:"Always",2:"Often",1:"Sometimes",0:"Rarely"};
+
+  function compute(){
+    var sums = {}; AREAS.forEach(function(a){ sums[a.id]=0; });
+    Q.forEach(function(q,k){ sums[q.a] += (S.ans[k]||0); });
+    var pct = {}, total = 0;
+    AREAS.forEach(function(a){ pct[a.id] = Math.round(sums[a.id]/9*100); total += sums[a.id]; });
+    var overall = Math.round(total/45*100);
+    // areas, weakest first (ties keep the fixed area order)
+    var order = AREAS.slice().sort(function(a,b){ return pct[a.id]-pct[b.id]; });
+    // questions ranked: lowest answer first, then weaker area, then original order
+    var ranked = Q.map(function(q,k){ return {q:q, k:k, v:(S.ans[k]||0), ap:pct[q.a]}; })
+      .sort(function(x,y){ return (x.v-y.v) || (x.ap-y.ap) || (x.k-y.k); });
+    var picks = ranked.filter(function(r){ return r.v<=1; }).slice(0,3);
+    var sharpen = false;
+    if (!picks.length) sharpen = true;
+    if (picks.length < 3){ // fill with the lowest "Often" answers so the plan always has 3 steps to work on
+      picks = picks.concat(ranked.filter(function(r){ return r.v===2; }).slice(0, 3 - picks.length));
+    }
+    // home score from the parent questions
+    var hp = 0; S.pans.forEach(function(a){ hp += (a==="Rarely"?2:(a==="Sometimes"?1:0)); });
+    var home = Math.round(hp/6*100);
+    // awareness score from the 4 "do you know" questions
+    var ap = 0, gaps = [];
+    AQ.forEach(function(q,k){ var v = S.aans[k]||0; ap += v; if (v < 2) gaps.push({q:q, v:v}); });
+    gaps.sort(function(x,y){ return x.v - y.v; }); // "Not really" first
+    var aware = Math.round(ap/(AQ.length*2)*100);
+    return { pct:pct, overall:overall, order:order, weakest:order[0], second:order[1], strongest:order[order.length-1], picks:picks, sharpen:sharpen, home:home, aware:aware, agaps:gaps };
+  }
+
+  function result(){
+    var r = compute();
+    show("s-result");
+    var color = levelColor(r.overall);
+    $("rtitle").textContent = S.name + "'s Focus Report";
+    $("rnum").textContent = r.overall; $("rnum").style.color = color; $("ring").style.borderColor = color;
+    var band, bandtxt;
+    if (r.overall >= 80){ band="Strong focus"; bandtxt=S.name+"'s focus is in good shape. The work now is to protect it as school pressure grows, and to sharpen the gaps below."; }
+    else if (r.overall >= 60){ band="Good base, with clear gaps"; bandtxt=S.name+" has a decent base. A few specific habits are holding focus back, and they respond quickly to the right practice."; }
+    else if (r.overall >= 40){ band="Real gaps, and very fixable"; bandtxt=S.name+" is not behind. Their attention has simply not been trained yet, and these gaps respond quickly to the right practice."; }
+    else { band="Focus that is not trained yet"; bandtxt="A low score is not a verdict on "+S.name+". An untrained focus is the easiest kind to train. Most strong scores started right here."; }
+    $("rband").textContent = band; $("rband").style.color = color; $("rbandtxt").textContent = bandtxt;
+
+    // two small scores
+    var hcol = levelColor(r.home);
+    var hlab = r.home>=70 ? "Home is focus-friendly" : (r.home>=40 ? "Home can help more" : "Home needs the most change");
+    var acol = levelColor(r.aware);
+    $("rtwo").innerHTML = '<div class="mini"><div class="v" style="color:'+color+'">'+r.overall+'</div><div class="l">Child focus score</div></div>' +
+      '<div class="mini"><div class="v" style="color:'+acol+'">'+r.aware+'</div><div class="l">How well you know their focus</div></div>' +
+      '<div class="mini"><div class="v" style="color:'+hcol+'">'+r.home+'</div><div class="l">Home support score<br>'+hlab+'</div></div>';
+
+    // main block, with the reasons taken from the actual answers
+    var w = r.weakest, edge = r.pct[w.id] >= 70, perfect = r.pct[w.id] >= 100;
+    $("h-block").textContent = perfect ? (S.name + "'s focus strengths") : (edge ? (S.name + "'s growth edge") : (S.name + "'s main block"));
+    var why = r.picks.filter(function(p){ return p.q.a===w.id && p.v<=1; });
+    if (!why.length) why = r.picks.filter(function(p){ return p.v<=1; }).slice(0,2);
+    var whyHtml = why.length ? '<div class="why"><b>Why we say this. You answered:</b><ul>' + why.map(function(p){ return '<li>"' + p.q.s + '": <b>' + WORD[p.v] + '</b></li>'; }).join("") + '</ul></div>' : "";
+    if (perfect){
+      $("rblock").innerHTML = '<div class="tag">All round strength</div><h3>Strong in every area</h3><p>' + fill("{n} scored full marks on every question. There is no weak area to fix right now. The job now is to protect these habits.") + '</p>' +
+        '<div class="link"><b>Your next step in the F.O.C.U.S. Method:</b> <b>S: Follow the system.</b> Keep the routines going, so strong focus stays strong.</div>';
+    } else {
+      $("rblock").innerHTML = '<div class="tag">' + (edge ? "The one area to sharpen" : "What is holding focus back") + '</div>' +
+        '<h3>' + (edge ? w.label : w.block) + '</h3><p>' + (edge ? fill("Even a strong profile has one area to sharpen. For {n}, it is this one. A little practice here will keep focus strong as school pressure grows.") : fill(w.what)) + '</p>' +
+        '<div class="brain"><b>What is happening in the brain:</b> ' + BRAIN[w.id] + '</div>' + whyHtml +
+        '<div class="link"><b>Your fix in the F.O.C.U.S. Method:</b> ' + w.focus + '<br><br>In the <b>Freedom from Distraction</b> workshop, we work on ' + (edge ? w.label.toLowerCase() : w.block) + ' step by step. Keep this report open.</div>';
+    }
+
+    // "parents usually also notice" checklist for the main block
+    var nb = $("rnotice");
+    if (perfect){ nb.classList.add("hidden"); nb.innerHTML = ""; }
+    else {
+      nb.classList.remove("hidden");
+      nb.innerHTML = '<p class="t"><b>Parents of a child with ' + (edge ? "this growth edge" : w.block) + ' usually also notice these.</b> Tick the ones you have seen:</p>' +
+        NOTICE[w.id].map(function(t,k){ return '<label><input type="checkbox" data-k="'+k+'"><span></span></label>'; }).join("") + '<div class="res" id="nres"></div>';
+      var labs = nb.querySelectorAll("label span");
+      NOTICE[w.id].forEach(function(t,k){ labs[k].textContent = t; });
+      var boxes = nb.querySelectorAll("input");
+      var upd = function(){
+        var c = 0; boxes.forEach(function(b){ if (b.checked) c++; });
+        $("nres").textContent = c === 0 ? "" : (c >= 2 ? ("You ticked " + c + " of 3. That confirms the pattern. The steps below are made for exactly this.") : "You ticked 1 of 3. Watch for the other two this week. They often show up once you start looking.");
+      };
+      boxes.forEach(function(b){ b.addEventListener("change", upd); });
+    }
+
+    // what the parent has not noticed yet (awareness gaps)
+    var ob = $("robs"); ob.innerHTML = "";
+    if (r.agaps.length){
+      $("h-obs").textContent = "What you have not noticed yet";
+      $("obs-intro").textContent = "You answered \"I think so\" or \"Not really\" on " + r.agaps.length + " of 4 questions about " + S.name + "'s focus. That is normal. Most of this is invisible until you look for it. Here is what to watch this week:";
+      r.agaps.forEach(function(g){
+        var li = document.createElement("li");
+        li.innerHTML = '<span class="q"></span><span class="w"></span><span class="o"></span>';
+        li.children[0].textContent = fill(g.q.t);
+        li.children[1].textContent = g.q.w;
+        li.children[2].textContent = fill(g.q.o);
+        ob.appendChild(li);
       });
-    }
-  }
-
-  function makeBtn(parent, label, fn){
-    var b = document.createElement("button");
-    b.className = "ans";
-    b.textContent = label;
-    b.onclick = fn;
-    parent.appendChild(b);
-  }
-
-  function answer(isYes){
-    childAnswers[idx] = isYes;
-    idx++;
-    step();
-  }
-  function parentAnswer(val){
-    parentAnswers[idx - childQuestions.length] = val;
-    idx++;
-    step();
-  }
-  function step(){
-    if (idx >= TOTAL){ showResult(); }
-    else { render(); }
-  }
-
-  window.goBack = function(){
-    if (idx > 0){ idx--; render(); }
-  };
-
-  function showResult(){
-    childScore = childAnswers.reduce(function(s,a){ return s + (a ? 1 : 0); }, 0);
-
-    el('screen-q').classList.add('hidden');
-    el('screen-result').classList.remove('hidden');
-    window.scrollTo(0,0);
-
-    el('scorenum').textContent = childScore;
-
-    var band, color, body, steps;
-    if (childScore >= 8){
-      band = "Strong foundation";
-      color = getComputedStyle(document.documentElement).getPropertyValue('--good');
-      body = "Your child's focus is in good shape. The work now is sharpening it — protecting it from slipping as school pressure grows, and adding memory and recall on top.";
-      steps = [
-        "Keep the current routine — don't change what's working.",
-        "Add a short daily memory technique so recall keeps pace with focus.",
-        "Watch the 1–2 questions you answered 'not really' — that's your growth edge."
-      ];
-    } else if (childScore >= 5){
-      band = "Real gaps — very fixable";
-      color = getComputedStyle(document.documentElement).getPropertyValue('--mid');
-      body = "There are clear gaps here, and they are the kind that respond quickly to the right training. Your child isn't behind — their attention system just hasn't been trained yet.";
-      steps = [
-        "Phone in another room during study time — not face down on the table.",
-        'Swap "just focus" for one specific instruction: "read this section, then tell me the main point."',
-        "Start 10–15 minutes a day of deliberate focus practice, done with your child."
-      ];
     } else {
-      band = "This is exactly why you're here";
-      color = getComputedStyle(document.documentElement).getPropertyValue('--low');
-      body = "A low score is not a verdict on your child. It means the focus muscle is untrained — and untrained is the most trainable state there is. Almost every strong focus score started here.";
-      steps = [
-        "Don't add more pressure or more tuition — it won't reach the real problem.",
-        "Fix the environment first: phone out of the room, one fixed study spot, notifications off.",
-        "Begin short daily focus reps — small and consistent beats long and heroic."
-      ];
+      $("h-obs").textContent = "You know " + S.name + "'s focus well";
+      $("obs-intro").textContent = "You answered \"Yes, I know\" on all 4 awareness questions. That is a real advantage. Use what you know: put the hardest subject in " + S.name + "'s best hour.";
     }
-    el('ring').style.borderColor = color.trim();
-    el('scorenum').style.color = color.trim();
-    el('bandtitle').textContent = band;
-    el('bandtitle').style.color = color.trim();
-    el('bandbody').textContent = body;
 
-    var ul = el('nextlist');
-    ul.innerHTML = "";
-    steps.forEach(function(s){
+    // area bars
+    var host = $("rareas"); host.innerHTML = "";
+    AREAS.forEach(function(a){
+      var p = r.pct[a.id], d = document.createElement("div"); d.className = "area";
+      var chip = perfect ? "" : (a.id===w.id ? '<span class="chip weak">' + (edge ? "To sharpen" : "Main block") + '</span>' : (a.id===r.strongest.id && r.pct[a.id]>r.pct[w.id] ? '<span class="chip strong">Strength</span>' : ""));
+      d.innerHTML = '<div class="top"><span>' + a.label + chip + '</span><span class="pct">' + p + '%</span></div><div class="bar"><i style="background:' + levelColor(p) + '"></i></div>';
+      host.appendChild(d);
+      setTimeout(function(){ d.querySelector("i").style.width = p + "%"; }, 80);
+    });
+    var s2 = r.second;
+    $("rsecond").innerHTML = (r.pct[s2.id] < 70) ? ("<b>Also worth a look:</b> " + fill(s2.second)) : "";
+    if (perfect) $("rsecond").innerHTML = "";
+
+    // answers at a glance
+    var gl = $("rglance"); gl.innerHTML = "";
+    Q.forEach(function(q,k){
+      var v = S.ans[k] || 0, li = document.createElement("li");
+      li.innerHTML = '<span></span><span class="a" style="background:' + CCOL[v] + '">' + WORD[v] + '</span>';
+      li.firstChild.textContent = q.s;
+      gl.appendChild(li);
+    });
+
+    // steps built from the lowest answers
+    var ol = $("rsteps"); ol.innerHTML = "";
+    if (r.picks.length){
+      $("h-steps").textContent = r.sharpen ? ("Small steps to sharpen " + S.name + "'s focus") : ("Start tonight: 3 steps for " + S.name + ", from your own answers");
+      r.picks.forEach(function(p){
+        var li = document.createElement("li");
+        li.innerHTML = '<span class="why2"></span><span class="do"></span>';
+        li.children[0].textContent = fill(p.q.ins) + " (you said: " + WORD[p.v] + ")";
+        li.children[1].textContent = fill(p.q.step);
+        ol.appendChild(li);
+      });
+    } else {
+      $("h-steps").textContent = "Keep " + S.name + "'s focus strong";
+      var li0 = document.createElement("li"); li0.innerHTML = '<span class="do"></span>'; li0.firstChild.textContent = fill("{n} showed strong focus on every question. Keep the routines that are working, and revisit this scorecard after exams or a big change.");
+      ol.appendChild(li0);
+    }
+
+    // 7-day plan built from the same steps
+    var acts = r.picks.map(function(p){ return fill(p.q.day); });
+    var days = [];
+    if (acts.length){
+      days.push(acts[0]);
+      days.push(acts[1] || "Repeat Day 1 and notice what feels easier.");
+      days.push(acts[2] || "Do the same routine at the same time today.");
+      days.push("Repeat: " + acts[0]);
+      days.push(acts[1] ? ("Repeat: " + acts[1]) : "Keep going, and add five more minutes if it feels easy.");
+      days.push("Do all your steps together today.");
+      days.push("Review together: what was easy, what was hard? Pick one thing to keep.");
+    } else {
+      days = ["Keep your study routine as it is.","Add a 5-minute recall of the day's topic.","Praise one effort out loud.","Try a short focus game together.","Keep the phone away while studying.","Review the week together.","Choose one new small challenge."];
+    }
+    // add one thing to watch on each of the first days, from the awareness gaps
+    var watch = r.agaps.map(function(g){ return fill(g.q.d); });
+    if (watch.length) days[6] = "Review together: what was easy, what was hard? Then read your notes from this week. What did you learn about " + S.name + " that you did not know on Day 1?";
+    var pkey = "fsc3plan:" + S.name.toLowerCase(), ticks = [];
+    try { ticks = JSON.parse(localStorage.getItem(pkey) || "[]"); } catch(e){}
+    var ul = $("rdays"); ul.innerHTML = "";
+    days.forEach(function(t,k){
       var li = document.createElement("li");
-      li.textContent = s;
+      li.innerHTML = '<input type="checkbox" aria-label="Day '+(k+1)+' done"><span class="d">Day '+(k+1)+'</span><span class="txt"><span class="do2"></span></span>';
+      li.querySelector(".do2").textContent = t;
+      if (watch[k]){ var o = document.createElement("span"); o.className = "ob"; o.textContent = "Also watch: " + watch[k]; li.querySelector(".txt").appendChild(o); }
+      var cb = li.querySelector("input");
+      cb.checked = !!ticks[k]; li.classList.toggle("done", cb.checked);
+      cb.addEventListener("change", function(){ ticks[k] = cb.checked; li.classList.toggle("done", cb.checked); try { localStorage.setItem(pkey, JSON.stringify(ticks)); } catch(e){} });
       ul.appendChild(li);
     });
 
-    // parent reflection
-    var oftenCount = parentAnswers.filter(function(a){ return a === "Often"; }).length;
-    var pn = el('parentnote');
-    if (oftenCount >= 2){
-      pn.innerHTML = "<b>One more thing.</b> You answered \"often\" on two or more of the questions about you. That's not blame — a child's focus borrows heavily from the adults around them. Your own phone habits and stress level during study time are one of the fastest levers you have, and the one you fully control.";
-    } else if (oftenCount === 1){
-      pn.innerHTML = "<b>One more thing.</b> There's one habit on your side worth tightening during study time — small changes there tend to move a child's focus faster than anything you ask of the child.";
-    } else {
-      pn.innerHTML = "<b>Your side looks solid.</b> You're already modelling focus and staying calm during study time. Keep that — it's doing more than you think.";
+    // parent note
+    var often = S.pans.filter(function(x){ return x==="Often"; }).length, pn;
+    if (often >= 2) pn = "<b>One more thing, about you.</b> You answered \"Often\" on two or more of the questions about yourself. This is not blame. A child's focus borrows a lot from the adults around them. Your phone habits and calm during study time are the fastest lever you have, and the one you fully control.";
+    else if (often === 1) pn = "<b>One more thing, about you.</b> There is one habit on your side worth tightening during study time. Small changes there often move a child's focus faster than anything you ask of the child.";
+    else pn = "<b>Your side looks solid.</b> You are already modelling focus and staying calm during study time. Keep that. It does more than you think.";
+    $("rnote").innerHTML = pn;
+
+    // history / change since last time
+    var key = "fsc3:" + S.name.toLowerCase(), prev = null, hist = [];
+    try { hist = JSON.parse(localStorage.getItem(key) || "[]"); if (hist.length) prev = hist[hist.length-1]; } catch(e){}
+    var dl = $("rdelta");
+    if (prev){
+      var diff = r.overall - prev.overall, when = new Date(prev.t).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+      dl.innerHTML = "<b>Since " + when + ":</b> " + prev.overall + " &rarr; " + r.overall + (diff>0 ? " (up " + diff + " points)" : diff<0 ? " (down " + Math.abs(diff) + " points)" : " (no change yet)");
+      dl.classList.remove("hidden");
+    } else { dl.classList.add("hidden"); }
+    try { hist.push({ t:Date.now(), overall:r.overall, areas:r.pct }); localStorage.setItem(key, JSON.stringify(hist.slice(-10))); } catch(e){}
+
+    $("rfoot").textContent = (CONFIG.LEAD_ENDPOINT ? "" : "Your answers stay on this device. ") + "Take this scorecard again after 6 weeks of practice to see how far " + S.name + " has come.";
+
+    // lead (only if an endpoint is set)
+    S.leadId = "";
+    if (CONFIG.LEAD_ENDPOINT){
+      try { fetch(CONFIG.LEAD_ENDPOINT, { method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
+        body: JSON.stringify({ website:($("hp")||{}).value||"", parentName:S.pname, whatsapp:S.pwa, child:S.name, age:S.age, overall:r.overall, areas:r.pct, mainBlock:w.block, gaps:r.picks.map(function(p){return p.q.id;}).join(","), parentOften:often, aware:r.aware, awareGaps:r.agaps.map(function(g){return g.q.id;}).join(","), at:new Date().toISOString() }) })
+          .then(function(res){ return res.json(); }).then(function(j){ if (j && j.id) S.leadId = j.id; }).catch(function(){}); } catch(e){}
     }
+    window.__last = { overall:r.overall, areas:r.pct, block:(perfect ? "Strong in every area" : (edge ? w.label : w.block)), gaps:r.picks.map(function(p){return p.q.id;}).join(","), home:r.home, color:color };
+    resetFeedback();
+    makeCard();
   }
 
-  // build printable blank version
-  (function buildPrint(){
-    var host = document.getElementById('print-blank');
-    if (!host) return;
-    var h = '<h2 style="font-family:Fraunces,Georgia,serif;margin:20px 0 6px;">The Focus Scorecard</h2>';
-    h += '<p style="font-size:13px;color:#555;margin-bottom:14px;">Answer for your child\'s usual behaviour over the last 30 days. Tick YES or NO. Score = number of YES answers.</p>';
-    childQuestions.forEach(function(q,i){
-      h += '<div class="print-q"><span class="n">'+(i+1)+'.</span> '+q.t+
-           ' &nbsp; YES<span class="print-box"></span> NO<span class="print-box"></span></div>';
-    });
-    h += '<p style="margin-top:16px;font-weight:700;">Total score: ______ / 10</p>';
-    h += '<p style="font-size:13px;color:#555;margin-top:6px;">8–10 strong · 5–7 real gaps, fixable · below 5 untrained, very trainable</p>';
-    host.innerHTML = h;
-  })();
+  // ---------- feedback ----------
+  var FB = { v:"" };
+  function resetFeedback(){
+    FB.v = ""; $("fb-text").value = ""; $("fb-send").disabled = true; $("fb-send").classList.remove("hidden");
+    $("fb-thanks").classList.add("hidden");
+    [].forEach.call($("fb-opts").children, function(b){ b.classList.remove("on"); b.disabled = false; });
+  }
+  [].forEach.call($("fb-opts").children, function(b){
+    b.onclick = function(){ FB.v = b.getAttribute("data-v"); [].forEach.call($("fb-opts").children, function(x){ x.classList.toggle("on", x===b); }); $("fb-send").disabled = false; };
+  });
+  $("fb-send").onclick = function(){
+    if (!FB.v) return;
+    $("fb-send").disabled = true;
+    try { fetch("/api/feedback", { method:"POST", headers:{"Content-Type":"application/json"}, keepalive:true,
+      body: JSON.stringify({ id:S.leadId, rating:FB.v, surprise:$("fb-text").value.trim(), parentName:S.pname, whatsapp:S.pwa, child:S.name }) }); } catch(e){}
+    $("fb-send").classList.add("hidden"); $("fb-thanks").classList.remove("hidden");
+    [].forEach.call($("fb-opts").children, function(b){ b.disabled = true; });
+  };
 
+  // ---------- share card (image for WhatsApp) ----------
+  var CARD = null;
+  function makeCard(){
+    CARD = null;
+    try {
+      var l = window.__last || {}, c = document.createElement("canvas"), W = 1080, H = 1350;
+      c.width = W; c.height = H; var g = c.getContext("2d");
+      g.fillStyle = "#0F1630"; g.fillRect(0,0,W,H);
+      g.textAlign = "center"; g.fillStyle = "#C8962E"; g.font = "700 34px Segoe UI, Arial, sans-serif";
+      g.fillText("THE FOCUS SCORECARD", W/2, 150);
+      g.fillStyle = "#FFFFFF"; g.font = "700 68px Georgia, serif";
+      g.fillText(S.name + "'s Focus Score", W/2, 270);
+      var col = {"var(--good)":"#1F8A5B","var(--mid)":"#C8962E","var(--low)":"#C8472F"}[l.color] || "#C8962E";
+      g.lineWidth = 26; g.strokeStyle = "#1B2548"; g.beginPath(); g.arc(W/2, 600, 220, 0, Math.PI*2); g.stroke();
+      g.strokeStyle = col; g.lineCap = "round"; g.beginPath(); g.arc(W/2, 600, 220, -Math.PI/2, -Math.PI/2 + Math.PI*2*Math.max(0.01,(l.overall||0)/100)); g.stroke();
+      g.fillStyle = "#FFFFFF"; g.font = "700 190px Georgia, serif"; g.fillText(String(l.overall), W/2, 665);
+      g.fillStyle = "#AEB6D0"; g.font = "38px Segoe UI, Arial, sans-serif"; g.fillText("out of 100", W/2, 730);
+      g.fillStyle = "#AEB6D0"; g.font = "40px Segoe UI, Arial, sans-serif"; g.fillText("Main focus block", W/2, 930);
+      g.fillStyle = "#C8962E"; g.font = "700 64px Georgia, serif"; g.fillText(l.block || "", W/2, 1010);
+      g.fillStyle = "#FFFFFF"; g.font = "600 40px Segoe UI, Arial, sans-serif"; g.fillText("Check your child's focus in 5 minutes:", W/2, 1170);
+      g.fillStyle = "#C8962E"; g.font = "700 46px Segoe UI, Arial, sans-serif"; g.fillText("scorecard.manikagoel.com", W/2, 1240);
+      c.toBlob(function(b){ if (b) CARD = new File([b], "focus-score.png", {type:"image/png"}); }, "image/png");
+    } catch(e){}
+  }
+  $("share").onclick = function(){
+    var l = window.__last || {};
+    var msg = S.name + "'s Focus Score: " + l.overall + "/100. Main block: " + l.block + ". Check your child's focus too, it takes 5 minutes: " + CONFIG.SITE;
+    if (CARD && navigator.canShare && navigator.canShare({files:[CARD]})){
+      navigator.share({ files:[CARD], text:msg }).catch(function(){});
+      return;
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+  };
+  $("print").onclick = function(){ window.print(); };
+  $("retake").onclick = function(){ location.reload(); };
+
+  // test hook (used for checking the page; harmless)
+  window.FSC = { demo:function(name, answers, parents, aware){ S.name=name; S.age="11 to 13 years"; S.ans=answers; S.aans=aware||[2,1,0,0]; S.pans=parents||["Sometimes","Often","Rarely"]; result(); } };
 })();
 </script>
 </body>

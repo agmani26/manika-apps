@@ -1,10 +1,15 @@
 {
   "name": "manika-scorecard",
   "compatibility_date": "2024-09-23",
+  "main": "src/scorecard-worker.js",
   "assets": {
     "directory": "./scorecard",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   },
+  "kv_namespaces": [
+    { "binding": "SCORECARD_LEADS", "id": "983b2f6ee0d04b6ab1ab38afa74ac839" }
+  ],
   "routes": [
     { "pattern": "scorecard.manikagoel.com", "custom_domain": true }
   ]
